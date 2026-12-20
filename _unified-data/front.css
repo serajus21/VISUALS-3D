@@ -1,0 +1,74 @@
+/* VISUALS-3D front page: quiet paper-white (light) and soft graphite (dark). */
+:root { --bg:#f3f1ec; --fog:#e9e6df; --ink:#2b2a28; --soft:#8a867e; --line:rgba(43,42,40,.13); --dot:rgba(43,42,40,.18); }
+html.dark { --bg:#121315; --fog:#1b1d20; --ink:#e8e6e1; --soft:#7f8186; --line:rgba(232,230,225,.13); --dot:rgba(232,230,225,.2); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: radial-gradient(ellipse at 50% 58%, var(--fog) 0%, var(--bg) 62%); color: var(--ink);
+  font-family: "Inter", system-ui, "Noto Sans", "DejaVu Sans", sans-serif; overflow: hidden; transition: background .6s, color .6s; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; cursor: pointer; }
+
+.stage, .stage canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.stage.over canvas { cursor: pointer; }
+.stage.grab canvas { cursor: grabbing; }
+
+.mark { position: fixed; left: 44px; top: 36px; font-weight: 300; font-size: 14px; letter-spacing: .42em; z-index: 2; }
+.mark b { font-weight: 600; }
+.round { position: fixed; border-radius: 50%; border: 1px solid var(--line); color: var(--soft); transition: color .3s, border-color .3s, background .3s; z-index: 2; }
+.round:hover { color: var(--ink); border-color: var(--soft); }
+.theme { right: 40px; top: 28px; width: 40px; height: 40px; font-size: 16px; }
+.theme svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+.theme .sun, html.dark .theme .moon { display: none; }
+html.dark .theme .sun { display: block; }
+.arrow { top: 50%; width: 46px; height: 46px; margin-top: -23px; font-size: 20px; }
+.arrow.l { left: 44px; } .arrow.r { right: 44px; }
+
+.name { position: fixed; left: 50%; bottom: 14vh; transform: translateX(-50%); text-align: center; z-index: 2; transition: opacity .45s; white-space: nowrap; }
+.name.fade { opacity: 0; }
+.name h1 { font-weight: 300; font-size: 30px; letter-spacing: .14em; }
+.name p { margin-top: 10px; color: var(--soft); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.name:hover h1 { letter-spacing: .17em; transition: letter-spacing .5s; }
+
+.dots { position: fixed; left: 0; right: 0; bottom: 8vh; display: flex; justify-content: center; gap: 10px; z-index: 2; }
+.dots button { width: 6px; height: 6px; border: 0; border-radius: 3px; background: var(--dot); padding: 0; transition: width .5s, background .5s; }
+.dots button.on { width: 22px; background: var(--ink); }
+
+/* Callouts: names outside the figure, joined to their part by one straight hairline */
+.callouts { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s; z-index: 1; }
+.callouts.show { opacity: 1; }
+.callouts svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.callouts line { stroke: var(--soft); stroke-width: 1; }
+.callouts circle { fill: var(--ink); }
+.co { position: absolute; left: 0; top: 0; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.co small { display: block; font-size: 10px; letter-spacing: .12em; color: var(--soft); text-transform: none; margin-top: 3px; }
+.co.l { text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .callouts, .name, .dots button, body { transition: none; }
+}
+
+/* ---------- Phones (upright, or sideways with a short screen). Desktops and tablets never match. ---------- */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .mark { left: 20px; top: 26px; font-size: 13px; letter-spacing: .36em; }
+  .theme { right: 16px; top: 16px; width: 44px; height: 44px; }
+  .name { white-space: normal; width: calc(100% - 140px); }
+  .name h1 { font-size: 24px; letter-spacing: .1em; }
+  .name p { font-size: 11px; letter-spacing: .14em; margin-top: 8px; }
+  .co { font-size: 10px; letter-spacing: .12em; }
+  .co small { font-size: 9.5px; letter-spacing: .06em; margin-top: 2px; }
+}
+/* Upright: the round arrows leave the sides (where the model now reaches) and flank the title */
+@media (max-width: 760px) and (orientation: portrait) {
+  .arrow { top: auto; bottom: calc(14vh - 4px); margin-top: 0; width: 44px; height: 44px; }
+  .arrow.l { left: 16px; } .arrow.r { right: 16px; }
+  .co.l { text-align: left; } .co.r { text-align: right; }
+  .co small { margin-top: 4px; }
+}
+/* Sideways: a lower, smaller title so the lifted model stays clear of it */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .name { bottom: 11vh; width: auto; white-space: nowrap; }
+  .name h1 { font-size: 21px; }
+  .name p { margin-top: 5px; }
+  .dots { bottom: 5vh; }
+  .arrow.l { left: 20px; } .arrow.r { right: 20px; }
+}

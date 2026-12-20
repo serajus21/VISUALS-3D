@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroController-3D · Three small computers, opened in 3D</title>
+  <meta name="description" content="Interactive 3D models of the Arduino Uno, the ESP32 and the STM32 Blue Pill, from the board down to the transistor.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="hub/hub.css">
+  <!-- Three.js is not copied again: the home page borrows the copy already stored in ArduinoUno-3D/vendor (works offline). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./ArduinoUno-3D/vendor/three/three.module.js",
+      "three/addons/": "./ArduinoUno-3D/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="../" title="Back to the VISUALS-3D front page"><span>‹</span><b>VISUALS</b><i>·3D</i></a>
+    <a class="brand" href="./">MicroController-3D<span>Three small computers, opened down to the transistor</span></a>
+    <nav class="nav" id="nav"></nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div id="stage" class="stage"></div>
+    <div id="labels" class="labels"></div>
+    <div class="intro">
+      <div class="eyebrow">Interactive 3D models · on your bench</div>
+      <h1>Three small computers, one chip at a time.</h1>
+      <p>An 8-bit AVR, a dual-core Xtensa with a radio, and a 32-bit ARM. Lift each chip off its board, turn it in your hand, and dive from the board down to the registers, the gates and the transistor.</p>
+      <div class="chain"><b class="on">Board</b><i>›</i><b>Package</b><i>›</i><b>Die</b><i>›</i><b>Core</b><i>›</i><b>Peripherals</b><i>›</i><b>Gates / transistor</b></div>
+      <a class="cta" href="#explorers">◎ Choose a board below, or click one on the bench</a>
+    </div>
+    <div class="mode" id="mode" title="Lift the chips off the boards, or seat them (E)">
+      <button data-m="1" class="on">Exploded</button><button data-m="0">Assembled</button>
+    </div>
+    <div class="illu"><i></i>Illustrative: true board sizes, simplified parts</div>
+    <div class="hint">Drag to turn · Scroll to zoom · Click a board to open its explorer</div>
+  </section>
+
+  <section class="sec" id="explorers">
+    <h2>The three explorers</h2>
+    <div class="lead">Each one opens in its own page; your browser's Back button returns you here. Every view inside is marked Standard, Typical or Illustrative, so you always know how exact it is.</div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="foot two">
+    <div class="box"><h4>Side by side</h4>
+      <table class="cmp">
+        <tr><th></th><th>Uno · ATmega328P</th><th>ESP32 · WROOM-32</th><th>Blue Pill · STM32F103C8</th></tr>
+        <tr><td>Core</td><td>AVR, 8-bit</td><td>Xtensa LX6, 32-bit × 2</td><td>Cortex-M3, 32-bit</td></tr>
+        <tr><td>Clock</td><td>16 MHz</td><td>up to 240 MHz</td><td>72 MHz</td></tr>
+        <tr><td>Program memory</td><td>32 KB flash</td><td>4 MB flash (in the module)</td><td>64 KB flash</td></tr>
+        <tr><td>RAM</td><td>2 KB</td><td>520 KB</td><td>20 KB</td></tr>
+        <tr><td>Logic level</td><td>5 V</td><td>3.3 V</td><td>3.3 V</td></tr>
+        <tr><td>Radio</td><td>—</td><td>Wi-Fi + Bluetooth</td><td>—</td></tr>
+      </table>
+      <p>Figures from the makers' datasheets.</p></div>
+    <div class="stack">
+      <div class="box"><h4>How exact is each view</h4>
+        <div><i class="d std"></i>Standard: datasheet, official schematic or specification</div>
+        <div><i class="d typ"></i>Typical: measured or photographed independently</div>
+        <div><i class="d ill"></i>Illustrative: not published, or simplified</div></div>
+      <div class="box"><h4>Running it</h4>
+        <div><code>./hub/run.sh</code> from this folder, then open <code>localhost:8280</code></div>
+        <p>It also starts the explorers on ports 8200–8202, so the links between them keep working. Works offline.</p></div>
+    </div>
+  </section>
+
+  <script type="module" src="hub/hub.js"></script>
+</body>
+</html>

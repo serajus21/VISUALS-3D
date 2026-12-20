@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAM-3D · DDR4 SO-DIMM explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Three.js is stored locally in vendor/, so the explorer works offline. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/controls/": "./vendor/three/addons/",
+      "three/addons/environments/": "./vendor/three/addons/",
+      "three/addons/utils/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">RAM-3D<span>DDR4 SO-DIMM · 8 GB</span></div>
+    <nav class="crumb" id="crumb"></nav>
+    <div class="seg" id="buildSwitch" title="Two common ways to build an 8 GB module">
+      <button data-build="A" class="on">Build A · 4 × x16</button>
+      <button data-build="B">Build B · 8 × x8</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="view" id="view">
+      <div id="canvasHost" class="canvas-host"></div>
+      <div id="labels" class="labels"></div>
+      <div id="tooltip" class="tip hidden"></div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="card" class="card hidden">
+        <div class="card-head"><b id="cardTitle"></b><button id="cardClose" title="Close">×</button></div>
+        <div id="cardBody" class="card-body"></div>
+        <div class="card-nav"><button id="cardPrev">‹ Back</button><span id="cardStep"></span><button id="cardNext">Next ›</button></div>
+      </div>
+
+      <div class="badgekey">
+        <div><i class="std"></i>Standard: fixed by the DDR4 specification</div>
+        <div><i class="typ"></i>Typical: common practice, varies by maker</div>
+        <div><i class="ill"></i>Illustrative: simplified to be seen</div>
+      </div>
+      <div class="scale"><div id="scaleBar"></div><span id="scaleText">10 mm</span></div>
+
+      <div class="tool">
+        <label class="sl" title="Take the parts apart (E)">Explode
+          <input type="range" id="explode" min="0" max="100" value="0"></label>
+        <div class="group">
+          <button class="tb on" data-mode="inspect" title="Click to select, drag to turn the view (I)">◉ Inspect</button>
+          <button class="tb" data-mode="move" title="Drag a part anywhere (M)">✥ Move</button>
+          <button class="tb" data-mode="rotate" title="Turn the selected part with the rings (T)">⟳ Rotate</button>
+        </div>
+        <button class="tb" id="flip" title="Turn the selected part, or everything, upside down (F)">⇅ Flip</button>
+        <button class="tb" id="section" title="Cut through the model (S)">◩ Section</button>
+        <input type="range" id="sectionPos" class="hidden" min="0" max="100" value="50" title="Position of the cut">
+        <button class="tb" id="xray" title="See through casings (X)">◌ X-ray</button>
+        <button class="tb on" id="labelsBtn" title="Show or hide names (L)">Aa Labels</button>
+        <button class="tb" id="reset" title="Put everything back (R)">⌂ Reset</button>
+        <button class="tb" id="tourBtn" title="A short tour of all six levels">◎ Tour</button>
+        <button class="journey" id="journeyBtn" title="Follow one memory address down through every level">➜ Address journey</button>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

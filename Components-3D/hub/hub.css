@@ -1,0 +1,122 @@
+/* Components-3D home page. Colour values are the same as the explorers' css/style.css. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b1220; --bar: #0f172a; --line: #1e293b; --muted: #94a3b8; --text: #e2e8f0;
+  --accent: #7dd3fc; --std: #22c55e; --typ: #f59e0b; --ill: #a78bfa;
+  --serif: Georgia, "DejaVu Serif", serif; --mono: ui-monospace, "DejaVu Sans Mono", monospace;
+}
+body { background: var(--bg); color: var(--text); font-family: system-ui, "Noto Sans", "DejaVu Sans", sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 10; height: 60px; display: flex; align-items: center; gap: 24px; padding: 0 28px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--serif); font-size: 20px; font-weight: bold; white-space: nowrap; }
+.brand span { color: var(--muted); font-weight: normal; font-size: 14px; margin-left: 10px; }
+.nav { margin-left: auto; display: flex; gap: 4px; font-size: 14px; }
+.nav a { padding: 6px 14px; border-radius: 16px; background: var(--line); color: var(--muted); transition: background .15s, color .15s; }
+.nav a:hover, .nav a.hot { background: var(--text); color: var(--bg); }
+
+/* Hero with the live scene */
+.hero { position: relative; height: clamp(540px, 66vh, 720px); background: radial-gradient(ellipse at 64% 45%, #1c2a44 0%, #0d1526 70%); border-bottom: 1px solid var(--line); overflow: hidden; }
+.stage, .stage canvas, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.stage img { object-fit: cover; }
+.stage.hover canvas { cursor: pointer; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.label3d { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap; font-size: 12px; padding: 3px 9px; margin: -11px 0 0 10px; border-radius: 10px; background: rgba(15,23,42,.8); border: 1px solid #334155; transition: border-color .15s, background .15s; }
+.label3d::before { content: ""; position: absolute; left: -10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #e2e8f0; }
+.label3d small { color: var(--muted); margin-left: 6px; }
+.label3d em { display: none; font-style: normal; color: var(--accent); margin-left: 6px; }
+.label3d.hot { border-color: var(--accent); color: #fff; background: rgba(51,65,85,.95); }
+.label3d.hot em { display: inline; }
+
+.intro { position: absolute; left: 56px; top: 50%; transform: translateY(-50%); width: 430px; pointer-events: none; }
+.eyebrow { font-size: 11.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.intro h1 { font-family: var(--serif); font-size: 36px; line-height: 1.15; margin-bottom: 18px; text-shadow: 0 2px 18px #0b1220; }
+.intro p { color: #cbd5e1; font-size: 15.5px; line-height: 1.6; margin-bottom: 22px; text-shadow: 0 1px 10px #0b1220; }
+.chain { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 13px; margin-bottom: 26px; }
+.chain b { padding: 4px 11px; border-radius: 14px; background: var(--line); color: var(--muted); font-weight: normal; }
+.chain b.on { background: var(--text); color: var(--bg); font-weight: bold; }
+.chain i { color: #475569; font-style: normal; }
+.cta { pointer-events: auto; display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: bold; font-size: 14px; }
+.mode { position: absolute; right: 26px; top: 20px; display: flex; border: 1px solid #334155; border-radius: 8px; overflow: hidden; font-size: 13px; background: rgba(15,23,42,.6); }
+.mode button { padding: 7px 12px; color: var(--muted); }
+.mode button.on { background: #334155; color: #fff; }
+.hint, .illu { position: absolute; bottom: 18px; font-size: 12px; color: var(--muted); background: rgba(15,23,42,.8); border: 1px solid var(--line); padding: 6px 12px; border-radius: 10px; pointer-events: none; }
+.hint { right: 26px; }
+.illu { left: 56px; }
+.illu i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ill); margin-right: 8px; }
+
+/* Explorer cards */
+.sec { padding: 40px 56px 10px; }
+.sec h2 { font-size: 11.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.sec .lead { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card { background: var(--bar); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.card.hot, .card:focus-visible { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,.45); outline: none; }
+.thumb { height: 170px; background-size: cover; background-position: center; position: relative; transition: filter .2s; filter: saturate(.85) brightness(.9); }
+.card.hot .thumb { filter: none; }
+.thumb .st { position: absolute; left: 12px; top: 12px; font-size: 11.5px; padding: 2px 10px; border-radius: 10px; background: rgba(15,23,42,.88); border: 1px solid var(--std); color: var(--std); }
+.thumb .st.wip { border-color: var(--typ); color: var(--typ); }
+.thumb .key { position: absolute; right: 12px; top: 12px; font: 11px var(--mono); color: var(--muted); background: rgba(15,23,42,.88); padding: 2px 7px; border-radius: 6px; border: 1px solid #334155; }
+.body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+.card h3 { font-family: var(--serif); font-size: 22px; }
+.card .part { color: var(--muted); font-size: 13.5px; margin: 2px 0 12px; }
+.card .q { color: #cbd5e1; font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+.levels { display: flex; flex-wrap: wrap; gap: 3px; font-size: 11.5px; margin-bottom: 14px; }
+.levels span { padding: 2px 8px; border-radius: 10px; background: var(--line); color: var(--muted); }
+.meta { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+.meta b { color: var(--text); font-weight: normal; }
+.open { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-radius: 8px; background: var(--text); color: var(--bg); font-weight: bold; font-size: 14px; }
+.open small { font-weight: normal; font-family: var(--mono); opacity: .7; }
+
+/* Foot */
+.foot { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; padding: 30px 56px 40px; }
+.box { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: rgba(15,23,42,.6); font-size: 13.5px; line-height: 1.6; color: #cbd5e1; }
+.box h4 { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.box p { margin-top: 8px; }
+.d { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.d.std { background: var(--std); } .d.typ { background: var(--typ); } .d.ill { background: var(--ill); }
+.flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.flow span { padding: 3px 10px; border-radius: 10px; border: 1px solid #334155; }
+code { font: 12.5px var(--mono); color: #f8fafc; background: var(--line); padding: 1px 6px; border-radius: 5px; }
+
+/* ---------- Phones (upright, or sideways with a short screen). Desktops and tablets never match. ----------
+   The introduction is stacked above the 3D scene instead of floating over it, and the cards form one column. */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  :root { --scene-h: max(340px, 52svh); }
+  .top { height: auto; flex-wrap: wrap; gap: 6px 10px; padding: 8px 12px; }
+  .brand { font-size: 18px; }
+  .brand span { display: none; }
+  .nav { margin-left: 0; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; font-size: 13px; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 7px 14px; white-space: nowrap; }
+
+  .hero { height: auto; padding-bottom: var(--scene-h); background: var(--bg); }
+  .stage, .labels { top: auto; bottom: 0; height: var(--scene-h); }
+  .stage { background: radial-gradient(ellipse at 50% 45%, #1c2a44 0%, #0d1526 70%); border-top: 1px solid var(--line); }
+  .intro { position: static; transform: none; width: auto; padding: 22px 18px 20px; pointer-events: auto; }
+  .eyebrow { font-size: 10.5px; margin-bottom: 10px; }
+  .intro h1 { font-size: 27px; margin-bottom: 12px; }
+  .intro p { font-size: 14.5px; margin-bottom: 16px; }
+  .chain { font-size: 12px; margin-bottom: 18px; }
+  .cta { padding: 11px 16px; }
+  .mode { top: auto; right: 12px; bottom: calc(var(--scene-h) - 48px); }
+  .mode button { padding: 8px 12px; }
+  .label3d { font-size: 11px; padding: 3px 8px; }
+  .hint { display: none; }
+  .illu { left: 12px; right: auto; bottom: 10px; font-size: 11px; padding: 5px 10px; }
+
+  .sec { padding: 28px 16px 6px; }
+  .grid { grid-template-columns: 1fr; gap: 16px; }
+  .foot { grid-template-columns: 1fr; gap: 14px; padding: 22px 16px 32px; }
+}
+/* Sideways phone: a little wider, so two cards per row */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  :root { --scene-h: 340px; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .top { flex-wrap: nowrap; }
+  .nav { flex: 0 1 auto; margin-left: auto; }
+}

@@ -1,0 +1,85 @@
+/* Phone layout, shared by RAM-3D, CPU-3D and GPU-3D (copied, so each folder stands alone).
+   Every rule here applies only when js/phone.js has marked the page as a phone (html.phone-ui),
+   so desktops, laptops and tablets keep the original layout untouched. */
+
+.sheet-grip, .rotate-hint { display: none; }
+
+html.phone-ui { --peek: 88px; --toolh: 56px; --view-lift: 72px; }
+html.phone-ui, html.phone-ui body { height: 100dvh; }
+
+/* ---------- Top bar: brand and switch on the first row, the levels on a sliding second row ---------- */
+.phone-ui .top { height: auto; flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px 6px; touch-action: pan-x; }
+.phone-ui .brand { font-size: 17px; order: 1; }
+.phone-ui .brand span { display: none; }
+.phone-ui .seg { order: 2; margin-left: auto; font-size: 12px; }
+.phone-ui .seg button { padding: 8px 9px; }
+.phone-ui .crumb { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: 13px; padding-bottom: 2px; }
+.phone-ui .crumb::-webkit-scrollbar, .phone-ui .tool::-webkit-scrollbar { display: none; }
+.phone-ui .crumb button { flex: none; padding: 7px 12px; }
+.phone-ui .crumb i { flex: none; }
+.phone-ui .headbtns { display: none; }
+
+/* ---------- The 3D view fills the screen ---------- */
+.phone-ui .badgekey { display: none; }
+.phone-ui .scale { left: 12px; top: 10px; }
+.phone-ui .label3d { font-size: 11px; padding: 2px 7px; }
+.phone-ui .toast { top: 10px; max-width: calc(100% - 24px); text-align: center; font-size: 13px; }
+.phone-ui .caption { left: 8px; right: 8px; top: 8px; width: auto; transform: none; font-size: 13px; padding: 8px 12px; }
+
+/* ---------- Toolbar: one row that slides sideways, sized for fingers ---------- */
+.phone-ui .tool { left: 8px; right: 8px; bottom: calc(var(--peek) + 8px); min-height: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px; gap: 6px; border-radius: 12px; touch-action: pan-x; }
+.phone-ui .tool > * { flex: none; }
+.phone-ui .tool .tb, .phone-ui .tool .journey { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+.phone-ui .tool .journey { margin-left: 0; }
+.phone-ui .sl { margin-right: 2px; }
+.phone-ui .tool input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; height: 36px; width: 120px; }
+.phone-ui .tool input[type=range]#explode { width: 120px; }
+.phone-ui .tool input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: #334155; }
+.phone-ui .tool input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.phone-ui .tool input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #334155; }
+.phone-ui .tool input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+
+/* ---------- Upright phone: the panel becomes a bottom sheet ---------- */
+.phone-ui:not(.phone-land) .panel { position: fixed; left: 0; right: 0; bottom: 0; width: auto; height: var(--sheet-h, 58px); z-index: 20; border-left: none; padding: 2px 18px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; transition: height .25s ease; }
+/* Not quite opaque, on purpose: a fully opaque sheet over half the canvas can make Chrome skip drawing the 3D view. */
+.phone-ui .panel { background: rgba(15, 23, 42, .99); }
+.phone-ui:not(.phone-land) .panel h2 { font-size: 20px; }
+.phone-ui:not(.phone-land)[data-sheet=peek] .panel { overflow: hidden; }
+.phone-ui:not(.phone-land) .sheet-grip { display: flex; position: fixed; left: 0; right: 0; bottom: var(--sheet-h, 58px); height: 30px; z-index: 21; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: var(--bar); border-top: 1px solid #334155; border-radius: 16px 16px 0 0; touch-action: none; transition: bottom .25s ease; box-shadow: 0 -8px 24px rgba(0, 0, 0, .35); }
+.phone-ui:not(.phone-land) .sheet-grip i { width: 40px; height: 4px; border-radius: 2px; background: #64748b; }
+.phone-ui:not(.phone-land) .sheet-grip .gl { font-size: 10.5px; color: #64748b; letter-spacing: .4px; line-height: 1; }
+.phone-ui:not(.phone-land) .sheet-grip .gl:empty { display: none; }
+.phone-ui.sheet-dragging .panel, .phone-ui.sheet-dragging .sheet-grip { transition: none; }
+
+/* Tour and journey cards sit above the toolbar, leaving the top for the caption */
+.phone-ui:not(.phone-land) .card { left: 8px; right: 8px; top: auto; width: auto; bottom: calc(var(--peek) + var(--toolh) + 14px); max-height: min(calc(100% - var(--peek) - var(--toolh) - 80px), 54%); font-size: 13.5px; }
+
+/* The "turn sideways" note */
+.phone-ui:not(.phone-land) .rotate-hint { display: flex; position: absolute; left: 8px; right: 8px; top: 34px; z-index: 8; align-items: center; gap: 8px; padding: 8px 6px 8px 12px; border-radius: 10px; background: rgba(15, 23, 42, .94); border: 1px solid #334155; color: #cbd5e1; font-size: 12.5px; line-height: 1.4; }
+.phone-ui:not(.phone-land) .rotate-hint.hidden, .phone-ui .rotate-hint.card-open { display: none; }
+.phone-ui .rotate-hint span { flex: 1; }
+.phone-ui .rotate-hint button { flex: none; width: 34px; height: 34px; font-size: 20px; color: var(--muted); border-radius: 8px; }
+
+/* Keyboard shortcuts mean nothing on a phone: say how to use the fingers instead */
+.phone-ui .panel .keys { font-size: 0; }
+.phone-ui .panel .keys kbd, .phone-ui .panel .keys br { display: none; }
+.phone-ui .panel .keys::before { font-size: 12.5px; content: "Touch: one finger turns the view, two fingers pinch to zoom and slide to pan. Tap a part to read about it; double-tap to go inside. In Move mode, drag a part with one finger."; }
+
+/* ---------- Phone held sideways: one slim top row, the panel a drawer on the right ---------- */
+html.phone-land { --peek: 0px; --view-lift: 24px; --drawer: min(340px, 46vw); }
+.phone-land .top { flex-wrap: nowrap; height: 46px; padding: 0 10px; gap: 10px; }
+.phone-land .crumb { order: 2; flex: 1 1 auto; min-width: 0; padding: 0; }
+.phone-land .seg { order: 3; margin-left: 0; }
+.phone-land .crumb button { padding: 6px 11px; }
+.phone-land .tool { bottom: 6px; left: 6px; right: 6px; padding: 5px; }
+.phone-land .tool .tb, .phone-land .tool .journey { min-height: 36px; padding: 6px 11px; }
+.phone-land .panel { position: fixed; top: 46px; right: 0; bottom: 0; width: var(--drawer); z-index: 20; padding: 14px 16px 20px; box-shadow: -10px 0 30px rgba(0, 0, 0, .45); transform: translateX(100%); transition: transform .25s ease; }
+.phone-land[data-sheet=open] .panel { transform: none; }
+.phone-land .panel h2 { font-size: 19px; }
+.phone-land .sheet-grip { display: flex; position: fixed; top: 54px; right: 0; z-index: 21; align-items: center; height: 38px; padding: 0 12px; border-radius: 10px 0 0 10px; background: var(--bar); border: 1px solid #334155; border-right: none; color: var(--accent); font-size: 13px; transition: right .25s ease; }
+.phone-land .sheet-grip i { display: none; }
+.phone-land[data-sheet=open] .sheet-grip { right: var(--drawer); font-size: 18px; padding: 0 10px; }
+.phone-land .card { left: 8px; top: 8px; bottom: calc(var(--toolh) + 6px); width: min(360px, 52%); max-height: none; font-size: 13px; }
+.phone-land .card-body { flex: 1; }
+.phone-land .caption { left: auto; right: 8px; top: 50px; width: min(420px, 44%); }
+.phone-land .scale { top: auto; bottom: calc(var(--toolh) + 12px); }

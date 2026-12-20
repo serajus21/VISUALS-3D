@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>APL0098-3D · the first iPhone's processor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <!-- Three.js is stored locally in vendor/, so the explorer works offline. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/controls/": "./vendor/three/addons/",
+      "three/addons/environments/": "./vendor/three/addons/",
+      "three/addons/utils/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <nav class="homes" aria-label="Home pages">
+      <a class="home" id="homeFront" href="../../" title="VISUALS-3D front page: all collections"><svg class="si" viewBox="0 0 16 16"><path d="M2 7.6 8 2.6l6 5M3.8 6.3v7.2h3V10h2.4v3.5h3V6.3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>VISUALS</b><i>·3D</i></a>
+      <a class="coll" id="homeHub" href="../" title="Apple home page: M1 and APL0098">Apple</a>
+    </nav>
+    <div class="brand">APL0098-3D<span>Samsung S5L8900 · ARM11 · memory stacked on top</span></div>
+    <nav class="crumb" id="crumb"></nav>
+    <div class="headbtns"><button class="tb" id="histBtn" title="How the first iPhone's chip came to be, and what followed"><span class="ic">❦</span><span class="tx"> History</span></button><button class="tb" id="tourBtn" title="A short tour of every level"><span class="ic">◎</span><span class="tx"> Tour</span></button><button class="journey" id="journeyBtn" title="Follow one touch of the screen through the whole chip"><span class="ic">➜</span><span class="tx"> One tap</span></button></div>
+    <div class="seg" id="devSwitch" title="The same chip was used in three devices">
+      <button data-dev="iphone" class="on">iPhone</button>
+      <button data-dev="ipod">iPod touch</button>
+      <button data-dev="i3g">iPhone 3G</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="view" id="view">
+      <div id="canvasHost" class="canvas-host"></div>
+      <div id="labels" class="labels"></div>
+      <div id="tooltip" class="tip hidden"></div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="caption" class="caption hidden"></div>
+      <div id="card" class="card hidden">
+        <div class="card-head"><b id="cardTitle"></b><button id="cardClose" title="Close">×</button></div>
+        <div id="cardBody" class="card-body"></div>
+        <div class="card-nav"><button id="cardPrev">‹ Back</button><span id="cardStep"></span><button id="cardNext">Next ›</button></div>
+      </div>
+
+      <div class="badgekey">
+        <div><i class="std"></i>Standard: stated by Apple, Arm or a public specification</div>
+        <div><i class="typ"></i>Typical: teardowns, measurements, independent sources</div>
+        <div><i class="ill"></i>Illustrative: not published, drawn plausibly</div>
+      </div>
+      <div class="scale"><div id="scaleBar"></div><span id="scaleText">10 mm</span></div>
+
+      <div class="tool">
+        <label class="sl" title="Take the parts apart (E)"><span class="tx">Explode</span>
+          <input type="range" id="explode" min="0" max="100" value="0"></label>
+        <div class="group">
+          <button class="tb on" data-mode="inspect" title="Click to select, drag to turn the view (I)"><span class="ic">◉</span><span class="tx"> Inspect</span></button>
+          <button class="tb" data-mode="move" title="Drag a part anywhere (M)"><span class="ic">✥</span><span class="tx"> Move</span></button>
+          <button class="tb" data-mode="rotate" title="Turn the selected part with the rings (T)"><span class="ic"><svg class="si" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8" cy="8" rx="6.2" ry="2.3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8" cy="8" rx="2.3" ry="6.2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"> Rotate</span></button>
+        </div>
+        <button class="tb" id="flip" title="Turn the selected part, or everything, upside down (F)"><span class="ic">⇅</span><span class="tx"> Flip</span></button>
+        <button class="tb" id="section" title="Cut through the model (S)"><span class="ic">◩</span><span class="tx"> Section</span></button>
+        <input type="range" id="sectionPos" class="hidden" min="0" max="100" value="50" title="Position of the cut">
+        <button class="tb" id="xray" title="See through the moulds (X)"><span class="ic">◌</span><span class="tx"> X-ray</span></button>
+        <button class="tb" id="labelsBtn" title="Show or hide names (L)"><span class="ic">Aa</span><span class="tx"> Labels</span></button>
+        <button class="tb" id="spaceBtn" title="Add notes on how space and radiation affect each part (P)"><span class="ic">✦</span><span class="tx"> Space notes</span></button>
+        <button class="tb" id="reset" title="Put everything back (R)"><span class="ic"><svg class="si" viewBox="0 0 16 16"><path d="M3.3 9.6A5 5 0 1 0 4.4 4.4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="M4.6 1.6v3.1H1.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg></span><span class="tx"> Reset</span></button>
+        <button class="tb on" id="spinBtn" title="Spin: the model turns slowly on its own (O)"><span class="ic"><svg class="si" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><g transform="rotate(-35 8 8)"><path d="M3.2 6.6A7 2.4 0 1 0 12.8 6.6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><circle cx="13.4" cy="3.4" r="1.4" fill="currentColor"/></svg></span><span class="tx"> Spin</span></button>
+        <button class="tb on" id="soundBtn" title="Sound effects on or off (V)"><span class="ic"><svg class="si" viewBox="0 0 16 16"><path d="M1.8 6h2.8L8.4 3v10L4.6 10H1.8z" fill="currentColor"/><g class="s-on"><path d="M10.6 5.6a3.3 3.3 0 0 1 0 4.8M12.4 3.8a5.8 5.8 0 0 1 0 8.4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g class="s-off"><path d="M10.8 6.2l3.6 3.6M14.4 6.2l-3.6 3.6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="tx"> Sound</span></button>
+        <button class="tb" id="fsBtn" title="Full screen: only the model and this toolbar (Z; Esc to leave)"><span class="ic">⤢</span><span class="tx"> Full screen</span></button>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter" title="Drag to resize the panel (double-click to reset)"></div>
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <script type="module" src="js/phone.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

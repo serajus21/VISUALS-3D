@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple-3D · Apple silicon, opened in 3D</title>
+  <meta name="description" content="Interactive 3D models of Apple silicon, from the first iPhone's processor to the M1, from the package down to the transistor.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="hub/hub.css">
+  <!-- Three.js is not copied again: the home page borrows the copy already stored in M1-3D/vendor (works offline). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./M1-3D/vendor/three/three.module.js",
+      "three/addons/": "./M1-3D/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="../" title="Back to the VISUALS-3D front page"><span>‹</span><b>VISUALS</b><i>·3D</i></a>
+    <a class="brand" href="./">Apple-3D<span>Apple silicon, opened down to the transistor</span></a>
+    <nav class="nav" id="nav"></nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div id="stage" class="stage"></div>
+    <div id="labels" class="labels"></div>
+    <div class="intro">
+      <div class="eyebrow">Interactive 3D models · Apple silicon</div>
+      <h1>From the first iPhone to the M1.</h1>
+      <p>Lift the memory off the back of the 2007 iPhone's processor, then the lid off the M1, and follow each die down to its cores, its GPU and a single transistor: 90 nm, then 5 nm.</p>
+      <div class="chain"><b class="on">Package</b><i>›</i><b>Die</b><i>›</i><b>Memory</b><i>›</i><b>Cores</b><i>›</i><b>GPU</b><i>›</i><b>Transistor</b></div>
+      <a class="cta" href="#explorers">◎ Click a chip, or choose below</a>
+    </div>
+    <div class="mode" id="mode" title="Lift the parts apart, or seat them (E)">
+      <button data-m="1" class="on">Exploded</button><button data-m="0">Assembled</button>
+    </div>
+    <div class="illu"><i></i>Illustrative proportions, simplified parts · M1 on the tray, APL0098 in front</div>
+    <div class="hint">Drag to turn · Scroll to zoom · Click a chip to open its explorer</div>
+  </section>
+
+  <section class="sec" id="explorers">
+    <h2>The explorers</h2>
+    <div class="lead">Each one opens in its own page; your browser's Back button returns you here. Every view inside is marked Standard, Typical or Illustrative.</div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="foot two">
+    <div class="box"><h4>Two chips at a glance</h4>
+      <table class="cmp">
+        <tr><td></td><td><b>APL0098</b> · 2007</td><td><b>M1</b> · 2020</td></tr>
+        <tr><td>Process</td><td>90 nm</td><td>5 nm · 16 billion transistors</td></tr>
+        <tr><td>CPU</td><td>1 × ARM11 · 412 MHz</td><td>4 performance + 4 efficiency cores</td></tr>
+        <tr><td>GPU</td><td>PowerVR MBX Lite</td><td>up to 8 cores · 2.6 TFLOPS</td></tr>
+        <tr><td>Memory</td><td>128 MB Mobile DDR, stacked · ≈ 0.53 GB/s</td><td>LPDDR4X-4266 · 128-bit · 68.3 GB/s</td></tr>
+      </table>
+      <p>M1 process, CPU and GPU: Apple's announcement (Standard). Apple never published the APL0098's specification: its column and the M1's memory come from teardowns and independent analysis (Typical).</p></div>
+    <div class="stack">
+      <div class="box"><h4>How exact is each view</h4>
+        <div><i class="d std"></i>Standard: maker's specification or announcement</div>
+        <div><i class="d typ"></i>Typical: measured or photographed independently</div>
+        <div><i class="d ill"></i>Illustrative: not published, or simplified</div></div>
+      <div class="box"><h4>Running it</h4>
+        <div><code>./hub/run.sh</code> from this folder, then open <code>localhost:8180</code></div>
+        <p>It also starts M1-3D on port 8100 and APL0098-3D on 8101. Works offline. A study project, not affiliated with Apple or Samsung.</p></div>
+    </div>
+  </section>
+
+  <script type="module" src="hub/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Light silver theme, taken from the Apple-3D home page (hub/hub.css, hub/docs/HOME-DESIGN.md):
+   soft silver-white page, white bars and cards, near-black text, graphite accent, no coloured accent.
+   Loaded last, so it overrides the dark colours of style.css, polish.css and phone.css. */
+:root {
+  --bg: #f5f5f7; --bar: #ffffff; --line: #e3e3e8; --muted: #6e6e73; --text: #1d1d1f;
+  --accent: #3a3a3c; --std: #1f9d55; --typ: #b7791f; --ill: #7c5cd6;
+  --hair: #d2d2d7; --soft: #3a3a3c;
+}
+.brand, .card-body h4, .panel h2 { font-family: system-ui, "Noto Sans", "DejaVu Sans", sans-serif; }
+
+/* Top bar */
+.crumb i { color: #a1a1a6; }
+.seg { border-color: var(--hair); background: rgba(255,255,255,.6); }
+.seg button.on { background: var(--hair); color: #000; }
+.journey { background: var(--text); color: #fff; }
+
+/* The 3D view sits on a soft white-to-silver light, like the home page's hero */
+.view { background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #e6e6ea 75%); }
+.label3d { background: rgba(255,255,255,.85); border-color: var(--hair); color: var(--text); }
+.label3d::before { background: var(--text); }
+.label3d.sel { border-color: var(--accent); background: rgba(240,240,243,.97); color: #000; }
+.tip { background: var(--text); color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.toast { background: #fff; color: var(--text); border-color: var(--hair); box-shadow: 0 6px 20px rgba(0,0,0,.10); }
+.badgekey, .scale { color: var(--muted); }
+#scaleBar { border-color: var(--muted) !important; }
+
+/* Toolbar */
+.tool { background: rgba(255,255,255,.92); border-color: var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+.group { background: #ececf0; }
+.tb { background: #f0f0f3; color: #3a3a3c; }
+.tb:hover { background: #e3e3e8; }
+.tb.on { background: var(--text); color: #fff; outline: none; }
+#spaceBtn.on { outline: none; }
+.sl { color: var(--muted); }
+
+/* Sliders: light track, graphite fill and ring */
+input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--accent) var(--fill), #d2d2d7 var(--fill)); }
+input[type=range]::-moz-range-track { background: #d2d2d7; }
+input[type=range]::-webkit-slider-thumb, input[type=range]::-moz-range-thumb { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+input[type=range]:hover::-webkit-slider-thumb, input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(58,58,60,.12), 0 1px 4px rgba(0,0,0,.25); }
+input[type=range]:hover::-moz-range-thumb, input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 5px rgba(58,58,60,.12), 0 1px 4px rgba(0,0,0,.25); }
+
+/* Splitter */
+.splitter::after { background: #c7c7cc; }
+.splitter:hover, .splitter.drag { background: #d2d2d7; }
+.splitter:hover::after, .splitter.drag::after { background: var(--accent); }
+
+/* Side panel */
+.panel p, .panel li { color: #3a3a3c; }
+.panel td:last-child { color: var(--text); }
+.panel .hint { background: #f5f5f7; border-color: var(--line); color: #3a3a3c; }
+.panel .keys { color: var(--muted); }
+.panel kbd { border-color: var(--hair); color: var(--muted); background: #fff; }
+.panel .space { background: rgba(124, 92, 214, .06); border-color: rgba(124, 92, 214, .3); }
+.panel .space h3 { color: var(--ill); }
+.panel .space small { color: var(--muted); }
+.panel .act { background: #fff; border-color: var(--hair); color: var(--text); }
+.panel .act:hover { background: #f0f0f3; border-color: var(--accent); }
+.panel .bl { color: #3a3a3c; } .panel .bl b { color: var(--text); }
+.panel .bt { background: #e9e9ee; }
+.panel svg.vth { background: #fff; }
+.badge.Standard { background: rgba(31,157,85,.08); }
+.badge.Typical { background: rgba(183,121,31,.08); }
+.badge.Illustrative { background: rgba(124,92,214,.08); }
+
+/* Caption and the journey / tour / history card */
+.caption { background: rgba(255,255,255,.96); border-color: var(--hair); color: var(--text); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+.caption .step { background: var(--text); color: #fff; }
+.card { background: rgba(255,255,255,.97); border-color: var(--hair); box-shadow: 0 12px 40px rgba(0,0,0,.14); }
+.card-head b { color: var(--accent); }
+.card-body { color: #3a3a3c; }
+.card-body h4 { color: var(--text); }
+.card-body code { color: #8a5a00; }
+.card-body td:last-child, .card-body table.cmp td:nth-child(2), .card-body table.cmp td:nth-child(3) { color: var(--text); }
+.card-body .tryrow input { background: #fff; color: var(--text); }
+.card-body .btnlink { background: var(--text); color: #fff; }
+.card-nav button:not(:disabled) { color: var(--text); }
+#cardNext { background: var(--text); color: #fff; }
+
+/* Phone layout */
+.phone-ui .panel { background: rgba(255,255,255,.99); }
+.phone-ui .tool input[type=range]::-webkit-slider-runnable-track, .phone-ui .tool input[type=range]::-moz-range-track { background: #d2d2d7; }
+.phone-ui .tool input[type=range]::-webkit-slider-thumb { background: var(--accent); border-color: #fff; }
+.phone-ui .tool input[type=range]::-moz-range-thumb { background: var(--accent); border-color: #fff; }
+.phone-ui:not(.phone-land) .sheet-grip i { background: #c7c7cc; }
+.phone-ui:not(.phone-land) .sheet-grip .gl { color: var(--muted); }
+.phone-land .panel { box-shadow: -10px 0 30px rgba(0, 0, 0, .12); }
+
+/* phone: rotate hint */
+.phone-ui:not(.phone-land) .rotate-hint { background: rgba(255,255,255,.96); border-color: #d2d2d7; color: #1d1d1f; box-shadow: 0 4px 16px rgba(0,0,0,.08); }

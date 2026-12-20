@@ -1,0 +1,89 @@
+/* Interface polish, as in RAM-3D (splitter, one-line toolbar, full screen, sliders, icons).
+   Self-contained so that it can later be merged into one file shared by every explorer. */
+
+/* Panel width set by the splitter (js/polish.js) */
+.panel { width: var(--panel-w, 380px); }
+@media (max-width: 1100px) { .panel { width: var(--panel-w, 320px); } }
+
+/* Sliders: slim dark track that fills with the accent colour up to the knob (--fill set in js/polish.js) */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 120px; height: 22px; background: transparent; cursor: pointer; --fill: 0%; accent-color: auto; }
+input[type=range]:focus { outline: none; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--fill), #2b3a52 var(--fill)); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #2b3a52; }
+input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #f1f5f9; border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
+input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #f1f5f9; border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.45); transition: transform .15s ease, box-shadow .15s ease; }
+input[type=range]:hover::-webkit-slider-thumb, input[type=range]:focus-visible::-webkit-slider-thumb { transform: scale(1.2); box-shadow: 0 0 0 5px rgba(125, 211, 252, .18), 0 1px 4px rgba(0,0,0,.45); }
+input[type=range]:hover::-moz-range-thumb, input[type=range]:focus-visible::-moz-range-thumb { transform: scale(1.2); box-shadow: 0 0 0 5px rgba(125, 211, 252, .18), 0 1px 4px rgba(0,0,0,.45); }
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.3); }
+input[type=range]:active::-moz-range-thumb { transform: scale(1.3); }
+
+/* Splitter between the view and the panel */
+.splitter { width: 6px; flex: none; cursor: col-resize; background: var(--line); position: relative; }
+.splitter::after { content: ""; position: absolute; left: 2px; top: 50%; width: 2px; height: 40px; margin-top: -20px; border-radius: 1px; background: #475569; }
+.splitter:hover, .splitter.drag { background: #334155; }
+.splitter:hover::after, .splitter.drag::after { background: var(--accent); }
+html.phone-ui .splitter { display: none; }
+
+/* Toolbar: always one line; as the 3D view narrows it tightens in stages */
+.view { container-type: inline-size; container-name: view; }
+.tool { flex-wrap: nowrap; }
+.tool > * { flex: none; }
+@container view (max-width: 1240px) {
+  html:not(.phone-ui) .tool { gap: 5px; padding: 8px 10px; }
+  html:not(.phone-ui) .tool .tb { padding: 7px 8px; }
+  html:not(.phone-ui) #explode { width: 90px; }
+}
+@container view (max-width: 1175px) {
+  html:not(.phone-ui) .tool .tb .tx { display: none; }
+  html:not(.phone-ui) .tool .tb { min-width: 34px; text-align: center; }
+}
+@container view (max-width: 720px) {
+  html:not(.phone-ui) .sl .tx { display: none; }
+  html:not(.phone-ui) .sl { margin-right: 2px; }
+  html:not(.phone-ui) #explode, html:not(.phone-ui) #sectionPos { width: 70px; }
+  html:not(.phone-ui) .tool { left: 12px; right: 12px; gap: 4px; padding: 8px; }
+  html:not(.phone-ui) .tool .tb { padding: 7px 7px; min-width: 32px; }
+  html:not(.phone-ui) .group { gap: 2px; }
+}
+
+/* Splitter drag: picture held still and centred, labels fade; on release the view fades back in */
+.labels { transition: opacity .15s ease; }
+.view.resizing .canvas-host canvas { position: absolute; left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); }
+.view.resizing .labels { opacity: 0; }
+.view.settling .canvas-host canvas { animation: viewSettle .26s ease-out; }
+@keyframes viewSettle { from { opacity: .55; } to { opacity: 1; } }
+
+/* Full screen: only the model and the toolbar */
+html.fs .top, html.fs .panel, html.fs .splitter, html.fs .badgekey, html.fs .scale { display: none !important; }
+
+/* Line icons drawn in SVG (Spin, Rotate, Reset, Sound) */
+.si { width: 14px; height: 14px; vertical-align: -2px; }
+#soundBtn .s-off { display: none; }
+#soundBtn:not(.on) .s-on { display: none; }
+#soundBtn:not(.on) .s-off { display: inline; }
+
+/* Header stays on one line too: on narrower screens History and Tour become icons (tooltips keep the names) */
+.top { flex-wrap: nowrap; }
+.top > * { flex: none; }
+@media (max-width: 1500px) {
+  html:not(.phone-ui) .headbtns .tb .tx { display: none; }
+  html:not(.phone-ui) .headbtns .tb { min-width: 36px; text-align: center; }
+  html:not(.phone-ui) .top { gap: 12px; }
+}
+@media (max-width: 1300px) {
+  html:not(.phone-ui) .crumb button { padding: 4px 8px; }
+  html:not(.phone-ui) .crumb { gap: 2px; }
+  html:not(.phone-ui) .seg button { padding-left: 9px; padding-right: 9px; }
+}
+@media (max-width: 1200px) {
+  html:not(.phone-ui) .headbtns .journey .tx { display: none; }
+  html:not(.phone-ui) .crumb { font-size: 12px; }
+  html:not(.phone-ui) .crumb i { display: none; }
+  html:not(.phone-ui) .brand { font-size: 17px; }
+}
+@media (max-width: 1020px) {
+  html:not(.phone-ui) .brand { display: none; }
+  html:not(.phone-ui) .crumb button { padding: 3px 6px; }
+  html:not(.phone-ui) .seg button { padding-left: 7px; padding-right: 7px; font-size: 12px; }
+}

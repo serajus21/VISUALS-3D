@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU-3D · NVIDIA GeForce MX330 explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Three.js is stored locally in vendor/, so the explorer works offline. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/controls/": "./vendor/three/addons/",
+      "three/addons/environments/": "./vendor/three/addons/",
+      "three/addons/utils/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">GPU-3D<span>GeForce MX330 · GP108</span></div>
+    <nav class="crumb" id="crumb"></nav>
+    <div class="headbtns"><button class="tb" id="tourBtn" title="A short tour of every level">◎ Tour</button><button class="tb" id="twoBtn" title="Iris Xe and the MX330 side by side">⇄ Two GPUs</button><button class="journey" id="journeyBtn" title="Follow one GPU program through every level (build step 5)">➜ Kernel journey</button></div>
+    <div class="seg" id="varSwitch" title="Laptop makers can fit a 25 W or a 12 W version of the MX330">
+      <button data-var="g3" class="on">MX330 · 25 W</button>
+      <button data-var="lp">LP · 12 W</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="view" id="view">
+      <div id="canvasHost" class="canvas-host"></div>
+      <div id="labels" class="labels"></div>
+      <div id="tooltip" class="tip hidden"></div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="caption" class="caption hidden"></div>
+      <div id="card" class="card hidden">
+        <div class="card-head"><b id="cardTitle"></b><button id="cardClose" title="Close">×</button></div>
+        <div id="cardBody" class="card-body"></div>
+        <div class="card-nav"><button id="cardPrev">‹ Back</button><span id="cardStep"></span><button id="cardNext">Next ›</button></div>
+      </div>
+
+      <div class="badgekey">
+        <div><i class="std"></i>Standard: published by NVIDIA, Intel, Micron or PCI-SIG</div>
+        <div><i class="typ"></i>Typical: measured by others, or usual practice</div>
+        <div><i class="ill"></i>Illustrative: simplified, or not public</div>
+      </div>
+      <div class="scale"><div id="scaleBar"></div><span id="scaleText">10 mm</span></div>
+
+      <div class="tool">
+        <label class="sl" title="Take the parts apart (E)">Explode
+          <input type="range" id="explode" min="0" max="100" value="0"></label>
+        <div class="group">
+          <button class="tb on" data-mode="inspect" title="Click to select, drag to turn the view (I)">◉ Inspect</button>
+          <button class="tb" data-mode="move" title="Drag a part anywhere (M)">✥ Move part</button>
+          <button class="tb" data-mode="rotate" title="Turn the selected part with the rings (T)">⟳ Rotate part</button>
+        </div>
+        <button class="tb" id="flip" title="Turn the selected part, or everything, upside down (F)">⇅ Flip</button>
+        <button class="tb" id="section" title="Cut through the model (S)">◩ Cross-section</button>
+        <input type="range" id="sectionPos" class="hidden" min="0" max="100" value="50" title="Position of the cut">
+        <button class="tb" id="xray" title="See through the silicon and the heat pipe (X)">◌ X-ray</button>
+        <button class="tb on" id="labelsBtn" title="Show or hide names (L)">Aa Labels</button>
+        <button class="tb" id="spaceBtn" title="Add notes on how space and radiation affect each part (P)">✦ Space notes</button>
+        <button class="tb" id="reset" title="Put everything back (R)">⌂ Reset</button>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

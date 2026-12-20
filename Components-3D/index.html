@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components-3D · Your laptop, taken apart in 3D</title>
+  <meta name="description" content="Interactive 3D models of a laptop's CPU, RAM, GPU and SSD, from the whole part down to the transistor.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="hub/hub.css">
+  <!-- Three.js is not copied again: the home page borrows the copy already stored in RAM-3D/vendor (works offline). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./RAM-3D/vendor/three/three.module.js",
+      "three/addons/": "./RAM-3D/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Components-3D<span>Your laptop, taken apart down to the transistor</span></a>
+    <nav class="nav" id="nav"></nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div id="stage" class="stage"></div>
+    <div id="labels" class="labels"></div>
+    <div class="intro">
+      <div class="eyebrow">Interactive 3D models · ASUS VivoBook X513EP</div>
+      <h1>Take your computer apart, one layer at a time.</h1>
+      <p>Four explorers, each built on the real part inside your laptop. Lift a component off the board, turn it in your hand, and dive from the whole part down to the single transistor or cell that stores a bit.</p>
+      <div class="chain"><b class="on">Board</b><i>›</i><b>Component</b><i>›</i><b>Package</b><i>›</i><b>Die</b><i>›</i><b>Unit</b><i>›</i><b>Cell / transistor</b></div>
+      <a class="cta" href="#explorers">◎ Choose a part below, or click one on the board</a>
+    </div>
+    <div class="mode" id="mode" title="Lift the parts off the board, or seat them (E)">
+      <button data-m="1" class="on">Exploded</button><button data-m="0">Assembled</button>
+    </div>
+    <div class="illu"><i></i>Illustrative board: simplified, not the true X513EP layout</div>
+    <div class="hint">Drag to turn · Scroll to zoom · Click a part to open its explorer</div>
+  </section>
+
+  <section class="sec" id="explorers">
+    <h2>The four explorers</h2>
+    <div class="lead">Each one opens in its own page; your browser's Back button returns you here. Every view inside is marked Standard, Typical or Illustrative, so you always know how exact it is.</div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="foot">
+    <div class="box"><h4>How the four connect</h4>
+      <div class="flow"><span>SSD</span>→<span>RAM</span>→<span>CPU</span>⇄<span>GPU</span></div>
+      <p>A file is read from the SSD into RAM, the CPU fetches it through its caches, and the GPU is handed work across PCIe. The journeys inside the explorers pass you from one to the next.</p></div>
+    <div class="box"><h4>How exact is each view</h4>
+      <div><i class="d std"></i>Standard: published in a specification or by the maker</div>
+      <div><i class="d typ"></i>Typical: measured by others, or usual practice</div>
+      <div><i class="d ill"></i>Illustrative: simplified, or not public</div></div>
+    <div class="box"><h4>Running it</h4>
+      <div><code>./hub/run.sh</code> from this folder, then open <code>localhost:8080</code></div>
+      <p>It also starts the explorers on ports 8000–8003, so the links between them keep working. Works offline.</p></div>
+  </section>
+
+  <script type="module" src="hub/hub.js"></script>
+</body>
+</html>
