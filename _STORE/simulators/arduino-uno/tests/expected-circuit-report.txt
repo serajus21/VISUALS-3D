@@ -1,0 +1,22 @@
+T20 the circuit solver against independent calculations
+    divider 10k/10k from 5 V: 2.4999999 V in 4 iterations
+    ok    a 10k/10k divider gives 2.5 V (within 1 uV)
+    RC 10k x 100nF after 1 ms: 3.159683 V (backward Euler's formula 3.159683 V, the exponential 3.160603 V)
+    ok    the steps follow backward Euler exactly (within 1 uV)
+    error against the exponential: 919 uV; predicted for backward Euler: 920 uV
+    ok    its error from the exponential is the one theory predicts for backward Euler (within 5 %)
+    diode (Is 1e-14 A) with 1k from 5 V: 0.688309 V; bisection 0.688309 V; 13 iterations from 0 V
+    ok    the junction voltage matches an independent bisection (within 1 uV)
+    PMOS, gate at 0 V, 100 ohm load: 4.994050 V; bisection 4.994050 V
+    ok    the load voltage matches the level-1 equations (within 0.2 mV; the model rounds its threshold by 20 mV)
+    gate at 5 V: 0.000 mV on the load
+    ok    with the gate at the source voltage it is off
+    follower at 3 V with 1k load: 2.999993 V
+    ok    a follower repeats its input (within 1 mV, from the open-loop gain)
+    comparator 2.5 V against 3.3 V: 0.0100 V; 4.0 V against 3.3 V: 4.9875 V
+    ok    as a comparator it swings to within its stated drop of each rail
+    regulator 5.0 V, 50 mA load: from 9 V 4.9975 V; from 5.5 V 4.3976 V; from 0 V 0.0000 V
+    ok    regulates at 5 V, follows the input less the dropout below that, and gives nothing from nothing
+    a group with its rail held at 4 V: 3.000000 V
+    ok    a node outside the group acts as an ideal source and is left alone
+SUMMARY: 10 passed, 0 failed

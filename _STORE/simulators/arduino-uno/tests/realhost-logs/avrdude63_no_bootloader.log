@@ -1,0 +1,71 @@
+    0.066055 L 1 (66.055 ms after the previous change)
+    1.066066 L 0 (1000.010 ms after the previous change)
+    1.507285 OPEN (DTR on)
+    1.507285 BAUD 115200
+    1.507285 DTR 0
+    1.757127 DTR 1
+    1.823657 L 1 (757.591 ms after the previous change)
+    2.057922 H>B 30 20
+    2.308336 H>B 30 20
+    2.558583 H>B 30 20
+    2.823667 L 0 (1000.010 ms after the previous change)
+    3.823678 L 1 (1000.010 ms after the previous change)
+    4.823686 L 0 (1000.008 ms after the previous change)
+    5.823696 L 1 (1000.010 ms after the previous change)
+    6.823707 L 0 (1000.011 ms after the previous change)
+    7.563484 H>B 30 20
+    7.823717 L 1 (1000.010 ms after the previous change)
+    8.823727 L 0 (1000.010 ms after the previous change)
+    9.823735 L 1 (1000.008 ms after the previous change)
+   10.823744 L 0 (1000.009 ms after the previous change)
+   11.823755 L 1 (1000.011 ms after the previous change)
+   12.565716 H>B 30 20
+   12.823764 L 0 (1000.009 ms after the previous change)
+   13.823775 L 1 (1000.011 ms after the previous change)
+   14.823784 L 0 (1000.009 ms after the previous change)
+   15.823794 L 1 (1000.010 ms after the previous change)
+   16.823805 L 0 (1000.010 ms after the previous change)
+   17.569880 H>B 30 20
+   17.823815 L 1 (1000.010 ms after the previous change)
+   18.823824 L 0 (1000.010 ms after the previous change)
+   19.823834 L 1 (1000.010 ms after the previous change)
+   20.823844 L 0 (1000.010 ms after the previous change)
+   21.823854 L 1 (1000.010 ms after the previous change)
+   22.573677 H>B 30 20
+   22.823863 L 0 (1000.009 ms after the previous change)
+   23.823871 L 1 (1000.007 ms after the previous change)
+   24.823880 L 0 (1000.009 ms after the previous change)
+   25.823891 L 1 (1000.011 ms after the previous change)
+   26.823900 L 0 (1000.009 ms after the previous change)
+   27.578558 H>B 30 20
+   27.823911 L 1 (1000.011 ms after the previous change)
+   28.823920 L 0 (1000.009 ms after the previous change)
+   29.823933 L 1 (1000.014 ms after the previous change)
+   30.823943 L 0 (1000.010 ms after the previous change)
+   31.823953 L 1 (1000.010 ms after the previous change)
+   32.581894 H>B 30 20
+   32.823963 L 0 (1000.010 ms after the previous change)
+   33.823973 L 1 (1000.010 ms after the previous change)
+   34.823983 L 0 (1000.010 ms after the previous change)
+   35.823993 L 1 (1000.010 ms after the previous change)
+   36.824002 L 0 (1000.009 ms after the previous change)
+   37.585730 H>B 30 20
+   37.824013 L 1 (1000.011 ms after the previous change)
+   38.824022 L 0 (1000.009 ms after the previous change)
+   39.824033 L 1 (1000.011 ms after the previous change)
+   40.824045 L 0 (1000.012 ms after the previous change)
+   41.824056 L 1 (1000.011 ms after the previous change)
+   42.589380 H>B 30 20
+   42.824069 L 0 (1000.012 ms after the previous change)
+   43.824079 L 1 (1000.010 ms after the previous change)
+   44.824089 L 0 (1000.010 ms after the previous change)
+   45.824099 L 1 (1000.010 ms after the previous change)
+   46.824109 L 0 (1000.010 ms after the previous change)
+   47.593251 H>B 30 20
+   47.824119 L 1 (1000.010 ms after the previous change)
+   48.824129 L 0 (1000.010 ms after the previous change)
+   49.824139 L 1 (1000.010 ms after the previous change)
+   50.824148 L 0 (1000.009 ms after the previous change)
+   51.824159 L 1 (1000.011 ms after the previous change)
+   52.824168 L 0 (1000.009 ms after the previous change)
+end at 52.865743 s; bytes to 328P 24, to host 0, framing errors 0

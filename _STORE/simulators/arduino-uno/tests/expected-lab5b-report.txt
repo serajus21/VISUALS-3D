@@ -1,0 +1,69 @@
+T43 an SG90 on pin 9 with the Servo library (brown to ground, red to 5 V, orange to pin 9)
+    ok    the lab loads
+    write(0): the servo sees 544.4 µs (the library: 544 µs, less its 2-tick trim); at rest at 4.210°, by the sheet's line (0.5 ms 0°, 2.4 ms 180°) 4.210°
+    ok    write(0) gives a pulse within 6 µs of 544 µs
+    ok    it rests at the angle the sheet's line gives for that pulse
+    write(180): moving 284.0 ms at 4.946 V; by hand 175.79° / (600°/s x 4.946 / 4.8) = 284.3 ms
+    drawing 155.3 mA in the last 0.5 ms report, which ends as it arrives; 6.23 mA at rest (ASSUMED: 220 mA moving, 6 mA holding, at 4.8 V)
+    ok    it takes the hand-calculated time to travel, within the 0.5 ms of this test's steps
+    write(90): 1472.4 µs, at 92.126° (the library's 90 is 1472 µs, the servo's middle 1450 µs)
+    ok    write(90): 1472 µs within 6 µs, and the angle the line gives
+T44 an HC-SR04 (trigger on 7, echo on 8) read with pulseIn
+    100 cm at 20 °C: pulseIn 5791 µs; by hand 2d / c = 5827.3 µs (c = 343.21 m/s); distance by the guide's uS / 58: 99.8 cm
+    10 cm at 20 °C: pulseIn 577 µs; by hand 2d / c = 582.7 µs (c = 343.21 m/s); distance by the guide's uS / 58: 9.9 cm
+    100 cm at 0 °C: pulseIn 6000 µs; by hand 2d / c = 6036.8 µs (c = 331.30 m/s); distance by the guide's uS / 58: 103.4 cm
+    ok    pulseIn reads the echo's width as by hand, less 6.2 µs for each timer 0 interrupt inside it, within 3 µs
+    5 m (out of range): pulseIn 37774 µs
+    ok    nothing in range: the echo stays high 38 ms (assumed), read as above
+T45 an HC-SR501 (output on pin 2), delay 5 s, repeatable trigger
+    motion from 10 s; the output rises at 30.00 s after power (the warm-up, 30 s); at 3.300 V
+    ok    silent while warming up: the output rises at 30 s
+    ok    its high level is 3.3 V
+    motion ends: the output falls 5.00 s later (the delay); motion at once again: it rises 3.00 s later (blind 3 s)
+    ok    repeatable: the delay runs from the end of the motion, 5 s
+    ok    after the delay it is blind for 3 s
+T46 two DS18B20s on pin 2, 4.7 kOhm to 5 V, with OneWire and DallasTemperature
+    found 2 devices
+    ok    the ROM search finds both
+    12 bits: index 0 -10.1250 °C, index 1 25.0625 °C (set: -10.125 and 25.0625)
+    ok    12-bit readings exact, the CRC accepted (the library gives -127 otherwise)
+    9 bits: -10.0000 °C and 25.0000 °C (by hand: to the nearest 0.5 °C, -10.0 and 25.0)
+    ok    9-bit readings, rounded to 0.5 °C
+    index 0 at 85.5 °C: 85.5000 °C
+    ok    after a change of resolution and temperature, read again: 85.5 °C
+T47 a DHT11 on pin 2 and a DHT22 on pin 3, 10 kOhm pull-ups, with Adafruit's DHT library
+    DHT11: 48.00 %RH, 23.00 °C (set 47.6 and 23.4: whole units, 48 and 23)
+    DHT22: 61.70 %RH, -5.30 °C (set 61.7 and -5.3)
+    ok    DHT11: rounded to whole units
+    ok    DHT22: tenths, and the sign of a temperature below zero
+    asked again 0.7 s later, after a change: DHT22 -5.30 °C
+    ok    within its 2 s it sends its last reading again (assumed)
+    after 2 s more: 30.10 °C, 40.00 %RH
+    ok    then the new values
+T48 a PEC11R encoder: A on pin 2, B on pin 3, C to ground, its switch on pin 4
+    turned 5 clockwise: count 5; then 3 back: 2 (the lab's position 2)
+    ok    through the bounce, the state table counts every detent, both ways
+    pressed: pin 4 reads 0, released: 1
+    ok    its push switch pulls pin 4 low
+T49 an L293D: 9 V on VCC2, 5 V on VCC1, 100 Ohm between 1Y and 2Y; 1A on D4, 2A on D7, 1,2EN on D8
+    forward: 70.8395 mA; by hand, VCC2 - GND = 8.9887 V less the source and sink drops: 70.8395 mA; 1Y 7.966 V, 2Y 0.879 V
+    ok    the load's current equals the hand calculation within 0.01 %
+    reversed: -70.8395 mA
+    ok    reversed: the same current the other way
+    disabled: 0.00 nA
+    ok    1,2EN low: both outputs off
+T50 an L298 driving the FA-130RA from a 5 V bench supply; IN1 on D4, IN2 on D7, ENA on D8
+    running: 14423.0 r/min at 150.01 mA; by hand 14423.1 r/min (OUT1 - OUT2 3.487 V, less 0.15 A through the winding and the two contacts); Mabuchi at 3 V: 12 300 r/min
+    ok    no load: 0.15 A, and the speed the table gives for its voltage, within 0.1 %
+    the speed passed 63.2 % of its final speed after 39.00 ms; by hand 20 ms x (R + contacts + bridge) / R = 36.16 ms (20 ms: the winding alone, assumed)
+    ok    it spins up with the time constant its whole circuit gives (to 15 % over, the junctions' share)
+    held still: 1.3320 A; by hand (no back-EMF) 1.3320 A
+    ok    held: it stands, and draws its stall current through the bridge
+T51 a 28BYJ-48 through a ULN2003A from pins 8-11, with the Stepper library (2048 steps per turn)
+    setSpeed(10), step(512): requests done 1; the shaft turned -89.8242°, steps lost 0; by hand 511 x 2 x 5.625° / 64 = 89.8242° (the first step lines the rotor up)
+    ok    511 full steps exactly, none lost
+    a coil on: 83.97 mA through the ULN2003A at VCE(sat) 0.760 V (the sheet: 0.9 V typ., 1.1 V max. at 100 mA)
+    ok    its saturation voltage lies within the sheet's at this current
+    setSpeed(40): 1365 steps a second, above out-traction (1000 Hz): the shaft at -90.0000°, steps lost 384
+    ok    too fast: after its first step it does not follow (it only hums)
+SUMMARY: 30 passed, 0 failed

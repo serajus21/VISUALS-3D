@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uno Codespace</title>
+<meta name="claude:search" content="A browser workbench for an Arduino Uno: write a sketch, verify and upload it through the real bootloader protocol, and watch the board respond. It has a code editor, a serial monitor and an inspector for the ATmega328P, a 3D bench with tools, and a circuit lab where LEDs, RGB LEDs, resistors, buttons, potentiometers, capacitors, diodes, transistors, MOSFETs, buzzers, temperature sensors and relays plug into a breadboard beside the board, with a bench supply and a multimeter. It resembles the Arduino IDE beside a lifelike drawing of the board.">
+<meta name="codespace-token" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="bar">
+  <div class="actions">
+    <button id="verify" class="round" title="Verify: compile the sketch (Ctrl+R)" aria-label="Verify">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    <button id="upload" class="round primary" title="Upload: compile, then send to the board (Ctrl+U)" aria-label="Upload">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+  </div>
+  <button id="sketch-name" class="sketch" aria-haspopup="true" aria-expanded="false" title="Open an example or a .hex file">
+    <span id="sketch-title">Blink</span><span id="sketch-dirty" class="dirty" hidden> (edited)</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+  <div class="views" role="tablist" aria-label="View">
+    <button role="tab" data-view="code" aria-selected="true">Codespace</button>
+    <button role="tab" data-view="bench" aria-selected="false">Bench</button>
+    <button role="tab" data-view="lab" aria-selected="false">Circuit Lab</button>
+  </div>
+  <div id="status" class="status" aria-live="polite"><span class="dot"></span><span id="status-text">Starting the board</span></div>
+  <div id="menu" class="menu" role="menu" hidden></div>
+  <input id="hex-file" type="file" accept=".hex,.ihx,text/plain" hidden>
+</header>
+
+<main id="main">
+  <section id="editor-pane" class="editor-pane" aria-label="Sketch"></section>
+
+  <section class="stage" aria-label="The board">
+    <div id="board" class="board"></div>
+    <div id="upload-meter" class="meter" hidden><div></div></div>
+    <p class="board-hint">Hold <b>RESET</b> to restart the chip. Click the USB plug to unplug the board.</p>
+  </section>
+
+  <section id="bench" class="bench" aria-label="The Bench: the board in three dimensions" hidden>
+    <div id="bench-view" class="bench-view"></div>
+    <div id="bench-tip" class="bench-tip" hidden></div>
+    <div class="bench-rack">
+      <div class="rack-row" role="radiogroup" aria-label="Tool">
+        <button data-tool="hand" aria-checked="true" role="radio" title="Hand: carry parts and the board, press RESET, plug and unplug the cables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V5a1.5 1.5 0 0 1 3 0v5.5"/><path d="M14 10.5V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5V9.5a1.5 1.5 0 0 1 3 0V15a6.5 6.5 0 0 1-6.5 6.5h-1.3a6 6 0 0 1-4.8-2.4L4.2 15.6a1.6 1.6 0 0 1 2.5-2L8 15"/></svg><span>Hand</span><kbd>1</kbd></button>
+        <button data-tool="iron" aria-checked="false" role="radio" title="Soldering iron: press and hold on a joint to melt it, or to solder a seated part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2.5l7 7-2.8 2.8-7-7z"/><path d="M13.2 9.2L6 16.4"/><path d="M6 16.4l-3.2 4.8 4.8-3.2"/><path d="M4 9c.8-.8.8-1.7 0-2.5s-.8-1.7 0-2.5"/></svg><span>Iron</span><kbd>2</kbd></button>
+        <button data-tool="air" aria-checked="false" role="radio" title="Hot air: press and hold over a part until the solder underneath melts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8v7l-2 3h-4l-2-3z"/><path d="M8 6h8"/><path d="M9 15.5c.9.9-.9 1.8 0 2.7s-.9 1.8 0 2.7"/><path d="M12 15.5c.9.9-.9 1.8 0 2.7s-.9 1.8 0 2.7"/><path d="M15 15.5c.9.9-.9 1.8 0 2.7s-.9 1.8 0 2.7"/></svg><span>Hot air</span><kbd>3</kbd></button>
+        <button data-tool="extractor" aria-checked="false" role="radio" title="IC extractor: press and hold on the ATmega328P to rock it out of its socket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8l-2 3v7M17 3v8l2 3v7M7 7h10"/></svg><span>Extractor</span><kbd>4</kbd></button>
+        <button data-tool="acid" aria-checked="false" role="radio" title="Decap acid: press and hold on a chip to dissolve its epoxy and bare the die"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 4.6l2.6-2.6a2.4 2.4 0 0 1 3.4 3.4l-2.6 2.6"/><path d="M12.8 6l5.2 5.2"/><path d="M15.5 8.7L8 16.2l-3.3.9.9-3.3 7.5-7.5"/><path d="M5.5 22a1.6 1.6 0 0 1-1.6-1.6c0-1 1.6-2.9 1.6-2.9s1.6 1.9 1.6 2.9A1.6 1.6 0 0 1 5.5 22z"/></svg><span>Acid</span><kbd>5</kbd></button>
+        <button data-tool="meter" aria-checked="false" role="radio" title="Multimeter: put the red probe, then the black, on pads, pins or header sockets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6h8v4H8zM12 14.5v.01M9 18h6"/></svg><span>Meter</span><kbd>6</kbd></button>
+        <button data-tool="loupe" aria-checked="false" role="radio" title="Magnifier: click anything to come close to it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/></svg><span>Magnifier</span><kbd>7</kbd></button>
+      </div>
+      <div class="rack-row small" aria-label="Actions">
+        <button data-act="turn" title="Turn (R)" aria-label="Turn (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v4.5h-4.5"/></svg><span>Turn</span><kbd>R</kbd></button>
+        <button data-act="flip" title="Flip over (F)" aria-label="Flip over (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M8.5 7L4 12l4.5 5z"/><path d="M15.5 7L20 12l-4.5 5"/></svg><span>Flip over</span><kbd>F</kbd></button>
+        <button data-act="home" title="My view" aria-label="My view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>My view</span></button>
+        <button data-act="table" title="Whole table" aria-label="Whole table"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v14M15 5v14"/></svg><span>Whole table</span></button>
+        <button data-act="reset" title="Start over" aria-label="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v4.5h4.5"/></svg><span>Start over</span></button>
+        <button data-act="sound" title="Sound on or off (M)" aria-label="Sound on or off (M)" id="bench-sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.2 5.8a8.8 8.8 0 0 1 0 12.4"/></svg><span>Sound</span><kbd>M</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab" class="lab" aria-label="The Circuit Lab: a breadboard beside the Uno" hidden>
+    <div id="lab-view" class="lab-view"></div>
+  </section>
+
+  <section class="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="sketch" class="tab-sketch">Sketch</button>
+      <button role="tab" data-tab="output">Output</button>
+      <button role="tab" data-tab="serial">Serial Monitor<span id="serial-dot" class="tabdot" hidden></span></button>
+      <button role="tab" data-tab="inspector">Inspector</button>
+      <button role="tab" data-tab="parts">Parts</button>
+      <button role="tab" data-tab="bench" class="tab-bench">Bench</button>
+      <button role="tab" data-tab="lab" class="tab-lab">Lab</button>
+    </nav>
+
+    <div id="tab-output" class="tabbody" role="tabpanel">
+      <pre id="output" class="log"></pre>
+    </div>
+
+    <div id="tab-serial" class="tabbody" role="tabpanel" hidden>
+      <div class="row tools">
+        <label class="switch"><input id="connect" type="checkbox"><span></span>Connected</label>
+        <label class="field">Baud
+          <select id="baud"></select></label>
+        <label class="field">Line ending
+          <select id="ending">
+            <option value="">No line ending</option><option value="\n">Newline</option>
+            <option value="\r">Carriage return</option><option value="\r\n">Both NL and CR</option></select></label>
+        <button id="clear" class="quiet">Clear</button>
+      </div>
+      <pre id="monitor" class="log monitor" aria-live="off"></pre>
+      <form id="send-form" class="row send">
+        <input id="send-text" type="text" autocomplete="off" placeholder="Message to send to the board">
+        <button class="quiet" type="submit">Send</button>
+      </form>
+      <p id="monitor-hint" class="hint">Connecting opens the board's serial port. On a real Uno that restarts the sketch, and it does here too.</p>
+    </div>
+
+    <div id="tab-inspector" class="tabbody" role="tabpanel" hidden>
+      <div class="row tools">
+        <button id="run" class="quiet">Pause</button>
+        <button id="step" class="quiet" disabled>Step one instruction</button>
+        <label class="field">Speed
+          <select id="speed"><option value="1">Real time</option><option value="0.1">One tenth</option>
+            <option value="0.01">One hundredth</option></select></label>
+      </div>
+      <div id="inspector" class="insp"></div>
+    </div>
+
+    <div id="tab-parts" class="tabbody" role="tabpanel" hidden>
+      <div class="row tools">
+        <label class="switch"><input id="jack" type="checkbox"><span></span>9 V adapter in the power jack</label>
+        <span id="rails" class="rails"></span>
+      </div>
+      <div class="partsbody">
+        <p class="hint" style="padding:10px 0 4px">Take a part off the board and see what follows. Every voltage and current is worked out
+          from Arduino's own circuit; USB signalling and the clocks follow stated rules.</p>
+        <div id="parts" class="parts"></div>
+      </div>
+    </div>
+
+    <div id="tab-lab" class="tabbody" role="tabpanel" hidden>
+      <div class="row tools">
+        <label class="switch"><input id="lab-usb" type="checkbox" checked><span></span>USB cable</label>
+        <span id="lab-stat" class="rails"></span>
+      </div>
+      <div class="labbody">
+        <p id="lab-help" class="hint"></p>
+        <div id="lab-panel"></div>
+      </div>
+    </div>
+
+    <div id="tab-bench" class="tabbody" role="tabpanel" hidden>
+      <div class="row tools">
+        <label class="switch"><input id="bench-usb" type="checkbox" checked><span></span>USB cable</label>
+        <label class="switch"><input id="bench-jack" type="checkbox"><span></span>9 V adapter</label>
+      </div>
+      <div class="benchbody">
+        <p id="tool-help" class="hint"></p>
+        <div id="dmm" class="dmm" hidden>
+          <div class="dmm-face">
+            <div class="dmm-lcd" aria-live="polite"><span id="dmm-value">- - - -</span><small id="dmm-unit"></small><i id="dmm-beep" hidden>♪</i></div>
+            <div class="dmm-modes" role="radiogroup" aria-label="Function">
+              <button data-mode="0" role="radio" aria-checked="true">V&#x2393;</button>
+              <button data-mode="1" role="radio" aria-checked="false">&Omega;</button>
+              <button data-mode="2" role="radio" aria-checked="false">Diode</button>
+              <button data-mode="3" role="radio" aria-checked="false">Beep</button>
+            </div>
+          </div>
+          <div class="dmm-leads">
+            <button id="lead-red" class="lead red" aria-pressed="true"><i></i><span>Red: <b id="red-at">not placed</b></span></button>
+            <button id="lead-black" class="lead black" aria-pressed="false"><i></i><span>Black: <b id="black-at">not placed</b></span></button>
+            <button id="leads-clear" class="quiet">Take the probes off</button>
+          </div>
+          <p id="dmm-note" class="hint"></p>
+        </div>
+        <div id="part-card" class="card partcard" hidden></div>
+        <div id="tray" class="tray" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

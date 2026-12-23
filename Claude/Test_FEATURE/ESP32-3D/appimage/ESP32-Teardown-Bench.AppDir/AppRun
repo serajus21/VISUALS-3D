@@ -1,0 +1,27 @@
+#!/bin/sh
+# ESP32 Teardown Bench: opens the bench page in its own app window, using a browser already installed.
+HERE="$(dirname "$(readlink -f "$0")")"
+# Copy the page out of the AppImage first: the AppImage is unmounted as soon as this script ends,
+# and a browser that is already running would otherwise lose the file.
+DEST="${XDG_DATA_HOME:-$HOME/.local/share}/esp32-teardown-bench"
+mkdir -p "$DEST"
+cp -f "$HERE/usr/share/esp32-bench/workbench-dark.html" "$DEST/workbench-dark.html"
+URL="file://$DEST/workbench-dark.html"
+
+# Chromium-family browsers: a clean app window, no tabs or address bar
+for b in google-chrome google-chrome-stable chromium chromium-browser brave-browser microsoft-edge vivaldi; do
+  if command -v "$b" >/dev/null 2>&1; then
+    exec "$b" --app="$URL" --class=esp32-teardown-bench --window-size=1400,900 "$@"
+  fi
+done
+# Flatpak builds of Chrome or Chromium
+if command -v flatpak >/dev/null 2>&1; then
+  for id in com.google.Chrome org.chromium.Chromium com.brave.Browser; do
+    if flatpak info "$id" >/dev/null 2>&1; then
+      exec flatpak run "$id" --app="$URL" --window-size=1400,900 "$@"
+    fi
+  done
+fi
+# Firefox has no app mode: a new window instead
+if command -v firefox >/dev/null 2>&1; then exec firefox --new-window "$URL"; fi
+exec xdg-open "$URL"

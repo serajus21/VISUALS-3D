@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ESP32 Teardown Bench
+Comment=Take an ESP32 dev board apart and put it back together in 3D
+Exec=AppRun
+Icon=esp32-teardown-bench
+Categories=Education;Electronics;
+Terminal=false
+StartupWMClass=esp32-teardown-bench

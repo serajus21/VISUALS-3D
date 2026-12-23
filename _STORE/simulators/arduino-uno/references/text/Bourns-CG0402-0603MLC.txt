@@ -1,0 +1,238 @@
+                                                                Features                                                       Applications
+
+
+                NT
+                                                                ■ RoHS compliant*                                              ■ HDMI 1.4
+
+
+             IA
+           PL
+         M
+       CO                                                       ■ ESD protection >25 kV                                        ■ Digital Visual Interface (DVI)
+      S
+    oH
+
+
+                                                                ■ Low capacitance <0.5 pF                                      ■ USB 3.0 / USB OTG
+  *R
+
+
+
+
+                                                                ■ Low leakage current <50 nA                                   ■ Memory protection
+                                                                                                                               ■ SIM card ports
+
+
+
+
+                                                                ChipGuard® MLC Series - ESD Protectors
+
+  General Information                                                                                                                Device Symbol
+
+The ChipGuard® MLC Series has been specifically designed to protect sensitive electronic
+components from electrostatic discharge damage. The MLC family has been designed to
+protect equipment to IEC61000-4-2, Level 4 (±8 kV Contact / ±15 kV Air Discharge) ESD
+specifications targeted for high speed USB 3.0/USB OTG, HDMI 1.4, DVI or IEEE1394
+applications.
+
+The ChipGuard® MLC Series has been manufactured to provide low 0.5 pF capacitance and                                                                   V
+leakage currents less than 50 nA with excellent clamp qualities, making the family almost
+transparent under normal working conditions.
+
+
+  Electrical Characteristics @ 25 °C (unless otherwise noted)
+
+                                                                    CG0402MLC-                                                        CG0603MLC-
+ Parameter                           Symbol                                                                                                                                 Unit
+                                                3.3LG    05LG     12LG    3.3LGA      05LGA   12LGA 3.3LE 05E 05LE              12E     12LE   3.3LEA     05LEA   12LEA
+ Typical Continuous
+                                      VDC        3.3       5        12      3.3         5         12    3.3         5      5     12      12     3.3         5         12     V
+ Operating Voltage
+ Typical Clamping
+                                       VC         25      25        25       25        25         25     25       20      25     30      25        25       25        25     V
+ Voltage (Note 1)
+ Maximum Capacitance
+                                       CO                                                                     0.5                                                           pF
+ @ 1 VRMS 1 MHz
+ Maximum Leakage
+                                        IL        5        5        5         5         5         5      5        50       5     50      5         5        5         5     nA
+ Current @ Max. VDC
+ Typical Trigger
+                                       VT        250      250     250       250        250    250       250 150 250             150     250     250        250        250    V
+ Voltage (Note 2)
+ Maximum Response
+                                       RT                                                                     1                                                             ns
+ Time
+ ESD Protection:
+ Per IEC 61000-4-2
+ Level 4
+   Min. Contact Discharge                                                                                   ±8                                                              kV
+   Min. Air Discharge                                                                                  ±15 (Note 3)                                                         kV
+   Min. Air Discharge                                                                                      ±25                                                              kV
+ Operating Temperature               TOPR              -40 to +85                   -40 to +125                         -40 to +85                      -40 to +125         ˚C
+ Storage Temperature                 TSTG                                                              -55 to +150                                                          ˚C
+
+Notes: 1. Per IEC 61000-4-2, Level 4 8 kV Contact Discharge. Measurement 30 ns after initiation of pulse.
+       2. Per IEC 61000-4-2, Level 4 8 kV Contact Discharge. Measurement at maximum pulse voltage.
+       3. IEC 61000-4-2 ESD Performance for CG0603MLC-05E and CG0603MLC-12E devices will meet minimum 100 reps.
+          Some shifting in characteristics may occur when tested over several hundred ESD pulses. All other part numbers listed will meet
+          IEC 61000-4-2 ESD Performance with minimum 1000 reps without degradation in performance.
+
+
+
+
+*RoHS Directive 2002/95/EC Jan 27 2003 including Annex.
+Specifications are subject to change without notice.
+Customers should verify actual device performance in their specific applications.
+                      ChipGuard® MLC Series - ESD Protectors
+
+                   Product Dimensions                                                                                                  Recommended Pad Layout
+                                                                                              A                                                                                 A
+
+
+                                                      W                                                                      MM
+                                                                                                       DIMENSIONS:
+                                                                                                                          (INCHES)
+
+                                                                                    B
+                                     L
+                                                                                                                                                       C                            B
+
+                                                                                                                                                                D
+
+
+                                                          CG0402                                  CG0603                                               CG0402                CG0603
+                      Dimension                            Series                                  Series                               Dim.            Series                Series
+                                                        1.00 ± 0.15                           1.60 ± 0.20                                                    0.51               0.76
+                            L                                                                                                             A
+                                                      (0.04 ± 0.006)                        (0.064 ± 0.008)                                                (0.020)            (0.030)
+                                                        0.50 ± 0.10                           0.80 ± 0.20                                                    0.61               1.02
+                            W                                                                                                             B
+                                                      (0.02 ± 0.004)                        (0.032 ± 0.008)                                                (0.024)            (0.040)
+                                                       0.36 ± 0.05                            0.45 ± 0.10                                                    0.51               0.50
+                            A                                                                                                             C
+                                                     (0.014 ± 0.002)                        (0.018 ± 0.004)                                                (0.020)            (0.020)
+                                                        0.25 ± 0.15                           0.30 ± 0.20                                                    1.70               2.54
+                            B                                                                                                             D
+                                                      (0.10 ± 0.006)                        (0.012 ± 0.008)                                                (0.067)            (0.100)
+
+
+                   Solder Reflow Recommendations
+
+                            Preheat Stages 1-3       Soldering              Cooling
+                    300
+                                                                                                      A     Stage 1 Preheat          Ambient to Preheating            30 s to 60 s
+                    250                                                                                                              Temperature
+                    200                                                                               B     Stage 2 Preheat          140 °C to 160 °C                 60 s to 120 s
+Temperature (°C)
+
+
+
+
+                                                                                                      C     Stage 3 Preheat          Preheat to 200 °C                20 s to 40 s
+                    150
+                                                                                                      D     Main Heating             200 °C                           60 s to 70 s
+                                                                                                                                     210 °C                           55 s to 65 s
+                    100
+                                                                                                                                     220 °C                           50 s to 60 s
+                     50
+                                                                                                                                     230 °C                           40 s to 50 s
+                                                                                                                                     240 °C                           30 s to 40 s
+                      0                                                                               E     Cooling                  200 °C to 100 °C                 1 °C/s to 4 °C/s
+                                  110 sec. (min.)         30-70           120 sec. (min.)
+                                                           sec.
+
+                                                     Time (seconds)
+
+
+•                  This product can be damaged by rapid heating, cooling or localized heating.
+•                  Heat shocks should be avoided. Preheating and gradual cooling recommended.
+•                  Excessive solder can damage the device. Print solder thickness of 150 to 200 um recommended.
+•                  Solder gun tip temperature should be kept below 280 °C and should not touch the device directly. Contact should be less than 3 seconds.
+                   A solder gun under 30 watts is recommended.
+
+
+
+
+                                                                                                                                        Specifications are subject to change without notice.
+                                                                                                            Customers should verify actual device performance in their specific applications.
+        ChipGuard® MLC Series - ESD Protectors
+
+  Packaging Dimensions
+
+                                                                                                                                      13.0 ± 1.0
+                                                                                                                                    (0.52 ± 0.04)
+                                                        8.00 ± 0.30
+                                                       (0.32 ± 0.012)
+         4.00 ± 0.10
+                                                                   C
+        (0.16 ± 0.004)
+                                       1.50 ± 0.10
+                                      (0.06 ± 0.004)                                                                                                 62.0 ± 1.50
+                                                                                                                      2.0 ± 0.50
+                                                                                                                                                    (2.48 ± 0.06)
+                                                                                                                    (0.08 ± 0.02)
+        L
+                                                                                                                                                     13.0 ± 0.50
+                                                                                                                                                    (0.52 ± 0.02)
+
+
+
+
+ TOP                              G             D
+ TAPE                                                                                                21.0 ± 0.80
+                                                        3.50 ± 0.05                                (0.84 ± 0.032)                                               180.8 ± 2.0
+                         W                                                                                                                                     (7.12 ± 0.08)
+                                                       (0.14 ± 0.002)
+
+    NOTES: TAPE MATERIAL IS PAPER.
+                               0.60 ± 0.05
+           TAPE THICKNESS IS                                                             MM
+                             (0.024 ± 0.002)                            DIMENSIONS:
+                                                                                      (INCHES)
+           COVER TAPE ADHESION IS 40 ± 15 GRAMS.                                                                                      9.0 ± 0.50
+                                                                                                                                    (0.36 ± 0.02)
+
+
+
+
+                                                    CG0402                                  CG0603                          How to Order
+        Dimension                                    Series                                  Series                                        CG 0402 MLC - 12 L G A
+                                                 1.75 ± 0.05                               1.75 ± 0.10
+              C                                                                                                          ChipGuard  ®
+                                               (0.04 ± 0.002)                            (0.04 ± 0.004)                  Product Designator
+                                                2.00 ± 0.02                                2.00 ± 0.05                   Package Option
+              D                                                                                                             0402 = 0402 Package
+                                              (0.08 ± 0.0008)                            (0.08 ± 0.002)                     0603 = 0603 Package
+                                                1.12 ± 0.03                                1.80 ± 0.20                   Multilayer Series Designator
+              L
+                                             (0.045 ± 0.0012)                            (0.072 ± 0.008)                 Operating Voltage
+                                                                                                                            3.3 = 3.3 V
+                                                0.62 ± 0.03                                0.90 ± 0.20                      05 = 5 V
+              W                                                                                                             12 = 12 V
+                                             (0.025 ± 0.0012)                            (0.036 ± 0.008)
+                                                                                                                         Low Leakage Current Option
+                                                 2.0 ± 0.05                                 4.0 ± 0.05                      L = Low Leakage Current
+              G
+                                               (0.08 ± 0.002)                             (0.16 ± 0.002)                    Blank = Standard Product
+                                                                                                                         Tape & Reel Packaging
+                                                                                                                            E = 5,000 pcs. per reel (0603 Package)
+                                                                                                                            G = 10,000 pcs. per reel (0402 Package)
+                                                                                                                         Operating Temperature Option
+                                                                                                                            A = Higher +125 °C Operating Temperature
+                                                                                                                            Blank = Standard Product
+
+
+
+
+                  Asia-Pacific: TEL +886-2 25624117 • FAX +886-2 25624116
+                  Europe: TEL +41-41 7685555 • FAX +41-41 7685510
+                  The Americas: TEL +1-951 781-5500 • FAX +1-951 781-5700
+                  www.bourns.com
+
+
+
+REV. N 11/09
+Specifications are subject to change without notice.
+Customers should verify actual device performance in their specific applications.
+

@@ -1,0 +1,69 @@
+T25 a red LED and 220 Ohm on D12 (D12 high)
+    ok    the lab loads: four parts
+    the textbook estimate (5 V - 1.9 V) / 220 Ohm = 14.09 mA
+    by hand (VCC 4.9836 V, the pin's 26 Ohm, the LED's fitted curve, wires and contacts) = 12.4257 mA
+    the lab: LED 12.4257 mA, at 1.925 V; D12 at 4.661 V, sourcing 12.4257 mA
+    ok    the LED's current equals the hand calculation within 0.01 %
+    ok    the pin sources exactly the LED's current
+    ok    the chip still reads D12 as high
+    ok    no warning: under the LED's 30 mA and 75 mW
+T26 two 10 kOhm resistors from 5 V to ground, the middle to A0
+    A0 at 2.4936 V of 4.9873 V; analogRead(A0) = 512
+    by hand: VCC x 10 kOhm / 20 kOhm = VCC / 2, so 1024 / 2 = 512
+    ok    analogRead(A0) gives 512
+T27 a 10 kOhm potentiometer (Bourns PTV09) between ground and 5 V, the wiper on A0
+    at 0.00 of its travel: A0 0.2466 V, analogRead 51, by hand 51
+    at 0.25 of its travel: A0 1.3715 V, analogRead 282, by hand 282
+    at 0.50 of its travel: A0 2.4936 V, analogRead 512, by hand 512
+    at 0.75 of its travel: A0 3.6157 V, analogRead 742, by hand 742
+    at 1.00 of its travel: A0 4.7378 V, analogRead 973, by hand 973
+    ok    analogRead equals the hand calculation at every position
+    (at either end the residual 500 Ohm keeps the wiper from 0 V and 5 V: 51 and 973, not 0 and 1023)
+T28 a pushbutton (Omron B3F) from D2 to ground, D2 with INPUT_PULLUP and an interrupt on falling edges
+    released: D2 at 4.9849 V, digitalRead 1
+    ok    released, the pull-up holds D2 high
+    pressed: D2 at 0.039 mV, digitalRead 0, falling edges 4
+    the button carries 0.1425 mA; by hand VCC / (35 kOhm + contacts) = 0.1425 mA
+    ok    pressed, D2 reads low
+    ok    the contact bounces: 2 to 5 falling edges for one press (1 to 4 bounces within 5 ms)
+    ok    its current equals the hand calculation
+    ok    flagged: 0.14 mA is below the B3F's rated 1 mA minimum switching current
+    released again: digitalRead 1, falling edges in all 6
+    ok    released, D2 reads high again
+T29 D8 (high) charging a 100 uF, 16 V electrolytic (Nichicon UVR) through 10 kOhm
+    by hand: VCC 4.9872 V, Vth 4.9377 V, tau = (Rth + ESR) C = 0.99293 s
+    at 0.5 tau: the capacitor's leads at 1.9384 V, by hand 1.9436 V (difference -5.22 mV)
+    at 1.0 tau: the capacitor's leads at 3.1156 V, by hand 3.1217 V (difference -6.09 mV)
+    at 3.0 tau: the capacitor's leads at 4.6878 V, by hand 4.6919 V (difference -4.16 mV)
+    ok    the charging curve follows Vth (1 - e^(-t/tau)) within 0.5 % at 0.5, 1 and 3 time constants
+    time steps taken: 968, solves 969
+T30 D9's PWM, analogWrite(9, 64), through 10 kOhm into 10 uF; the meter (volts) across the capacitor
+    the meter reads 1.2500 V on average; by hand VCC x 64/255, divided by the 5 MOhm load: 1.2492 V
+    ok    the average equals the hand calculation within 1 %
+    time steps taken: 22928
+T31 the bench supply: 9.00 V with its current limit at 100 mA
+    into 47 Ohm: 100.00 mA at 4.704 V; by hand the limit, 100 mA, through 47 Ohm and its two contacts: 100 mA x 47.04 Ohm = 4.704 V
+    ok    the supply limits the current to 100 mA (CC shown), and the voltage follows from it
+    ok    the 47 Ohm resistor is flagged: 0.47 W in a 1/4 W part
+    into 470 Ohm: 19.146 mA at 8.9992 V; by hand 9 V / 470.08 Ohm = 19.146 mA
+    ok    under the limit it holds 9 V: the current is 9 V / R
+T32 the multimeter in the lab
+    milliamperes, in series with 1 kOhm and a red LED: 3.2276 mA; by hand, with its 1 Ohm burden, 3.2276 mA
+    ok    the meter reads the hand-calculated current
+    ohms, across a lone 4.7 kOhm: 4700.029 Ohm; by hand 4700.04 Ohm (two contacts) in parallel with 2 GOhm = 4700.029 Ohm
+    ok    it reads the resistor and its contacts
+    diode test on a red LED (3.0 V behind 2.2 kOhm): 1.6020 V; by hand 1.6021 V at 0.635 mA
+    ok    it reads the LED's voltage at the meter's test current
+T33 D12 (high) wired straight to ground
+    D12 sources 188.95 mA at 17.12 mV; by hand VCC / (26 Ohm + wires) = 188.95 mA; digitalRead(12) = 0
+    ok    the pin's current is VCC over its own 26 Ohm and the wires
+    ok    above the absolute maximum, 40 mA per pin (the page warns)
+    ok    the chip reads its own high output as low: the pin's voltage is near 0 V
+    ok    with the lab cleared, D12 is high again, at the supply
+T34 Blink, with a red LED and 220 Ohm on D13 (the pin the board's own L hangs on, behind U5B)
+    D13 high: the LED 12.4256 mA (by hand 12.4256 mA), D13 at 4.661 V; the board's L 2.762 mA
+    D13 low: the LED 0.0000 mA, L 0.000 mA; unsettled solves 0
+    ok    the lab's LED follows D13, with the hand-calculated current
+    ok    L follows too (about 2.8 mA through U5B and RN2's 1 kOhm, a little less than at 5 V)
+    ok    every solve of the lab settled
+SUMMARY: 28 passed, 0 failed

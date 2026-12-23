@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""bench_data.py — what the Bench (the 3D board, Phase 3b) needs from Arduino's board file, written to
+web/src/bench_data.js.
+
+    python3 -I tools/bench_data.py references/arduino/cad/UNO-TH_Rev3e.brd
+
+Read from the EAGLE board file (UNO-TH_Rev3e.brd, Arduino, CC BY-SA 4.0):
+  - every part on the top side: name, value, package, position, rotation (degrees, counter-clockwise);
+  - every pad of those parts, in board coordinates: through-hole (drill, ring diameter) or SMD (size, rotation),
+    with the net it belongs to (from the board's signals), so that a probe on a pad measures that net;
+  - the copper tracks and vias of the top layer, and the board's own silkscreen texts;
+  - each package's silkscreen outline (layer 21, tPlace), in package coordinates, for the outline drawn on the board.
+Coordinates in millimetres: x to the right, y upwards from the board's lower left corner, as in the CAD file.
+"""
+import json
+import math
+import os
+import sys
+import xml.etree.ElementTree as ET
+
+here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+brd = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "references", "arduino", "cad", "UNO-TH_Rev3e.brd")
+root = ET.parse(brd).getroot()
+board = root.find("drawing/board")
+
+def r3(v):
+    return round(float(v), 3)
+
+def parse_rot(s):
+    s = s or "R0"
+    mirror = "M" in s
+    ang = float("".join(c for c in s if c.isdigit() or c == ".") or 0)
+    return ang, mirror
+
+def xform(x, y, ex, ey, ang, mirror):
+    if mirror:
+        x = -x
+    a = math.radians(ang)
+    return ex + x * math.cos(a) - y * math.sin(a), ey + x * math.sin(a) + y * math.cos(a)
+
+# packages by (library, name)
+packages = {}
+for lib in board.find("libraries"):
+    for pk in lib.find("packages"):
+        packages[(lib.get("name"), pk.get("name"))] = pk
+
+# the net of each (element, pad)
+net_of = {}
+tracks, vias = [], []
+for sig in board.find("signals"):
+    name = sig.get("name")
+    for c in sig.findall("contactref"):
+        net_of[(c.get("element"), c.get("pad"))] = name
+    for w in sig.findall("wire"):
+        if w.get("layer") == "1":
+            tracks.append([r3(w.get("x1")), r3(w.get("y1")), r3(w.get("x2")), r3(w.get("y2")), r3(w.get("width"))])
+    for v in sig.findall("via"):
+        vias.append([r3(v.get("x")), r3(v.get("y")), r3(v.get("drill")), r3(v.get("diameter") or 0)])
+
+SKIP = ("TP_", "GND_TP", "FD", "ORIGIN", "FRAME")
+parts, outlines = [], {}
+for el in board.find("elements"):
+    n = el.get("name")
+    if n.startswith(SKIP):
+        continue
+    ang, mirror = parse_rot(el.get("rot"))
+    if mirror:
+        continue                                   # the bottom side: nothing is mounted there on the Uno R3
+    ex, ey = float(el.get("x")), float(el.get("y"))
+    pk = packages[(el.get("library"), el.get("package"))]
+    pads = []
+    for p in pk:
+        if p.tag not in ("pad", "smd"):
+            continue
+        px, py = xform(float(p.get("x")), float(p.get("y")), ex, ey, ang, mirror)
+        pr, _ = parse_rot(p.get("rot"))
+        q = {"n": p.get("name"), "x": r3(px), "y": r3(py), "net": net_of.get((n, p.get("name")), "")}
+        if p.tag == "pad":
+            drill = float(p.get("drill"))
+            q.update({"drill": r3(drill), "dia": r3(p.get("diameter") or drill * 1.6), "shape": p.get("shape") or "round",
+                      "rot": r3((pr + ang) % 360)})
+        else:
+            q.update({"dx": r3(p.get("dx")), "dy": r3(p.get("dy")), "rot": r3((pr + ang) % 360),
+                      "round": int(p.get("roundness") or 0)})
+        pads.append(q)
+    key = el.get("package")
+    if key not in outlines:
+        segs = []
+        for w in pk.findall("wire"):
+            if w.get("layer") == "21":
+                segs.append([r3(w.get("x1")), r3(w.get("y1")), r3(w.get("x2")), r3(w.get("y2")), r3(w.get("width")),
+                             r3(w.get("curve") or 0)])
+        circles = [[r3(c.get("x")), r3(c.get("y")), r3(c.get("radius")), r3(c.get("width"))]
+                   for c in pk.findall("circle") if c.get("layer") == "21"]
+        outlines[key] = {"w": segs, "c": circles}
+    parts.append({"n": n, "v": el.get("value") or "", "pkg": key, "x": r3(ex), "y": r3(ey), "rot": ang, "pads": pads})
+
+texts = []
+for t in board.find("plain"):
+    if t.tag == "text" and t.get("layer") == "21":
+        a, m = parse_rot(t.get("rot"))
+        texts.append({"t": t.text or "", "x": r3(t.get("x")), "y": r3(t.get("y")), "size": r3(t.get("size")), "rot": a,
+                      "align": t.get("align") or "bottom-left"})
+silk = [[r3(w.get("x1")), r3(w.get("y1")), r3(w.get("x2")), r3(w.get("y2")), r3(w.get("width"))]
+        for w in board.find("plain") if w.tag == "wire" and w.get("layer") == "21"]
+
+data = {"parts": parts, "outlines": outlines, "tracks": tracks, "vias": vias, "texts": texts, "silk": silk}
+out = os.path.join(here, "web", "src", "bench_data.js")
+with open(out, "w") as f:
+    f.write("// Generated by tools/bench_data.py from Arduino's UNO-TH_Rev3e.brd (CC BY-SA 4.0, by Arduino): do not edit.\n")
+    f.write("export const BENCH = " + json.dumps(data, separators=(",", ":"), ensure_ascii=False) + ";\n")
+print(len(parts), "parts,", sum(len(p["pads"]) for p in parts), "pads,", len(tracks), "tracks,", len(vias), "vias,",
+      len(texts), "texts,", os.path.getsize(out), "bytes")

@@ -1,0 +1,87 @@
+Diodes:  V = n Vt ln(I/Is + 1) + I Rs
+  1N4148   Is 6.1184e-09 A  n 2.0102  Rs 0.6334 Ohm   worst 32.4 mV, rms 15.4 mV over 16 points
+  1N4007   Is 3.2341e-09 A  n 1.7873  Rs 0.0307 Ohm   worst 1.6 mV, rms 0.8 mV over 8 points
+BJTs: Gummel-Poon DC (IS BF NF ISE NE IKF VAF BR; RB RC RE)
+  BC547B   IS 1.9354e-14 BF 924.15 NF 1.0172 ISE 2.9107e-15 NE 1.2081 IKF 0.2918 VAF 80.0 BR 19.999 RB 4.28 RC 1.971 RE 1.5160 NKF 0.9483
+           hFE worst 9.3 %, VBE(on) worst 29 mV, saturation worst 48 mV
+             IC    0.010 mA VCE  5.0 V: hFE  141.6 (sheet  150.0)  VBE 0.523 V
+             IC    0.200 mA VCE 10.0 V: hFE  219.3 (sheet  199.8)  VBE 0.600 V
+             IC    0.500 mA VCE 10.0 V: hFE  244.9 (sheet  232.0)  VBE 0.625 V
+             IC    1.000 mA VCE 10.0 V: hFE  265.2 (sheet  264.2)  VBE 0.644 V
+             IC    2.000 mA VCE  5.0 V: hFE  271.3 (sheet  290.0)  VBE 0.665 V
+             IC    5.000 mA VCE 10.0 V: hFE  311.3 (sheet  315.8)  VBE 0.692 V
+             IC   10.000 mA VCE 10.0 V: hFE  326.2 (sheet  328.7)  VBE 0.719 V
+             IC   20.000 mA VCE 10.0 V: hFE  330.8 (sheet  335.1)  VBE 0.754 V
+             IC   50.000 mA VCE 10.0 V: hFE  297.5 (sheet  296.4)  VBE 0.830 V
+             IC  100.000 mA VCE  5.0 V: hFE  180.1 (sheet  180.0)  VBE 0.942 V
+             IC    1.000 mA, IC/IB 10: VCE 0.028 V (sheet 0.060)  VBE 0.675 V (sheet 0.645)
+             IC   10.000 mA, IC/IB 10: VCE 0.063 V (sheet 0.070)  VBE 0.756 V (sheet 0.780)
+             IC   30.000 mA, IC/IB 10: VCE 0.140 V (sheet 0.110)  VBE 0.831 V (sheet 0.870)
+             IC   50.000 mA, IC/IB 10: VCE 0.218 V (sheet 0.170)  VBE 0.890 V (sheet 0.920)
+             IC  100.000 mA, IC/IB 10: VCE 0.418 V (sheet 0.450)  VBE 1.029 V (sheet 1.000)
+  P2N2222A IS 5.7418e-14 BF 1000.00 NF 1.0231 ISE 3.1459e-14 NE 1.2622 IKF 0.3064 VAF 65.5 BR 20.000 RB 2.47 RC 0.296 RE 0.0392 NKF 0.5167
+           hFE worst 5.4 %, VBE(on) worst 16 mV, saturation worst 26 mV
+             IC    0.100 mA VCE 10.0 V: hFE  104.2 (sheet  107.0)  VBE 0.556 V
+             IC    1.000 mA VCE 10.0 V: hFE  153.0 (sheet  145.0)  VBE 0.616 V
+             IC   10.000 mA VCE 10.0 V: hFE  215.5 (sheet  210.0)  VBE 0.678 V
+             IC   50.000 mA VCE 10.0 V: hFE  248.7 (sheet  255.0)  VBE 0.725 V
+             IC  100.000 mA VCE 10.0 V: hFE  246.0 (sheet  250.0)  VBE 0.749 V
+             IC  150.000 mA VCE 10.0 V: hFE  235.7 (sheet  235.0)  VBE 0.765 V
+             IC    0.100 mA VCE  1.0 V: hFE   93.7 (sheet   95.0)  VBE 0.559 V
+             IC    1.000 mA VCE  1.0 V: hFE  137.4 (sheet  135.0)  VBE 0.620 V
+             IC   10.000 mA VCE  1.0 V: hFE  192.7 (sheet  200.0)  VBE 0.682 V
+             IC   50.000 mA VCE  1.0 V: hFE  219.4 (sheet  220.0)  VBE 0.729 V
+             IC  100.000 mA VCE  1.0 V: hFE  214.2 (sheet  210.0)  VBE 0.754 V
+             IC    1.000 mA, IC/IB 10: VCE 0.028 V (sheet 0.020)  VBE 0.647 V (sheet 0.635)
+             IC   10.000 mA, IC/IB 10: VCE 0.033 V (sheet 0.030)  VBE 0.712 V (sheet 0.720)
+             IC  100.000 mA, IC/IB 10: VCE 0.070 V (sheet 0.070)  VBE 0.804 V (sheet 0.830)
+             IC  200.000 mA, IC/IB 10: VCE 0.109 V (sheet 0.110)  VBE 0.856 V (sheet 0.880)
+             IC  500.000 mA, IC/IB 10: VCE 0.220 V (sheet 0.220)  VBE 0.975 V (sheet 0.960)
+  2N3906   IS 1.4950e-14 BF 1000.00 NF 1.0378 ISE 1.4646e-15 NE 1.1662 IKF 0.0648 VAF 67.0 BR 12.365 RB 2.35 RC 1.586 RE 0.2497 NKF 0.6533
+           hFE worst 10.2 %, VBE(on) worst 15 mV, saturation worst 33 mV
+             IC    0.100 mA VCE 10.0 V: hFE  123.4 (sheet  125.0)  VBE 0.600 V
+             IC    1.000 mA VCE 10.0 V: hFE  151.8 (sheet  150.0)  VBE 0.662 V
+             IC   10.000 mA VCE 10.0 V: hFE  162.9 (sheet  160.0)  VBE 0.730 V
+             IC    0.100 mA VCE  1.0 V: hFE  110.1 (sheet  114.6)  VBE 0.603 V
+             IC    1.000 mA VCE  1.0 V: hFE  135.2 (sheet  126.1)  VBE 0.665 V
+             IC    5.000 mA VCE  1.0 V: hFE  146.1 (sheet  139.0)  VBE 0.711 V
+             IC   10.000 mA VCE  1.0 V: hFE  142.2 (sheet  143.3)  VBE 0.734 V
+             IC   20.000 mA VCE  1.0 V: hFE  126.5 (sheet  136.1)  VBE 0.760 V
+             IC   30.000 mA VCE  1.0 V: hFE  110.0 (sheet  121.8)  VBE 0.779 V
+             IC   50.000 mA VCE  1.0 V: hFE   82.1 (sheet   78.8)  VBE 0.809 V
+             IC  100.000 mA VCE  1.0 V: hFE   42.2 (sheet   38.7)  VBE 0.865 V
+             IC  200.000 mA VCE  1.0 V: hFE   16.3 (sheet   17.2)  VBE 0.963 V
+             IC    1.000 mA, IC/IB 10: VCE 0.046 V (sheet 0.075)  VBE 0.686 V (sheet 0.680)
+             IC   10.000 mA, IC/IB 10: VCE 0.069 V (sheet 0.085)  VBE 0.757 V (sheet 0.755)
+             IC   50.000 mA, IC/IB 10: VCE 0.164 V (sheet 0.135)  VBE 0.837 V (sheet 0.845)
+             IC  100.000 mA, IC/IB 10: VCE 0.278 V (sheet 0.245)  VBE 0.896 V (sheet 0.900)
+             IC  200.000 mA, IC/IB 10: VCE 0.507 V (sheet 0.530)  VBE 0.988 V (sheet 0.980)
+MOSFETs: level 1 (vth, k, lambda) with RS, RD
+  2N7000   vth 1.8949 V  k 0.10191 A/V2  lambda 0.00000 /V  theta 0.11311 /V  RS 0.00000 RD 0.00000 Ohm   worst 17 % over 14 points
+             VGS  3.0 VDS  10.0:   0.0553 A (sheet 0.06)
+             VGS  4.0 VDS  10.0:   0.1824 A (sheet 0.16)
+             VGS  5.0 VDS  10.0:   0.3636 A (sheet 0.375)
+             VGS  6.0 VDS  10.0:   0.5864 A (sheet 0.56)
+             VGS  7.0 VDS  10.0:   0.8419 A (sheet 0.79)
+             VGS  8.0 VDS  10.0:   1.1235 A (sheet 1.05)
+             VGS  9.0 VDS  10.0:   1.4262 A (sheet 1.31)
+             VGS 10.0 VDS  10.0:   1.7464 A (sheet 1.48)
+             VGS 10.0 VDS   1.0:   0.4044 A (sheet 0.47)
+             VGS 10.0 VDS   2.0:   0.7555 A (sheet 0.84)
+             VGS 10.0 VDS   3.0:   1.0536 A (sheet 1.12)
+             VGS 10.0 VDS   4.0:   1.2984 A (sheet 1.33)
+             VGS  5.0 VDS   1.0:   0.1965 A (sheet 0.21)
+             VGS  5.0 VDS   2.0:   0.3175 A (sheet 0.33)
+  IRLZ44N  vth 2.0985 V  k 63.701 A/V2  lambda 0.02590 /V  theta 0.00000 /V  RS 0.01498 RD 0.00000 Ohm   worst 16 % over 12 points
+             VGS  2.5 VDS  10.0:   4.4781 A (sheet 4.2)
+             VGS  3.0 VDS  10.0:  16.8262 A (sheet 18)
+             VGS  4.0 VDS  10.0:  51.0337 A (sheet 60)
+             VGS  2.5 VDS   0.1:   1.6350 A (sheet 1.5)
+             VGS  3.0 VDS   0.1:   2.9517 A (sheet 3.1)
+             VGS  4.0 VDS   0.1:   4.2380 A (sheet 4.3)
+             VGS 10.0 VDS   0.1:   5.8866 A (sheet 6.0)
+             VGS  2.2 VDS  25.0:   0.9818 A (sheet 1.0)
+             VGS  3.0 VDS  25.0:  19.4478 A (sheet 20)
+             VGS  4.0 VDS  25.0:  56.9352 A (sheet 56)
+             VGS  5.0 VDS  25.0: 100.3008 A (sheet 95)
+             VGS  6.0 VDS  25.0: 146.8208 A (sheet 128)

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2.2 — Electric Current (3D model)</title>
+<style>
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f7f5f0; color: #222; }
+  header { padding: 14px 20px 6px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  header p { margin: 0; color: #555; font-size: 0.95rem; }
+  main { display: grid; grid-template-columns: minmax(320px, 1fr) 340px; gap: 16px; padding: 12px 20px 24px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  button { font: inherit; padding: 6px 14px; border: 1px solid #888; border-radius: 4px; background: #fff; cursor: pointer; }
+  button:hover { background: #eee; }
+  button.on { background: #2b2b2b; color: #fff; border-color: #2b2b2b; }
+  #wrap { position: relative; }
+  #stage { width: 100%; height: 520px; border: 1px solid #d8d3c7; border-radius: 6px; overflow: hidden; background: #f4f1ea; }
+  #stage canvas { display: block; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .lbl { position: absolute; left: 0; top: 0; font: 12px sans-serif; background: rgba(255,255,255,.85); padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+  .lbl.plus { background: #c53030; color: #fff; font-weight: bold; } .lbl.minus { background: #2b6cb0; color: #fff; font-weight: bold; }
+  .lbl.green { color: #1f6b37; } .lbl.blue { color: #2b6cb0; } .lbl.orange { color: #b36500; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 10px; font-size: .95rem; }
+  input[type=range] { width: 180px; }
+  .readout { font-family: "DejaVu Sans Mono", monospace; font-size: .85rem; background: #fff; border: 1px solid #d8d3c7; border-radius: 6px; padding: 8px 10px; margin-top: 10px; line-height: 1.5; }
+  aside { font-size: .95rem; line-height: 1.5; }
+  aside h2 { font-size: 1.05rem; margin: 14px 0 4px; }
+  aside ol { padding-left: 20px; margin: 4px 0; }
+  .eq { font-family: "DejaVu Sans Mono", monospace; background: #fff; border-left: 3px solid #b5651d; padding: 4px 8px; margin: 6px 0; font-size: .9rem; }
+  footer { padding: 0 20px 20px; color: #666; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Section 2.2 — Electric Current</h1>
+  <p>From <em>Practical Electronics for Inventors</em>, chapter 2. Drag to rotate, scroll to zoom, right-drag to pan.</p>
+</header>
+<main>
+  <section>
+    <div class="tabs">
+      <button id="tabC" type="button">1 · Whole circuit</button>
+      <button id="tabI" type="button">2 · Inside the copper wire</button>
+    </div>
+    <div id="wrap"><div id="stage"></div><div id="labels"></div></div>
+    <div class="controls" id="circuitCtl">
+      <button id="switchBtn" type="button">Switch: closed (press to open)</button>
+      <label>Picture speed <input id="speed" type="range" min="0" max="3" step="0.05" value="1.2"></label>
+    </div>
+    <div class="controls" id="insideCtl" style="display:none">
+      <button id="vBtn" type="button">Voltage: ON (press to switch off)</button>
+      <span style="font-size:.9rem;color:#555">Grey: fixed Cu⁺ ions. Blue: free electrons. Green disc: cross-section A.</span>
+    </div>
+    <div class="readout" id="readout"></div>
+  </section>
+  <aside>
+    <h2>What this model shows</h2>
+    <ol>
+      <li>Current is the charge passing through a cross-section per unit time (the green ring and disc).</li>
+      <li>In copper, the positive ions stay fixed in a lattice. Only the free electrons move.</li>
+      <li>A voltage gives the electrons a net drift. Electrons go one way, while conventional current (orange) is drawn the other way, because Franklin's sign convention came first.</li>
+      <li>Open the switch and the flow stops everywhere in the loop.</li>
+    </ol>
+    <h2>Key definitions from the text</h2>
+    <div class="eq">I<sub>ave</sub> = ΔQ / Δt</div>
+    <div class="eq">I = lim(Δt→0) ΔQ/Δt = dQ/dt</div>
+    <div class="eq">1 A = 1 C/s</div>
+    <div class="eq">Q<sub>electron</sub> = −e = −1.602 × 10⁻¹⁹ C</div>
+    <p>Copper has one free electron per atom. 1 A is about 6.24 × 10¹⁸ electrons passing a cross-section each second.</p>
+    <h2>Worked example</h2>
+    <p>2 A for 3 s moves ΔQ = 6 C, which is 6 / 1.602 × 10⁻¹⁹ ≈ 3.74 × 10¹⁹ electrons.</p>
+    <h2>Model notes</h2>
+    <p>Each dot stands for a huge number of electrons, and the drift is drawn far faster than in a real wire. The slider changes only the picture's speed, not the true current. Inside the battery the electrons are hidden: the battery's chemistry, not the wire, does the work there.</p>
+  </aside>
+</main>
+<footer>Open <code>index.html</code> in any modern browser. It needs <code>app.js</code> (three.js is bundled inside) and no internet.</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 Electric Current — 3D model</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{user-select:none;margin:0;height:100%;overflow:hidden;background:#0b1020;color:#e8eef7;font:13px/1.45 system-ui,"Segoe UI",sans-serif}
+  canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .lbl{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;padding:2px 7px;border-radius:6px;
+    background:rgba(10,16,32,.78);border:1px solid #2c3d66;font-size:12px}
+  .panel{position:fixed;background:rgba(14,20,38,.88);border:1px solid #243153;border-radius:12px;padding:12px 14px;
+    backdrop-filter:blur(6px);overflow:auto}
+  #left{left:12px;top:56px;bottom:84px;width:330px}
+  #right{right:12px;top:56px;width:290px;max-height:calc(100% - 150px)}
+  #top{position:fixed;left:12px;top:10px;display:flex;gap:10px;align-items:center}
+  #top a{color:#5aa9ff;text-decoration:none;padding:6px 10px;border:1px solid #243153;border-radius:8px;background:rgba(14,20,38,.88)}
+  #top h1{font-size:16px;margin:0}
+  #dive{position:fixed;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:6px}
+  #bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+    justify-content:center;max-width:calc(100% - 24px)}
+  h3{margin:0 0 6px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#6fb1ff}
+  .sec{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #1d2947}
+  .sec:last-child{border:0;margin:0;padding:0}
+  button{font:inherit;color:#e8eef7;background:#17223f;border:1px solid #2c3d66;border-radius:8px;padding:5px 10px;cursor:pointer}
+  button:hover{border-color:#5aa9ff}
+  button.on{background:#244b86;border-color:#5aa9ff}
+  input[type=range]{width:100%;accent-color:#5aa9ff}
+  input[type=number]{width:80px;background:#0e1527;color:inherit;border:1px solid #2c3d66;border-radius:6px;padding:3px 6px}
+  label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0}
+  .big{font-size:20px;font-weight:600}
+  .mono{font-family:ui-monospace,Consolas,monospace}
+  .k{color:#9fb0c8}
+  .eq{background:#0e1527;border-radius:8px;padding:6px 8px;margin:6px 0}
+  sup{font-size:10px}
+  #plist button{display:flex;justify-content:space-between;width:100%;margin:2px 0;text-align:left}
+  #plist span.v{color:#8fc4ff}
+  .hint{color:#8696b3;font-size:12px}
+  canvas#graph{width:100%;height:96px;background:#0e1527;border-radius:8px}
+  .pill{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+
+<div id="top"><a href="../index.html">← Home</a><h1>2.2 Electric Current</h1></div>
+
+<div id="dive">
+  <button data-lvl="1" class="on">1 · Conductor (wire)</button>
+  <button data-lvl="2">2 · Lattice &amp; free electrons</button>
+  <button data-lvl="3">3 · One copper atom</button>
+</div>
+
+<div id="left" class="panel">
+  <div class="sec">
+    <h3>Current</h3>
+    <div class="row">
+      <button id="mDC" class="on">Constant current</button>
+      <button id="mAC">Example 2: Q(t)</button>
+    </div>
+    <div id="dcCtl">
+      <div class="big mono" id="iVal">1 A</div>
+      <input type="range" id="iSlider" min="-12" max="3" step="0.01" value="0">
+      <div class="row">
+        <button id="rev">⇄ Reverse direction</button>
+        <label><input type="checkbox" id="off"> No current</label>
+      </div>
+      <div class="row"><span class="k">Time interval Δt</span>
+        <input type="number" id="dt" value="1" min="0" step="any"> <span class="k">s</span></div>
+    </div>
+    <div id="acCtl" style="display:none">
+      <div class="eq mono">Q(t) = (0.001 C) sin(1000/s · t)<br>I = dQ/dt = (1 A) cos(1000/s · t)</div>
+      <canvas id="graph" width="600" height="192"></canvas>
+      <div class="row"><span class="k">Slow-motion cycle (s)</span>
+        <input type="range" id="period" min="2" max="14" step="0.5" value="6" style="width:110px"></div>
+      <div class="hint">The 6.28 ms real cycle is stretched so you can watch it. A negative current means electrons flow the other way.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Readout</h3>
+    <div id="readout" class="mono"></div>
+    <div class="eq mono">I<sub>ave</sub> = ΔQ/Δt &nbsp; I = dQ/dt<br>1 A = 1 C/s</div>
+    <div class="hint" id="simcount"></div>
+  </div>
+
+  <div class="sec">
+    <h3>Example 1 (book)</h3>
+    <div class="hint">How many electrons pass a given point in 3 s if a conductor carries 2 A?</div>
+    <div class="row"><button id="ex1">Set I = 2 A, Δt = 3 s</button></div>
+  </div>
+
+  <div class="sec">
+    <h3>2.2.1 Currents in perspective</h3>
+    <div class="hint">Click a device to set the current.</div>
+    <div id="plist"></div>
+  </div>
+</div>
+
+<div id="right" class="panel">
+  <div class="sec" id="selInfo"></div>
+  <div class="sec">
+    <h3>Move / rotate</h3>
+    <div class="hint">Drag a part to move it · Shift-drag or right-drag a part to rotate it · drag empty space to orbit · wheel to zoom · double-click a part to select &amp; centre it.</div>
+    <div class="row"><span class="k">Flip selected 180°:</span>
+      <button data-flip="x">X</button><button data-flip="y">Y</button><button data-flip="z">Z</button></div>
+  </div>
+  <div class="sec">
+    <h3>Legend</h3>
+    <div><span class="pill" style="background:#d9822b"></span>Copper ion (fixed, +)</div>
+    <div><span class="pill" style="background:#3aa0ff"></span>Free electron (−)</div>
+    <div><span class="pill" style="background:#ff5a4d"></span>Conventional current I</div>
+    <div><span class="pill" style="background:#59d0ff"></span>Electron flow (opposite)</div>
+  </div>
+</div>
+
+<div id="bar" class="panel" style="padding:8px 14px">
+  <label>Assembled <input type="range" id="explode" min="0" max="1" step="0.01" value="0" style="width:160px"> Exploded</label>
+  <button id="resetParts">Reset parts</button>
+  <label><input type="checkbox" id="showLbl" checked> Labels</label>
+  <label><input type="checkbox" id="cut"> Cut-away</label>
+  <label><input type="checkbox" id="arrows" checked> Current arrows</label>
+</div>
+
+<script src="../vendor/three.min.js"></script>
+<script>
+(()=>{
+const T=THREE, E=1.602e-19;
+const $=id=>document.getElementById(id);
+
+/* ---------- renderer / scene ---------- */
+const canvas=$('c');
+const renderer=new T.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.localClippingEnabled=true;
+const scene=new T.Scene(); scene.background=new T.Color(0x0b1020);
+const camera=new T.PerspectiveCamera(45,1,0.1,200);
+camera.position.set(9,5.5,13);
+scene.add(new T.HemisphereLight(0xcfe3ff,0x20263a,1.1));
+const sun=new T.DirectionalLight(0xffffff,1.6); sun.position.set(6,10,8); scene.add(sun);
+const rim=new T.DirectionalLight(0x6fa8ff,0.6); rim.position.set(-8,-3,-6); scene.add(rim);
+const grid=new T.GridHelper(40,40,0x1d2947,0x141c33); grid.position.y=-11; scene.add(grid);
+
+/* part dragging must register before OrbitControls so it can veto orbiting */
+let controls;
+const parts=[]; const clipPlane=new T.Plane(new T.Vector3(0,0,-1),1e6);
+const ray=new T.Raycaster(), mouse=new T.Vector2();
+
+/* ---------- helpers ---------- */
+function mat(color,opts={}){
+  const {noClip,...rest}=opts;
+  const m=new T.MeshStandardMaterial(Object.assign({color,roughness:.45,metalness:.2},rest));
+  if(!noClip){ m.clippingPlanes=[clipPlane]; m.side=T.DoubleSide; }
+  return m;
+}
+function addPart(o){
+  const g=new T.Group(); scene.add(g);
+  const p=Object.assign({group:g,user:new T.Vector3(),qT:new T.Quaternion(),level:[1,2],anchor:new T.Vector3(),
+    assembled:new T.Vector3(),explode:new T.Vector3(),pick:[],mats:[]},o);
+  g.position.copy(p.assembled);
+  p.lbl=document.createElement('div'); p.lbl.className='lbl'; p.lbl.textContent=p.short||p.name; $('labels').appendChild(p.lbl);
+  parts.push(p); return p;
+}
+function register(p,mesh,pickable=true){
+  p.group.add(mesh);
+  if(pickable) p.pick.push(mesh);
+  mesh.traverse(o=>{ if(o.material&&o.material.emissive&&o.material.isMeshStandardMaterial) p.mats.push(o.material); });
+}
+
+/* ---------- wire geometry (axis = X) ---------- */
+const R=1.55, HALF=4.5;
+const wireGeo=new T.CylinderGeometry(R+0.2,R+0.2,2*HALF,48,1,true); wireGeo.rotateZ(Math.PI/2);
+
+// Conductor shell
+const conductor=addPart({id:'conductor',name:'Conductor (copper wire)',short:'Conductor',
+  explode:new T.Vector3(0,3.9,0),anchor:new T.Vector3(0,R+0.3,0),
+  desc:'<p>In electronics the cross-sectional area is most frequently a slice through a solid material, <b>such as a conductor</b>. Here the conductor is a copper wire.</p><p>The conductor as a whole is <b>neutral</b>: there are equal numbers of electrons and protons.</p>'});
+register(conductor,new T.Mesh(wireGeo,mat(0xd9822b,{transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false})));
+conductor.pick.length=0; // shell wall is see-through: grab it by its end rings
+const edge=new T.LineSegments(new T.EdgesGeometry(wireGeo,30),new T.LineBasicMaterial({color:0xd9822b,transparent:true,opacity:.5}));
+conductor.group.add(edge);
+[-HALF,HALF].forEach(x=>{
+  const ring=new T.Mesh(new T.TorusGeometry(R+0.2,0.035,8,48),mat(0xd9822b,{noClip:true}));
+  ring.rotation.y=Math.PI/2; ring.position.x=x; conductor.group.add(ring); conductor.pick.push(ring);
+});
+
+// lattice positions
+const S=0.72; const pos=[];
+for(let i=-6;i<6;i++){ const x=(i+0.5)*S;
+  for(let y=-3;y<=3;y++)for(let z=-3;z<=3;z++){
+    const Y=y*S,Z=z*S; if(Math.hypot(Y,Z)<=R-0.1) pos.push([x,Y,Z]); } }
+const N=pos.length;
+
+// Copper ions
+const ions=addPart({id:'ions',name:'Copper ions (fixed lattice)',short:'Copper ions +',
+  explode:new T.Vector3(0,0,0),anchor:new T.Vector3(-HALF,R+0.2,0),
+  desc:'<p>Free electrons move through a <b>lattice of copper ions</b>. The ions are the positive charges that stay <b>fixed</b> in the lattice network of the conductor.</p><p>Each copper atom donated one electron to the “sea” of free electrons, so each ion has one more proton than electrons.</p><div class="eq mono">Q<sub>proton</sub> = (+e) = +1.602×10<sup>−19</sup> C</div>'});
+const ionMesh=new T.InstancedMesh(new T.SphereGeometry(0.2,16,12),mat(0xd9822b,{roughness:.35,metalness:.5,emissive:0x000000}),N);
+const dm=new T.Object3D();
+pos.forEach((p,i)=>{dm.position.set(...p);dm.updateMatrix();ionMesh.setMatrixAt(i,dm.matrix);});
+register(ions,ionMesh);
+// pick proxy
+function proxy(part,geo,pos){ const m=new T.Mesh(geo,new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
+  if(pos) m.position.copy(pos); part.group.add(m); part.pick.push(m); return m; }
+proxy(ions,wireGeo.clone().scale(1,0.9,0.9));
+ions.proxyOnly=false;
+
+// Free electrons
+const elec=addPart({id:'electrons',name:'Free electrons (the “sea”)',short:'Free electrons −',
+  explode:new T.Vector3(0,-3.7,0),anchor:new T.Vector3(HALF,-R-0.2,0),
+  desc:'<p>Copper has <b>one free electron per copper atom</b>. They move randomly about the lattice. Electric current is their net drift through a cross-section.</p><div class="eq mono">Q<sub>electron</sub> = (−e) = −1.602×10<sup>−19</sup> C</div><p>1 A = 1 C/s ≈ 6.24×10<sup>18</sup> electrons/s flowing the opposite way to the defined current.</p>'});
+const eMesh=new T.InstancedMesh(new T.SphereGeometry(0.1,12,8),mat(0x3aa0ff,{emissive:0x0a3a80,roughness:.3}),N);
+register(elec,eMesh);
+proxy(elec,wireGeo.clone().scale(1,0.9,0.9));
+// electron state
+const ep=new Float32Array(N*3), ev=new Float32Array(N*3);
+for(let i=0;i<N;i++){ ep[3*i]=pos[i][0]+(Math.random()-.5)*S; ep[3*i+1]=pos[i][1]+(Math.random()-.5)*S; ep[3*i+2]=pos[i][2]+(Math.random()-.5)*S;
+  for(let k=0;k<3;k++) ev[3*i+k]=(Math.random()-.5)*1.4; }
+
+// Cross-sectional area A
+const area=addPart({id:'area',name:'Cross-sectional area A',short:'Area A',level:[1,2],
+  explode:new T.Vector3(7,0,0),anchor:new T.Vector3(0,R+0.7,0),
+  desc:'<p>Electric current is the <b>total charge that passes through some cross-sectional area A per unit time</b>. In a wire, A is a slice through the conductor.</p><div class="eq mono">I<sub>ave</sub> = ΔQ / Δt<br>I = lim<sub>Δt→0</sub> ΔQ/Δt = dQ/dt &nbsp;(2.1)</div>'});
+const disk=new T.Mesh(new T.CircleGeometry(R+0.4,48),mat(0x59d0ff,{transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false,noClip:true}));
+disk.rotation.y=Math.PI/2; register(area,disk);
+const dring=new T.Mesh(new T.TorusGeometry(R+0.4,0.04,8,64),mat(0x59d0ff,{noClip:true}));
+dring.rotation.y=Math.PI/2; area.group.add(dring);
+
+// Arrows
+function makeArrow(color){
+  const g=new T.Group();
+  const m=mat(color,{emissive:color,emissiveIntensity:.25,noClip:true});
+  const shaft=new T.Mesh(new T.CylinderGeometry(.09,.09,3,16),m); shaft.rotation.z=-Math.PI/2; shaft.position.x=-.3;
+  const head=new T.Mesh(new T.ConeGeometry(.28,.8,20),m); head.rotation.z=-Math.PI/2; head.position.x=1.6;
+  g.add(shaft,head); return g;
+}
+const convP=addPart({id:'conv',name:'Conventional current I',short:'I (conventional, +)',level:[1,2],
+  assembled:new T.Vector3(0,R+1.3,0),explode:new T.Vector3(0,5.2,0),anchor:new T.Vector3(0,.6,0),
+  desc:'<p>Franklin assigned <b>positive</b> signs to the charges he thought were moving. All electronics formulas, such as <b>Ohm’s law V = IR</b>, “pretend” the current I is made of positive carriers. We are always stuck with this convention.</p>'});
+const convArrow=makeArrow(0xff5a4d); register(convP,convArrow);
+convP.pick.length=0; convArrow.children.forEach(c=>convP.pick.push(c));
+const elecP=addPart({id:'eflow',name:'Electron flow',short:'Electron flow (opposite)',level:[1,2],
+  assembled:new T.Vector3(0,-R-1.3,0),explode:new T.Vector3(0,-5.2,0),anchor:new T.Vector3(0,-.6,0),
+  desc:'<p>Thomson isolated the moving charges (electrons). They move <b>opposite</b> to the conventional current I.</p><p>Negative electrons going one way are equivalent to positive charges going the opposite way, so the old formulas still work.</p>'});
+const eArrow=makeArrow(0x59d0ff); register(elecP,eArrow);
+elecP.pick.length=0; eArrow.children.forEach(c=>elecP.pick.push(c));
+
+/* ---------- level 3: one copper atom ---------- */
+const atomIon=addPart({id:'atomIon',name:'One copper ion',short:'Copper ion, +e',level:[3],
+  explode:new T.Vector3(-1.2,0,0),anchor:new T.Vector3(0,1.0,0),
+  desc:'<p>The copper atom donated one electron to the “sea”. The loss of the electron means there is <b>one more proton than electrons</b>, so the ion carries charge:</p><div class="eq mono">Q<sub>proton</sub> = (+e) = +1.602×10<sup>−19</sup> C</div><p>It is equal to, but opposite in sign of, the charge of a single electron.</p>'});
+register(atomIon,new T.Mesh(new T.SphereGeometry(.8,32,24),mat(0xd9822b,{roughness:.3,metalness:.55,emissive:0x000000})));
+const halo=new T.Mesh(new T.SphereGeometry(1.0,24,16),mat(0xff9a4a,{transparent:true,opacity:.14,depthWrite:false}));
+atomIon.group.add(halo);
+const atomE=addPart({id:'atomE',name:'The donated free electron',short:'Free electron, −e',level:[3],
+  assembled:new T.Vector3(1.5,0.2,0),explode:new T.Vector3(2.4,0.8,0),anchor:new T.Vector3(0,.5,0),
+  desc:'<p>Copper has <b>one free electron per copper atom</b>. It wanders through the lattice instead of staying bound.</p><div class="eq mono">Q<sub>electron</sub> = (−e) = −1.602×10<sup>−19</sup> C</div><p>Equal, but opposite in sign, to the charge of the copper ion — so the conductor as a whole is neutral.</p>'});
+register(atomE,new T.Mesh(new T.SphereGeometry(.28,24,16),mat(0x3aa0ff,{emissive:0x0a3a80,roughness:.3})));
+
+parts.forEach(p=>{ p.group.visible=p.level.includes(1); });
+
+/* ---------- state ---------- */
+let level=1, mode='dc', explodeV=0, explodeT=0, selected=null, hovered=null;
+let logI=0, signI=1, dt=1, acPeriod=6, acClock=0, netCross=0;
+let curI=1; // signed current in amps (instantaneous)
+let clipOn=false;
+
+/* current helpers */
+const DC_MIN=-12, DC_SPAN=15;
+function visSpeed(I){ const a=Math.abs(I); if(a===0) return 0;
+  const n=Math.min(1,Math.max(0,(Math.log10(a)-DC_MIN)/DC_SPAN)); return Math.sign(I)*(0.15+1.6*n); }
+function fmtI(I){
+  const a=Math.abs(I), s=I<0?'−':'';
+  if(a===0) return '0 A';
+  const u=[[1,'A'],[1e-3,'mA'],[1e-6,'µA'],[1e-9,'nA'],[1e-12,'pA']];
+  for(const [f,n] of u) if(a>=f*0.9999) return s+(a/f).toPrecision(3).replace(/\.?0+$/,'')+' '+n;
+  return s+a.toExponential(2)+' A';
+}
+function sci(x){ if(x===0) return '0'; const e=Math.floor(Math.log10(Math.abs(x))); const m=x/Math.pow(10,e);
+  if(e>-3&&e<4) return (+x.toPrecision(4)).toString(); return m.toFixed(2)+'×10<sup>'+String(e).replace('-','−')+'</sup>'; }
+
+/* ---------- camera tween ---------- */
+let camTw=null;
+function flyTo(pos,target,ms=900){ camTw={t0:performance.now(),ms,p0:camera.position.clone(),p1:pos,c0:controls.target.clone(),c1:target}; }
+
+/* ---------- controls ---------- */
+const dragState={mode:null,part:null,plane:new T.Plane(),offset:new T.Vector3(),lastX:0,lastY:0,moved:false};
+function pickAt(ev){
+  const r=canvas.getBoundingClientRect();
+  mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(mouse,camera);
+  let best=null;
+  for(const p of parts){ if(!p.group.visible) continue;
+    // arrows hidden → not pickable
+    if((p.id==='conv'||p.id==='eflow')&&!$('arrows').checked) continue;
+    const hits=ray.intersectObjects(p.pick,false);
+    if(hits.length&&(!best||hits[0].distance<best.hit.distance)) best={p,hit:hits[0]}; }
+  return best;
+}
+canvas.addEventListener('pointerdown',ev=>{
+  const b=pickAt(ev); if(!b){ return; }
+  controls.enabled=false; select(b.p);
+  dragState.part=b.p; dragState.lastX=ev.clientX; dragState.lastY=ev.clientY; dragState.moved=false;
+  dragState.mode=(ev.shiftKey||ev.button===2)?'rot':'move';
+  const n=camera.getWorldDirection(new T.Vector3());
+  dragState.plane.setFromNormalAndCoplanarPoint(n,b.hit.point);
+  dragState.offset.copy(b.hit.point).sub(b.p.group.position);
+  canvas.setPointerCapture(ev.pointerId); canvas.style.cursor='grabbing';
+});
+canvas.addEventListener('pointermove',ev=>{
+  if(dragState.part){
+    const p=dragState.part; dragState.moved=true;
+    if(dragState.mode==='move'){
+      const r=canvas.getBoundingClientRect();
+      mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
+      ray.setFromCamera(mouse,camera);
+      const hit=new T.Vector3();
+      if(ray.ray.intersectPlane(dragState.plane,hit)){
+        const target=hit.sub(dragState.offset);
+        const base=p.assembled.clone().addScaledVector(p.explode,explodeV);
+        p.user.copy(target).sub(base);
+      }
+    }else{
+      const dx=ev.clientX-dragState.lastX, dy=ev.clientY-dragState.lastY;
+      const up=new T.Vector3(0,1,0).applyQuaternion(camera.quaternion), right=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion);
+      const q=new T.Quaternion().setFromAxisAngle(up,dx*0.012).multiply(new T.Quaternion().setFromAxisAngle(right,dy*0.012));
+      p.qT.premultiply(q); p.group.quaternion.premultiply(q);
+    }
+    dragState.lastX=ev.clientX; dragState.lastY=ev.clientY; return;
+  }
+  const b=pickAt(ev); const np=b?b.p:null;
+  if(np!==hovered){ hovered=np; canvas.style.cursor=np?'grab':''; }
+});
+function endDrag(ev){
+  if(dragState.part){ dragState.part=null; controls.enabled=true; canvas.style.cursor=hovered?'grab':'';
+    try{canvas.releasePointerCapture(ev.pointerId);}catch(e){} }
+}
+canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('dblclick',ev=>{ const b=pickAt(ev); if(b){ select(b.p);
+  const c=b.p.group.position.clone(); flyTo(c.clone().add(camera.position.clone().sub(controls.target).multiplyScalar(0.7)),c,600);} });
+canvas.addEventListener('click',ev=>{ if(!dragState.moved&&!pickAt(ev)) select(null); dragState.moved=false; });
+
+controls=new T.OrbitControls(camera,canvas);
+controls.enableDamping=true; controls.dampingFactor=.08; controls.minDistance=1.5; controls.maxDistance=60;
+
+/* ---------- selection / info ---------- */
+const levelText={
+ 1:'<h3>Level 1 · Conductor</h3><p>A copper wire carrying current. Current is the charge ΔQ passing through the cross-sectional area A during Δt.</p>',
+ 2:'<h3>Level 2 · Lattice &amp; free electrons</h3><p>Free electrons move through a lattice of copper ions. Positive charges are fixed in the lattice; electrons are free to move.</p>',
+ 3:'<h3>Level 3 · One copper atom</h3><p>Copper has one free electron per copper atom. Drag the explode slider to separate the donated electron from its ion.</p>'};
+function select(p){
+  selected=p;
+  parts.forEach(q=>q.mats.forEach(m=>{ m.emissiveIntensity=1; }));
+  $('selInfo').innerHTML = p? '<h3>Selected part</h3><div class="big" style="font-size:16px">'+p.name+'</div>'+p.desc : levelText[level]+'<div class="hint">Click any part for details from the chapter text.</div>';
+}
+function applyHL(){
+  parts.forEach(q=>{ const on=(q===selected||q===hovered);
+    q.mats.forEach(m=>{ if(m.userData.base===undefined) m.userData.base=m.emissive.getHex();
+      m.emissive.setHex(on?0x1a2c44:m.userData.base); }); });
+}
+
+/* ---------- levels ---------- */
+const lvlCam={1:[[9,5.5,13],[0,0,0]],2:[[3.5,2.4,6],[0,0,0]],3:[[0,.6,7],[0,0,0]]};
+function setLevel(l){
+  level=l;
+  document.querySelectorAll('#dive button').forEach(b=>b.classList.toggle('on',+b.dataset.lvl===l));
+  parts.forEach(p=>{ p.group.visible=p.level.includes(l); });
+  conductor.group.visible=(l===1);
+  area.group.visible=(l!==3); convP.group.visible=elecP.group.visible=(l!==3)&&$("arrows").checked;
+  const [pp,tt]=lvlCam[l]; flyTo(new T.Vector3(...pp),new T.Vector3(...tt));
+  if(selected&&!selected.group.visible) selected=null;
+  select(selected);
+}
+document.querySelectorAll('#dive button').forEach(b=>b.onclick=()=>setLevel(+b.dataset.lvl));
+// parts that exist at multiple levels
+ions.level=[1,2]; elec.level=[1,2]; area.level=[1,2]; conductor.level=[1,2];
+
+/* ---------- UI wiring ---------- */
+$('explode').oninput=e=>{ explodeT=+e.target.value; };
+$('explode').onchange=()=>{ const dir=camera.position.clone().sub(controls.target); const base={1:15.5,2:7.5,3:7}[level];
+  flyTo(controls.target.clone().add(dir.setLength(base*(1+0.7*explodeT))),controls.target.clone(),700); };
+$('resetParts').onclick=()=>{ parts.forEach(p=>{ p.user.set(0,0,0); p.qT.identity(); }); explodeT=0; $('explode').value=0; };
+$('showLbl').onchange=()=>{};
+$('cut').onchange=e=>{ clipPlane.constant=e.target.checked?0:1e6; };
+$('arrows').onchange=e=>{ convP.group.visible=elecP.group.visible=e.target.checked&&level!==3; };
+document.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{
+  if(!selected) return; const ax=new T.Vector3(b.dataset.flip==='x'?1:0,b.dataset.flip==='y'?1:0,b.dataset.flip==='z'?1:0);
+  selected.qT.premultiply(new T.Quaternion().setFromAxisAngle(ax,Math.PI)); });
+function setMode(m){ mode=m; $('mDC').classList.toggle('on',m==='dc'); $('mAC').classList.toggle('on',m==='ac');
+  $('dcCtl').style.display=m==='dc'?'':'none'; $('acCtl').style.display=m==='ac'?'':'none'; }
+$('mDC').onclick=()=>setMode('dc'); $('mAC').onclick=()=>setMode('ac');
+$('iSlider').oninput=e=>{ logI=+e.target.value; $('off').checked=false; };
+$('rev').onclick=()=>{ signI*=-1; };
+$('dt').oninput=e=>{ dt=Math.max(0,+e.target.value||0); };
+$('period').oninput=e=>{ acPeriod=+e.target.value; };
+$('ex1').onclick=()=>{ setMode('dc'); setCurrent(2); $('dt').value=3; dt=3; signI=1; $('off').checked=false; };
+function setCurrent(A){ signI=A<0?-1:1; logI=Math.log10(Math.abs(A)); $('iSlider').value=logI; $('off').checked=false; }
+[['100-W lightbulb',1],['Microwave (8–13 A)',10],['Laptop computer (2–3 A)',2.5],['Electric fan',1],['Television (1–3 A)',2],
+ ['Toaster (7–10 A)',8.5],['Fluorescent light (1–2 A)',1.5],['Radio/stereo (1–4 A)',2.5],['Typical LED',0.02],
+ ['Smart phone on the web',0.2],['Low-power microchip (µA…pA)',3e-6],['Automobile starter',200],['Lightning strike',1000],
+ ['Cardiac/respiratory arrest (0.1–1 A)',0.1]].forEach(([n,a])=>{
+  const b=document.createElement('button'); b.innerHTML='<span>'+n+'</span><span class="v">'+fmtI(a)+'</span>';
+  b.onclick=()=>{ setMode('dc'); setCurrent(a); }; $('plist').appendChild(b); });
+
+/* ---------- readout ---------- */
+function readout(){
+  let h='';
+  if(mode==='dc'){
+    const I=curI, dQ=I*dt, n=Math.abs(dQ)/E;
+    $('iVal').textContent=fmtI(I);
+    h='<div><span class="k">I</span> = '+fmtI(I)+'</div>'+
+      '<div><span class="k">Δt</span> = '+sci(dt)+' s</div>'+
+      '<div><span class="k">ΔQ = I·Δt</span> = '+sci(dQ)+' C</div>'+
+      '<div><span class="k"># electrons = |ΔQ|/e</span> = '+sci(n)+'</div>'+
+      '<div><span class="k">electrons per second</span> = '+sci(Math.abs(I)/E)+'</div>';
+  }else{
+    const ph=2*Math.PI*acClock/acPeriod, t=ph/1000, Q=0.001*Math.sin(ph), I=Math.cos(ph);
+    h='<div><span class="k">t</span> = '+sci(t*1000)+' ms</div>'+
+      '<div><span class="k">Q(t)</span> = '+sci(Q)+' C</div>'+
+      '<div><span class="k">I = dQ/dt</span> = '+(Math.abs(I)<5e-4?'0.000':I.toFixed(3))+' A</div>'+
+      '<div class="hint">The book quotes 0.174 A at t = 1 and −0.5 A at t = 3 (these match the angle taken in degrees).</div>';
+  }
+  $('readout').innerHTML=h;
+  $('simcount').textContent='Schematic: net free electrons seen crossing area A so far = '+Math.abs(netCross)+' of '+N+' drawn (movement is exaggerated, not to scale).';
+}
+
+/* ---------- AC graph ---------- */
+const gctx=$('graph').getContext('2d');
+function drawGraph(){
+  const c=$('graph'), W=c.width, H=c.height, g=gctx; g.clearRect(0,0,W,H);
+  g.strokeStyle='#243153'; g.beginPath(); g.moveTo(0,H/2); g.lineTo(W,H/2); g.stroke();
+  const f=(fn,col)=>{ g.strokeStyle=col; g.lineWidth=2; g.beginPath();
+    for(let x=0;x<=W;x++){ const y=H/2-fn(x/W*2*Math.PI)*H*0.4; x?g.lineTo(x,y):g.moveTo(x,y);} g.stroke(); };
+  f(Math.sin,'#ffd24a'); f(Math.cos,'#ff5a4d');
+  const ph=((2*Math.PI*acClock/acPeriod)%(2*Math.PI)+2*Math.PI)%(2*Math.PI), x=ph/(2*Math.PI)*W;
+  g.strokeStyle='#fff'; g.beginPath(); g.moveTo(x,0); g.lineTo(x,H); g.stroke();
+  g.fillStyle='#ffd24a'; g.font='20px sans-serif'; g.fillText('Q(t)',8,22);
+  g.fillStyle='#ff5a4d'; g.fillText('I = dQ/dt',80,22);
+}
+
+/* ---------- simulation ---------- */
+const eDummy=new T.Object3D(); const R2=R-0.12;
+function simulate(dtime,vis){
+  const vd=-vis; // electrons move opposite to the conventional current
+  for(let i=0;i<N;i++){
+    const i3=3*i;
+    for(let k=0;k<3;k++) ev[i3+k]=ev[i3+k]*0.9+(Math.random()-.5)*0.5;
+    const px=ep[i3];
+    let nx=px+(ev[i3]*0.6+vd)*dtime, ny=ep[i3+1]+ev[i3+1]*0.6*dtime, nz=ep[i3+2]+ev[i3+2]*0.6*dtime;
+    const r=Math.hypot(ny,nz);
+    if(r>R2){ const s=R2/r; ny*=s; nz*=s; ev[i3+1]*=-1; ev[i3+2]*=-1; }
+    if(nx>HALF){ nx-=2*HALF; } else if(nx<-HALF){ nx+=2*HALF; }
+    else { if(px>0&&nx<=0) netCross--; else if(px<0&&nx>=0) netCross++; }
+    ep[i3]=nx; ep[i3+1]=ny; ep[i3+2]=nz;
+    eDummy.position.set(nx,ny,nz); eDummy.updateMatrix(); eMesh.setMatrixAt(i,eDummy.matrix);
+  }
+  eMesh.instanceMatrix.needsUpdate=true;
+}
+// level 3 electron wander
+let atomT=0;
+
+/* ---------- loop ---------- */
+let last=performance.now(); let roT=0;
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+const tmp=new T.Vector3();
+function frame(){
+  requestAnimationFrame(frame);
+  const now=performance.now(), d=Math.min((now-last)/1000,0.05); last=now;
+  // current
+  if(mode==='dc'){ curI=$('off').checked?0:signI*Math.pow(10,logI); }
+  else{ acClock+=d; const ph=2*Math.PI*acClock/acPeriod; curI=Math.cos(ph); }
+  const vis=(mode==='dc')?visSpeed(curI):1.43*curI;
+  if(level!==3) simulate(d,vis);
+  // arrows follow current direction
+  const dir=curI===0?0:Math.sign(curI);
+  const scl=Math.max(0.08,Math.min(1,Math.abs(vis)/1.0+0.08));
+  convArrow.scale.set(dir*scl||0.001,1,1); eArrow.scale.set(-dir*scl||0.001,1,1);
+  // explode smoothing
+  explodeV+=(explodeT-explodeV)*Math.min(1,d*6);
+  atomT+=d;
+  for(const p of parts){
+    p.group.position.copy(p.assembled).addScaledVector(p.explode,explodeV).add(p.user);
+    if(p!==dragState.part||dragState.mode!=='rot') p.group.quaternion.slerp(p.qT,Math.min(1,d*12));
+  }
+  // level 3: jiggle electron when assembled
+  if(level===3){
+    atomE.group.position.x+=Math.sin(atomT*1.7)*0.12*(1-explodeV);
+    atomE.group.position.y+=Math.cos(atomT*2.3)*0.1*(1-explodeV);
+    atomE.group.position.z+=Math.sin(atomT*1.1)*0.15*(1-explodeV);
+  }
+  if(camTw){ const k=Math.min(1,(performance.now()-camTw.t0)/camTw.ms), e=k*k*(3-2*k);
+    camera.position.lerpVectors(camTw.p0,camTw.p1,e); controls.target.lerpVectors(camTw.c0,camTw.c1,e); if(k>=1) camTw=null; }
+  controls.update(); applyHL();
+  renderer.render(scene,camera);
+  // labels
+  const show=$('showLbl').checked;
+  const w=innerWidth,h=innerHeight;
+  for(const p of parts){
+    const vis2=show&&p.group.visible&&!(((p===convP)||(p===elecP))&&!$('arrows').checked);
+    p.lbl.style.display=vis2?'':'none'; if(!vis2) continue;
+    tmp.copy(p.anchor); p.group.localToWorld(tmp); tmp.project(camera);
+    if(tmp.z>1){ p.lbl.style.display='none'; continue; }
+    p.lbl.style.left=((tmp.x*.5+.5)*w)+'px'; p.lbl.style.top=((-tmp.y*.5+.5)*h-4)+'px';
+    p.lbl.style.borderColor=(p===selected)?'#5aa9ff':'#2c3d66';
+  }
+  roT+=d; if(roT>0.1){ roT=0; readout(); if(mode==='ac') drawGraph(); }
+}
+select(null);
+frame();
+window.__dbg={parts,setLevel,setMode,camera,controls,renderer,THREE:T};
+})();
+</script></body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Teardown Bench Dark</title>
+<meta name="claude:search" content="A free-play 3D workbench where you take apart an ESP32 development board with a soldering iron, hot-air station and decap acid, then move every part around a dark anti-static mat in a dim studio. Click a part to learn what it is and how it is removed in real life. Like a teardown or repair simulator.">
+<style>
+/* VOICE: a quiet repair bench at night; practical, unhurried.
+   IDEA: an electronics workbench under a single lamp.
+   PICTURE: the full-screen 3D bench with the board on a dark anti-static mat.
+   COLOUR and TYPE: night slate, one teal accent, light ink; always dark; system sans.
+   LAYOUT: title top-left, tool rack top-right, status line bottom, part card bottom-left. */
+:root{color-scheme:dark;--bg:#0e1419;--bg2:#1a242c;--ink:#e8edf1;--mute:#9aa7b2;--acc:#4fc3c9;--panel:rgba(20,28,35,.84)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,var(--bg2),var(--bg) 75%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:14px;left:14px;max-width:min(400px,calc(100% - 28px));pointer-events:none;padding:10px 14px;border-radius:12px;background:var(--panel);backdrop-filter:blur(8px)}
+h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.05;font-weight:650;letter-spacing:-.01em}
+#count{margin:4px 0 0;color:var(--mute);font-size:14px}
+.rack{position:fixed;top:14px;right:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[data-tool][aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#071416;font-weight:600}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small .i{width:16px;height:16px}
+button kbd{font:inherit;font-size:12px;opacity:.6}
+.small button{min-height:38px;font-size:13px}
+#status{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(640px,calc(100% - 28px));padding:8px 14px;border-radius:10px;background:var(--panel);color:var(--mute);font-size:13px;text-align:center;backdrop-filter:blur(8px)}
+#card{position:fixed;left:18px;bottom:64px;width:min(340px,calc(100% - 36px));padding:14px 16px;border-radius:12px;background:var(--panel);border-left:3px solid var(--acc);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.14)}
+#card h2{margin:0 0 4px;font-size:17px}
+#card p{margin:0 0 6px;font-size:14px;color:var(--mute)}
+#card .state{color:var(--acc);font-weight:600;margin:0}
+#card .how:empty{display:none}
+#msg{position:fixed;left:50%;top:136px;transform:translateX(-50%);max-width:min(520px,calc(100% - 28px));padding:10px 16px;border-radius:10px;background:#24323d;color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);font-size:14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#menu{position:fixed;z-index:20;width:236px;padding:8px;border-radius:12px;background:var(--panel);backdrop-filter:blur(10px);box-shadow:0 10px 32px rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+#menu .mhead{margin:2px 6px 6px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .mgroup{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 0;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+#menu .mgroup:first-of-type{border-top:0}
+#menu button{justify-content:flex-start;min-height:40px;padding:0 10px;font-size:13px;border-color:transparent;background:transparent;backdrop-filter:none}
+#menu button:hover:not([disabled]){background:color-mix(in srgb,var(--acc) 16%,transparent)}
+#menu button[aria-checked=true]{background:var(--acc);color:#071416;font-weight:600}
+#menu button[disabled]{opacity:.4;cursor:default}
+#c{-webkit-touch-callout:none}
+#tip{position:fixed;left:0;top:0;padding:5px 9px;border-radius:7px;background:var(--panel);font-size:13px;pointer-events:none;backdrop-filter:blur(6px);white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#ring{position:fixed;left:0;top:0;width:44px;height:44px;pointer-events:none}
+#ring svg{display:block}#ring circle{fill:none;stroke-width:5}
+@media(max-width:760px){
+  .rack{top:auto;bottom:58px;left:10px;right:10px;align-items:stretch}
+  .rack{bottom:10px}
+  .row{justify-content:stretch}.row button{flex:1 1 28%;padding:0 6px}.row:first-child button{flex:1 1 20%}
+  button kbd{display:none}
+  .small span{font-size:12px}
+  header{top:12px;left:14px}
+  #status{top:88px;bottom:auto;left:10px;right:10px;transform:none;max-width:none;font-size:12px;text-align:left}
+  #card{bottom:auto;top:148px;left:10px;right:10px;width:auto}
+  #msg{top:auto;bottom:150px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V5a1.5 1.5 0 0 1 3 0v5.5"/><path d="M14 10.5V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5V9.5a1.5 1.5 0 0 1 3 0V15a6.5 6.5 0 0 1-6.5 6.5h-1.3a6 6 0 0 1-4.8-2.4L4.2 15.6a1.6 1.6 0 0 1 2.5-2L8 15"/></symbol><symbol id="i-iron" viewBox="0 0 24 24"><path d="M14.5 2.5l7 7-2.8 2.8-7-7z"/><path d="M13.2 9.2L6 16.4"/><path d="M6 16.4l-3.2 4.8 4.8-3.2"/><path d="M4 9c.8-.8.8-1.7 0-2.5s-.8-1.7 0-2.5"/></symbol><symbol id="i-air" viewBox="0 0 24 24"><path d="M8 2.5h8v7l-2 3h-4l-2-3z"/><path d="M8 6h8"/><path d="M9 15.5c.9.9-.9 1.8 0 2.7s-.9 1.8 0 2.7"/><path d="M12 15.5c.9.9-.9 1.8 0 2.7s-.9 1.8 0 2.7"/><path d="M15 15.5c.9.9-.9 1.8 0 2.7s-.9 1.8 0 2.7"/></symbol><symbol id="i-acid" viewBox="0 0 24 24"><path d="M14.2 4.6l2.6-2.6a2.4 2.4 0 0 1 3.4 3.4l-2.6 2.6"/><path d="M12.8 6l5.2 5.2"/><path d="M15.5 8.7L8 16.2l-3.3.9.9-3.3 7.5-7.5"/><path d="M5.5 22a1.6 1.6 0 0 1-1.6-1.6c0-1 1.6-2.9 1.6-2.9s1.6 1.9 1.6 2.9A1.6 1.6 0 0 1 5.5 22z"/></symbol><symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v4.5h-4.5"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8.5 7L4 12l4.5 5z"/><path d="M15.5 7L20 12l-4.5 5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v14M15 5v14"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v4.5h4.5"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.2 5.8a8.8 8.8 0 0 1 0 12.4"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></symbol></svg>
+<canvas id="c" aria-label="3D workbench with an ESP32 development board"></canvas>
+<header>
+  <h1>ESP32 teardown bench</h1>
+  <p id="count"></p>
+</header>
+<div class="rack">
+  <div class="row" role="group" aria-label="Tools">
+    <button type="button" data-tool="hand"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg><span>Hand</span><kbd>1</kbd></button>
+    <button type="button" data-tool="iron"><svg class="i" aria-hidden="true"><use href="#i-iron"/></svg><span>Iron</span><kbd>2</kbd></button>
+    <button type="button" data-tool="air"><svg class="i" aria-hidden="true"><use href="#i-air"/></svg><span>Hot air</span><kbd>3</kbd></button>
+    <button type="button" data-tool="acid"><svg class="i" aria-hidden="true"><use href="#i-acid"/></svg><span>Acid</span><kbd>4</kbd></button>
+  </div>
+  <div class="row small">
+    <button type="button" id="turn"><svg class="i" aria-hidden="true"><use href="#i-turn"/></svg><span>Turn</span><kbd>R</kbd></button>
+    <button type="button" id="flip"><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg><span>Flip over</span><kbd>F</kbd></button>
+    <button type="button" id="home"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>My view</span></button>
+    <button type="button" id="overview"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg><span>Whole table</span></button>
+    <button type="button" id="reset"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg><span>Start over</span></button>
+    <button type="button" id="sound" aria-label="Sound on or off (M)"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span>Sound</span><kbd>M</kbd></button>
+  </div>
+</div>
+<div id="card" hidden role="status">
+  <h2></h2>
+  <p class="what"></p>
+  <p class="how"></p>
+  <p class="state"></p>
+</div>
+<div id="menu" hidden role="menu" aria-label="Tools and actions"></div>
+<div id="msg" hidden role="alert"></div>
+<div id="tip" hidden></div>
+<div id="ring" hidden><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+  <circle cx="22" cy="22" r="20" stroke="rgba(0,0,0,.25)"/>
+  <circle id="arc" cx="22" cy="22" r="20" stroke="#ff7a2a" stroke-dasharray="125.6" stroke-dashoffset="125.6" transform="rotate(-90 22 22)" stroke-linecap="round"/>
+</svg></div>
+<p id="status"></p>
+<script>window.BENCH_THEME = 'dark';</script>
+<script>
+/*BUNDLE*/
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+                                                                                 Features
+
+
+                                 TN
+                               IA
+                                                                                 ■ RoHS compliant*
+
+                             PL
+                         M
+                     CO                                                          ■ Convex and concave terminals
+            S
+         oH
+
+
+                                                                                 ■ 2, 4 or 8 isolated elements available
+      *R
+
+
+
+
+                                                                                 ■ Resistance tolerance ±1 % and ±5 %
+                                                                                 ■ Resistance range: 10 ohms to 1 megohm
+
+
+
+
+                                                                                  CAT/CAY 16 Series - Chip Resistor Arrays
+
+                   Specifications
+
+               Requirement                                                             Characteristics                                                     Test Method
+               Short Time Overload                                                     ±2 % +0.1 ohm                                              Rated Voltage X 2.5, 5 seconds
+               Soldering Heat                                                          ±2 % +0.1 ohm                                           260 °C ±5 °C, 10 seconds ±1 second
+                                                                                                                                             125 °C (30 minutes) - normal (15 minutes)
+               Temperature Cycling (5)                                                 ±1 % + 0.1 ohm
+                                                                                                                                             -55 °C (30 minutes) - normal (15 minutes)
+               Moisture Load Life                                                      ±3 % +0.1 ohm                                                        1000 hours
+               Load Life                                                               ±3 % +0.1 ohm                                                        1000 hours
+
+
+                   Characteristics                                                                                                             How To Order
+                                                                                                                                                             CA Y 16 - 103 J 4 LF
+               Characteristics                                                                   CAT16/CAY16                                   Chip Arrays
+               Number of Elements                                                        2 (J2), 4 (F4, J4), 8 (F8, J8)                        Type
+                                                                                                                                               • CAT16 = Concave Terminations
+               Power Rating Per Resistor @ 70 °C                                                       0.0625 W                                • CAY16 = Convex Terminations
+                                                                                                                                               Resistance Code
+                                                                                                     0.250 W                                    • For 1 % Tolerance:
+               Package Power Rating @ 70 °C                                                      (0.125 W for J2)                              <100 ohms - “R” represents decimal
+                                                                                                                                               point (example: 24R3 = 24.3 ohms)
+               Temperature Coeﬃcient of Resistance                                                ±200 PPM/°C                                  ≥100 ohms - First three digits are
+                                                                                                                                               signiﬁcant, fourth digit represents
+               Resistance Tolerance                                                                ±1 %, ±5 %                                  number of zeros to follow (example:
+                                                                                                                                               8252 = 82.5k ohms)
+               Resistance Range: E24 (J), E96 + E24 (F)                                                                                         • For 5 % Tolerance:
+               Zero-Ohm Jumper < 0.05 ohm                                                     10 ohms - 1 megohm
+                                                                                                                                               <10 ohms - “R” represents decimal
+                                                                                                                                               point (example: 4R7 = 4.7 ohms)
+               Max. Working Voltage                                                          50 V (25 V for CAY16-J8)
+                                                                                                                                               ≥10 ohms - First two digits are signiﬁ-
+               Operating Temp. Range                                                             -55 °C - 125 °C                               cant, third digit represents number of
+                                                                                                                                               zeros to follow (example: 474 = 470k
+                                                                                                                                               ohms)
+                                                                                                                                               • 000 = Zero Ohm Jumper
+                   Soldering Profile for RoHS Compliant Chip Resistors and Arrays
+                                                                                                                                               Resistance Tolerance
+                   275                                                                                                                         • J = ±5 % (2, 4, 8 resistor pkg. and for
+                             <1> Maximum of 20 seconds between                                             260 °C peak                           Zero Ohm Jumper)
+                                 +255 °C and +260 °C                            <1> 255 °C                                                     • F = ±1 % (4 resistor pkg. and CAT16-F8)
+                                                                                                                                               Resistors
+                   225                                                                                                                         • 2 = 2 Isolated Resistors
+                                                                              220 °C                                                           • 4 = 4 Isolated Resistors
+                                                                                                                                               • 8 = 8 Isolated Resistors
+                                                                    190 °C                   60 - 90
+Temperature (°C)
+
+
+
+
+                                                                                                                                               Terminations
+                                                                                             seconds
+                   175                                                                                                                         • LF = Tin-plated (RoHS compliant)
+                         150 °C                                                                                          Ramp Down
+                                                                                                                         6 °C/second
+                                                                                                                                                 Packaging Size
+                   125
+                                                       60 - 120 seconds                                                                        J2 .......... 0606 Package Size
+                                                                                                                                               F4, J4 .... 1206 Package Size
+                                                                                  10 seconds minimum
+                                                                                                                                               F8 .......... 2406 Package Size for CAT16
+                   75                                                                                                                          J8 .......... 2406 Package Size for CAT16;
+                                                Ramp Up
+                                                3 °C/second maximum                                                                                          1506 Package Size for CAY16
+
+                   25                                                                                                                          For Standard Values Used in Capacitors,
+                         0                 50                 100               150               200             250                  300     Inductors, and Resistors, click here.
+                                                                             Time (seconds)
+
+
+
+*RoHS Directive 2002/95/EC Jan. 27, 2003 including annex and RoHS Recast 2011/65/EU June 8, 2011.
+Specifications are subject to change without notice.
+The device characteristics and parameters in this data sheet can and do vary in different applications and actual device performance may vary over time.
+Users should verify actual device performance in their specific applications.
+   CAT/CAY 16 Series - Chip Resistor Arrays
+
+Derating Curve                                                                                                                                                   Schematics
+                                                                                                                                                             CAT16-J2                               CAT16-F4, -J4
+           Rated power in percentage (%)
+
+
+
+
+                                                                                                                                                             CAY16-J2                               CAY16-F4, -J4
+                                               100
+
+                                                80                                                                                                               R1           R2                      R1     R2       R3   R4
+
+                                                60
+
+                                                40                                                                                                           CAT16-F8, -J8
+                                                                                                                                                             CAY16-J8
+                                                20
+
+                                                 0         -55         0                             70            125                                           R1           R2    R3         R4     R5     R6       R7   R8
+
+                                                                     Ambient Temperature (˚C)
+
+
+Dimensions
+
+Model                                                 A                    A’                    B                              C                D                                 E                              F
+                                                  0.40 ± 0.15                                3.20 ± 0.20            0.80 ± 0.10           1.60 ± 0.20                          0.50 ± 0.10                  0.30 ± 0.15
+CAT16-F4                                                                   —
+                                                 (.016 ± .006)                              (.126 ± .008)          (.032 ± .004)         (.063 ± .008)                        (.020 ± .004)                (.012 ± .006)
+
+                                                  0.40 ± 0.15                                3.20 ± 0.20     0.80 ± 0.10    1.55 ± 0.25                                        0.50 ± 0.10                  0.30 ± 0.20
+CAT16-J4                                                                   —
+                                                 (.016 ± .006)                              (.126 ± .008) (.032 ± ± .004) (.061 ± .0098)                                      (.020 ± .004)                (.012 ± .008)
+
+CAY16-F4, -J4                                     0.50 ± 0.15        0.70 ± 0.10             3.20 ± 0.20            0.80 ± 0.05           1.60 ± 0.20                          0.50 ± 0.10                  0.30 ± 0.20
+                                                 (.002 ± .006)      (.027 ± .004)           (.126 ± .008)          (.032 ± .002)         (.063 ± .008)                        (.020 ± .004)                (.012 ± .008)
+
+                                                 0.40 ± 0.15                                 1.60 ± 0.15            0.80 ± 0.05           1.60 ± 0.15                          0.60 ± 0.15                  0.30 ± 0.20
+CAT16-J2                                                                   —
+                                                 (.016 ± .006)                              (.063 ± .006)          (.032 ± .002)         (.063 ± .006)                        (.024 ± .006)                (.012 ± .008)
+
+                                                                     0.60 ± 0.15             1.60 ± 0.15            0.76 ± 0.10           1.60 ± 0.15                0.45 +0.15/-0.10                       0.30 ± 0.20
+CAY16-J2                                              —
+                                                                    (.024 ± .006)           (.063 ± .006)          (.030 ± .004)         (.063 ± .006)            (.018 +0.006/-0.004)                     (.012 ± .008)
+
+                                                 0.40 ± 0.15                                 6.40 ± 0.20            0.80 ± 0.15           1.60 ± 0.20                          0.60 ± 0.15                  0.30 ± 0.20
+CAT16-F8, -J8                                                              —
+                                                 (.016 ± .006)                              (.252 ± .008)          (.032 ± .006)         (.063 ± .008)                        (.024 ± .006)                (.012 ± .008)
+
+                                                 0.30 ± 0.15         0.30 ± 0.15            3.80 ± 0.20            0.50 ± 0.05            1.60 ± 0.20                         0.50 ± 0.10                   0.30 ± 0.15
+CAY16-J8
+                                                 (.012 ± .006)      (.012 ± .006)           (.15 ± .008)           (.02 ± .002)          (.063 ± .008)                        (.02 ± .004)                 (.012 ± .006)
+
+
+Configurations
+
+  CAT16-F4, -J4                                                  CAY16-F4, -J4                             CAT16-J2                     CAY16-J2
+           A                                                               A'           A                               A                        A'
+
+
+                                                            F                                    F                                  F                    F                              D
+
+
+                                      C                                         C                                           C                C                                             F
+                                                                                                                                             B                            E
+                                           B                                    B                                   B
+                                                                                                                                                                                                                     MM
+   CAT16-F8, -J8                                                                                                                                                                                DIMENSIONS:
+                                                                                              CAY16-J8                                                                                                            (INCHES)
+           A                                                                                              A'                A
+
+
+                                                                                    F                                                                        F
+                                                                                                                                                                                    D
+
+
+                                       C                                                                       C
+                                                                                                                                                                                       F
+                                                       B                                                       B                                                      E
+
+
+                                                                                                                                                           Specifications are subject to change without notice.
+                                                     The device characteristics and parameters in this data sheet can and do vary in different applications and actual device performance may vary over time.
+                                                                                                                                 Users should verify actual device performance in their specific applications.
+                 CAT/CAY 16 Series - Chip Resistor Arrays
+
+ Land Patterns
+        CAT16-F4, -J4, -F8, -J8                                     CAY16-F4, -J4, -J8                                    CAT16-J2                                        CAY16-J2
+                                                                                                                                       p                                      p
+                                                         Solder                                                Solder                                          Solder                               Solder
+                                                         resist                                                resist                                          resist                               resist
+
+                                                         Land                                                  Land                                            Land                                 Land
+         f                                                              f                                                  f                                              f
+
+
+                                                         Chip                                                  Chip                                            Chip                                 Chip
+                                                         resistor                                              resistor                                        resistor                             resistor
+                                                         array                                                 array                                           array                                array
+
+                 a                                                          a                                                      a                                          a
+
+
+
+
+             b                                      p                   b                                  p                   b                                              b
+
+
+                       Model                                        a                                  b                                                   p                                    f
+                                                          0.7 to 0.9                            0.4 to 0.45                                               0.80                         2.2 to 2.6
+  CAT16-F4, -J4, -F8, -J8
+                                                        (.028 to .035)                       (.016 to .0178)                                             (.032)                      (.087 to .102)
+                                                          0.7 to 0.9                           0.4 to 0.45                                                0.80                         2.4 to 2.8
+  CAY16-F4, -J4
+                                                        (.028 to .035)                       (.016 to .0178)                                             (.032)                      (.094 to .11)
+                                                          0.7 to 0.9                            0.3 to 0.35                                               0.50                         2.0 to 2.2
+  CAY16-J8
+                                                        (.028 to .035)                        (.012 to .014)                                             (.020)                      (.079 to .087)
+                                                          0.7 to 0.9                           0.4 to 0.45                                                0.80                         2.2 to 2.6
+  CAT16-J2
+                                                        (.028 to .035)                       (.016 to .0178)                                             (.032)                      (.087 to .102)
+                                                          0.7 to 0.9                            0.4 to 0.5                                                0.80                         2.0 to 2.6
+  CAY16-J2
+                                                        (.028 to .035)                        (.016 to .020)                                             (.032)                      (.079 to .102)
+
+ Packaging Dimensions
+  1.0                      1.5 + 0.1 - 0                   4.0 ± 0.1                                                       2.0 ± 0.5
+       MAX.
+(.039)                  (.059 + .004 - 0)               (.158 ± .004)                                                   (.079 ± .020)                               13.0 ± 0.5
+                                                                                                                                                                  (.511 ± .020)
+
+
+                                                                                               b
+                                                                                                       c                                                                                 60
+                                                                                                                                                                                      (2.362)
+
+
+                                  a
+                                          2.0 + 0.1/-0.2                                                                                                          21.0 ± 0.8
+                        MM             (.08 + .004/-.008)                             4.0 ± 0.1
+DIMENSIONS:                                                                                                                                      180            (.827 ± .031)          d
+                     (INCHES)                                                      (.157 ± .004)                                                                                       e
+                                                                                                                                               (7.087)
+
+
+                       Model                                                a                      b                                       c                              d                         e
+                                                              3.60 ± 0.20                 3.50 ± .005                        8.0 ± 0.3                           9.0 ± 0.3                   11.4 ± 1.0
+  CAT16-F4, -J4 & CAY16-F4, J4
+                                                             (.142 ± .008)               (.138 ± .004)                    (.315 ± .012)                        (.354 ± .012)               (.449 ± .040)
+                                                              1.80 ± 0.10                 3.50 ± .005                       8.0 ± 0.3                            9.0 ± 0.3                   11.4 ± 1.0
+  CAT16-J2 & CAY16-J2
+                                                             (.070 ± .004)               (.138 ± .004)                    (.315 ± .012)                        (.354 ± .012)               (.449 ± .040)
+                                                              6.90 ± 0.20                 5.50 ± 0.10                       12.0 ± 0.2                           13.0 ± 0.2                  15.4 ± 1.0
+  CAT16-F8, -J8
+                                                             (.272 ± .008)               (.217 ± .004)                    (.472 ± .008)                        (.512 ± .008)               (.606 ± .040)
+                                                              4.10 ± 0.15                 3.50 ± 0.05                       8.0 ± 0.3                            9.0 ± 0.3                   11.4 ± 1.0
+  CAY16-J8
+                                                             (.161 ± .012)               (.138 ± .002)                    (.315 ± .012)                        (.354 ± .012)               (.449 ± .040)
+• 5,000 pcs. per reel (J2, J4, CAY16-J8)
+                                                                                                                                                                                 REV. 09/14
+  4,000 pcs. per reel (CAT16-F8, -J8)
+                                                                                                                                         Specifications are subject to change without notice.
+• Paper tape
+                                   The device characteristics and parameters in this data sheet can and do vary in different applications and actual device performance may vary over time.
+                                                                                                               Users should verify actual device performance in their specific applications.
+        Legal Disclaimer Notice
+
+This legal disclaimer applies to purchasers and users of Bourns® products manufactured by or on behalf of Bourns, Inc. and its affiliates (collectively,
+“Bourns”).
+
+Unless otherwise expressly indicated in writing, Bourns® products and data sheets relating thereto are subject to change without notice. Users should check
+for and obtain the latest relevant information and verify that such information is current and complete before placing orders for Bourns® products.
+
+The characteristics and parameters of a Bourns® product set forth in its data sheet are based on laboratory conditions, and statements regarding the
+suitability of products for certain “typical” applications are based on Bourns’ knowledge of typical requirements in generic applications. Bourns assumes
+that “typical” applications include failsafe/backup features to address critical risks to users and are designed to allow rework of Bourns® product to
+avoid scrap of a device solely due to malfunctioning Bourns® product. The characteristics and parameters of a Bourns® product in a user application
+may vary from the data sheet characteristics and parameters due to (i) the combination of the Bourns® product with other components in the user’s
+application, or (ii) the environment of the user application itself. The characteristics and parameters of a Bourns® product also can and do vary in
+different applications and actual performance may vary over time. Thus, users should always verify the actual performance of the Bourns® product in
+their specific devices and applications and make their own independent judgments regarding the suitability of Bourns® product and the amount of
+additional test margin to design into their device or application to compensate for differences between laboratory and real-world conditions.
+
+Unless Bourns has explicitly designated an individual Bourns® product as meeting the requirements of a particular industry standard (e.g., IATF
+16949) or a particular qualification (e.g., UL listed or recognized), Bourns is not responsible for any failure of an individual Bourns® product to meet
+the requirements of such industry standard or particular qualification even if such industry standard or qualification is a “state of art”. Users of Bourns®
+products are responsible for ensuring compliance with safety-related requirements and standards applicable to their devices or applications.
+
+Bourns® products are not recommended, authorized or intended for use in applications where failure or malfunction may result in personal injury,
+death, or severe property or environmental damage, such as without limitation nuclear, life-critical medical and certain automotive and aviation
+applications. Except as set forth in the bullet points below or unless expressly and specifically approved in writing on a case-by-case basis by an
+authorized Bourns’ representative, use of any Bourns® products in such unauthorized high-risk applications is at the user’s sole risk.
+
+     • Bourns considers implantable/invasive devices and devices/procedures designed as life-supporting or life-sustaining by the U.S. Food and Drug
+       Administration or equivalent organizations outside of the United States as “life-critical” medical applications. Bourns expressly identifies those
+       Bourns® standard products that are suitable for use in typical medical applications that are not life-critical in its publication entitled “Bourns
+       Medical Grade Component Guide.”
+
+     • Bourns expressly identifies those Bourns® standard products that are suitable for use in typical automotive applications associated with any
+       Automate Safety Integrity Level (ASIL) in its publication entitled “Bourns Automotive Grade Component Guide.” Bourns’ designation of Bourns®
+       product as compliant with the AEC-Q standard does not by itself mean that Bourns has approved such product for use in an automotive
+       application.
+
+     • Bourns expressly identifies Bourns® standard products that are suitable for use in the typical aviation applications/systems requiring System
+       Design Assurance Level (RTCA DO-254 DAL) of C, D or E in its publication entitled “Bourns Civilian Aerospace/Aviation Grade Component Guide.”
+       Bourns does not test its products for compliance with United States Federal Aviation Administration standards or any other generally equivalent
+       governmental organization standard applicable to products designed or manufactured for use in aviation applications. Use of Bourns® standard
+       components in aviation applications associated with RTCA DO-254 DAL A or B without proper approval noted above shall be at the user’s sole
+       risk.
+
+     • Bourns will review and authorize on a case-by-case basis the use of Bourns® standard products which are at least AEC-Q compliant in space-
+       related civil applications (rockets, satellites) with a negotiated cross-waiver and indemnity agreement.
+
+The use and level of testing applicable to Bourns® custom products shall be negotiated on a case-by-case basis by Bourns and the user for which such
+Bourns® custom products are specially designed. Absent a written agreement between Bourns and the user regarding the use and level of such testing,
+the above provisions applicable to Bourns® standard products shall also apply to such Bourns® custom products.
+
+Use of Bourns® products or Bourns’ technology in military/defense applications must be reviewed with Bourns for compliance with applicable export
+control laws and embargoes. Users shall not sell, transfer, export or re-export (which includes transfers within a country) any Bourns® products or
+technology or technical data for use in activities which involve the design, development, production, use or stockpiling of nuclear, chemical or
+biological weapons or missiles, nor shall they use Bourns® products or technology or technical data in any facility which engages in activities relating
+to such devices. Further, Bourns® products and Bourns’ technology and technical data may not under any circumstance be exported or re-exported to
+countries subject to international sanctions or embargoes. Bourns® products and technology may not, without prior authorization from Bourns and/or
+the Government of a country where such product/technology is designed and/or manufactured, be resold, transferred, or re-exported (including within
+the same country) to any party not eligible to receive commodities, software, and technical data originating in such country.
+
+To the maximum extent permitted by applicable law, Bourns disclaims (i) any and all liability for special, punitive, consequential, incidental or indirect
+damages or lost revenues or lost profits, and (ii) any and all implied warranties (those not based on parameters specified in Bourns’ data sheets and/or
+specifications), including implied warranties of fitness for particular purpose, non-infringement and merchantability.
+
+For your convenience, copies of this Legal Disclaimer Notice with German, Spanish, Japanese, Traditional Chinese and Simplified Chinese bilingual versions are
+available at:
+                                         Web Page: https://www.bourns.com/legal/disclaimers-terms-and-policies
+                                                PDF: https://www.bourns.com/docs/Legal/disclaimer.pdf
+
+
+
+
+                                                                                                                                                    K2540 05/26R
+

@@ -1,0 +1,40 @@
+T16 upload of Blink through Optiboot by the model of avrdude 6.3 (-v), against the real avrdude 6.3
+    924 bytes; upload took 1478.000 ms; the computer sent 1242 bytes over 924.000 ms (the real avrdude: 1242 bytes over 938 ms)
+    L after the upload: first change 79.209 ms, then every 1000.007 ms, 1000.010 ms, 1000.012 ms
+    ok    the upload succeeds: signature 1E 95 0F, 924 bytes written and verified
+    ok    every byte the model sent is the byte the real avrdude 6.3 sent, in the same order
+    ok    the exchange lasts as long as the real one, within 5 %
+    ok    the flash holds exactly the bytes of blink.hex
+    a second upload, serial_hello: 1460 bytes, verified
+    ok    a second upload (1460 bytes: the last page only partly filled) is written and read back correctly
+    ok    within 0.2 s Blink runs: L changes every 1000 ms (within 1 ms)
+T17 the quiet upload (-q -q), and an upload to a chip with no bootloader
+    quiet: succeeded in 1441.000 ms, 1215 bytes sent, 0 characters printed
+    ok    quiet: it succeeds and prints nothing, as the real one
+    ok    quiet: the byte stream equals the real avrdude 6.3's (no parameter display)
+    no bootloader: failed after 51300.000 ms; 24 bytes sent over 45500.000 ms (real: 45535 ms)
+    ok    it fails after ten attempts to synchronise, with the real messages
+    ok    twelve GET_SYNC commands, spread over the same 45.5 s as the real program's
+    ok    the whole failure takes 51 to 52 s: 0.55 s to open, two 0.25 s drains, ten 5 s waits, a final drain
+T18 the Serial Monitor: opening resets the board; 9600 baud; the wrong rate; 115200 both ways; RESET button
+    before opening: 0 bytes; on opening, RESET low for 0.450 ms; then "Hello", first byte 1535.012 ms after opening
+    ok    while the port is closed the board's output goes nowhere
+    ok    opening the port pulls RESET low for about half a millisecond (C5 and the pull-ups)
+    ok    the sketch starts again and the monitor shows "Hello"
+    ok    it arrives 1.5 s later: start-up 65 ms, Optiboot's three flashes of L 375 ms, its 1 s wait, start-up 65 ms
+    at 115200 baud: "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 16 framing errors at the 16U2
+    ok    at the wrong rate the monitor shows other bytes, and the 16U2 sees framing errors
+    echo at 115200: wrote 300 bytes in one go, read back 300, first 26: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    ok    300 bytes sent in one write come back, all of them, in order (the 16U2 holds back what its ring cannot take)
+    RESET button held 5 ms: the 328P was held in reset; afterwards "Hello"
+    ok    the RESET button restarts the sketch, which greets the monitor again
+T19 the LEDs: ON, L, TX and RX
+    Blink, 4 s: ON 1000, L 500, TX 0, RX 0 (thousandths of the time lit)
+    ok    Blink: ON steady, L lit half the time, TX and RX dark
+    during an upload: TX 235, RX 255
+    ok    during an upload TX and RX flicker (each lit more than a tenth of the time)
+    one byte echoed: RX lit 1.001 ms after the write, for 10.145 ms; TX lit 2.952 ms after the write
+    ok    RX (the 328P receiving) stays lit for 2 to 3 flush periods of 4.096 ms: TX_RX_LED_PULSE_MS counts flushes
+    ok    TX lights when the reply is flushed towards the computer, after RX
+    ok    unplugged, every LED is dark; plugged in again, ON lights
+SUMMARY: 23 passed, 0 failed

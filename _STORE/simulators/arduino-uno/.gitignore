@@ -1,0 +1,13 @@
+# Native test programs and reports: rebuilt by make. The .wasm modules in build/ are kept in git,
+# because building them needs clang and lld.
+build/scenarios
+build/bench
+build/*.txt
+tests/programs_hex.h.new
+build/board_scenarios
+web/node_modules/
+tools/__pycache__/
+build/circuit_tests
+build/bench_scenarios
+build/lab_scenarios
+build/sketch-cache/

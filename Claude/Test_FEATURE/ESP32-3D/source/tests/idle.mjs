@@ -1,0 +1,14 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 760 } });
+await page.goto('file://' + process.cwd() + '/out/workbench-dark.html');
+await page.waitForTimeout(3000);
+const f0 = await page.evaluate(() => window.__bench.renderer.info.render.frame);
+await page.waitForTimeout(3000);
+const f1 = await page.evaluate(() => window.__bench.renderer.info.render.frame);
+await page.mouse.move(640, 400); await page.mouse.down(); await page.mouse.move(700, 420, { steps: 5 }); await page.mouse.up();
+await page.waitForTimeout(1500);
+const f2 = await page.evaluate(() => window.__bench.renderer.info.render.frame);
+console.log('frames drawn while idle for 3 s:', f1 - f0, '| after an orbit drag:', f2 - f1);
+await page.screenshot({ path: 'out/idle.png' });
+await browser.close();

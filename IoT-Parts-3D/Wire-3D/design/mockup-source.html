@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Wire-3D mockup</title>
+<style>
+:root{--bg:#0b1220;--bar:#0f172a;--line:#1e293b;--muted:#94a3b8;--text:#e2e8f0;--accent:#7dd3fc;--std:#22c55e;--typ:#f59e0b;--ill:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Noto Sans","DejaVu Sans",sans-serif;display:flex;flex-direction:column}
+.top{height:60px;display:flex;align-items:center;gap:22px;padding:0 22px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{font-family:Georgia,"DejaVu Serif",serif;font-size:22px;font-weight:bold}
+.crumb{display:flex;gap:6px;align-items:center;font-size:14px}
+.crumb span{padding:5px 12px;border-radius:16px;background:var(--line);color:var(--muted)}
+.crumb span.on{background:var(--text);color:var(--bg);font-weight:bold}
+.crumb i{color:#475569;font-style:normal;font-size:11px}
+.sp{flex:1}
+.sel{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.box{border:1px solid #475569;border-radius:8px;padding:7px 12px;color:var(--text);background:#0b1220;display:flex;gap:14px;align-items:center}
+.box.main{border-color:var(--accent);min-width:330px;justify-content:space-between}
+.main-row{flex:1;display:flex;min-height:0}
+.view{position:relative;flex:1;background:radial-gradient(ellipse at 45% 40%,#1c2a44 0%,#0d1526 70%);overflow:hidden}
+canvas{display:block}
+.side{width:380px;background:var(--bar);border-left:1px solid var(--line);padding:22px 24px;font-size:14px;line-height:1.55;overflow:hidden}
+.side h2{font-size:19px;margin-bottom:6px}
+.side h3{font-size:12px;letter-spacing:.12em;color:var(--accent);margin:18px 0 8px}
+.side p{color:#cbd5e1}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:9px;margin-left:6px;color:#0b1220;font-weight:bold;vertical-align:2px}
+.b-std{background:var(--std)}.b-typ{background:var(--typ)}.b-ill{background:var(--ill)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-family:"DejaVu Sans Mono",monospace;font-size:12.5px}
+.note{margin-top:16px;padding:12px 14px;border:1px solid #334155;border-radius:10px;background:#111c30;color:#cbd5e1;font-size:13px}
+.btn{margin-top:16px;background:#e2e8f0;color:#0b1220;border-radius:10px;padding:12px;text-align:center;font-weight:bold}
+.legend{position:absolute;left:22px;top:18px;font-size:13px;color:#cbd5e1;line-height:1.75}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.tool{position:absolute;left:18px;right:18px;bottom:18px;height:58px;background:rgba(15,23,42,.92);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;padding:8px 12px;gap:6px;font-size:13px}
+.tb{padding:7px 10px;border-radius:8px;background:var(--line);color:#cbd5e1;white-space:nowrap}
+.tb.on{background:#334155;color:#fff;outline:1px solid var(--accent)}
+.tb.go{background:var(--accent);color:#0b1220;font-weight:bold;margin-left:auto}
+.slider{width:120px;height:4px;background:#334155;border-radius:2px;position:relative;margin:0 14px 0 8px}
+.slider::after{content:"";position:absolute;left:var(--p);top:-6px;width:16px;height:16px;border-radius:50%;background:#e2e8f0}
+.slider::before{content:"";position:absolute;left:0;top:0;height:4px;width:var(--p);background:var(--accent);border-radius:2px}
+.lab{position:absolute;font-size:13px;color:#e2e8f0;white-space:nowrap;background:rgba(11,18,32,.55);padding:1px 4px;border-radius:4px}
+svg.lines{position:absolute;left:0;top:0;pointer-events:none}
+.drop{position:absolute;right:16px;top:62px;width:390px;background:#111a2e;border:1px solid #334155;border-radius:10px;padding:10px;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:9}
+.drop .g{font-size:11px;letter-spacing:.12em;color:#64748b;padding:8px 10px 4px}
+.drop .it{padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between}
+.drop .it.on{background:#1e3a5f}.drop .it.dim{color:#5b6b82}
+.drop .it small{color:#5b6b82;font-size:11px}
+.strip{position:absolute;left:18px;right:18px;bottom:90px;height:190px;background:rgba(11,18,32,.88);border:1px solid var(--line);border-radius:12px}
+.read{position:absolute;font-family:"DejaVu Sans Mono",monospace;font-size:12.5px}
+.panelbox{position:absolute;background:rgba(11,18,32,.85);border:1px solid #334155;border-radius:12px;padding:10px 12px}
+.panelbox .t{font-size:12px;letter-spacing:.1em;color:var(--accent);margin-bottom:6px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head><body>
+<div class="top">
+  <div class="brand">Wire-3D</div>
+  <div class="crumb" id="crumb"></div>
+  <div class="sp"></div>
+  <div class="sel">Wire <div class="box main"><span id="wname"></span><span>▾</span></div></div>
+  <div class="sel"><div class="box" id="variant"></div></div>
+</div>
+<div class="main-row">
+  <div class="view" id="view">
+    <div class="legend"><div><b style="background:var(--std)"></b>Standard: datasheet or published specification</div><div><b style="background:var(--typ)"></b>Typical: measured, photographed or textbook-typical</div><div><b style="background:var(--ill)"></b>Illustrative: not published or simplified, drawn plausibly</div></div>
+    <svg class="lines" id="lines" width="1220" height="940"></svg>
+    <div id="labs"></div>
+    <div id="extra"></div>
+    <div class="tool" id="tool"></div>
+  </div>
+  <div class="side" id="side"></div>
+</div>
+<div id="drop"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
+const mode = new URLSearchParams(location.search).get('v') || 'jumper';
+const levels = ['Circuit','Assembly','Contact','Cross-section','Conductor','Atoms'];
+const onLevel = {jumper:'Assembly', usb:'Cross-section', copper:'Atoms'}[mode];
+document.getElementById('crumb').innerHTML = levels.map(l=>`<span class="${l===onLevel?'on':''}">${l}</span>`).join('<i>›</i>');
+document.getElementById('wname').textContent = mode==='usb' ? 'USB data cable (USB 2.0, A to B)' : 'Breadboard jumper wire (Dupont, 2.54 mm)';
+document.getElementById('variant').innerHTML = mode==='usb' ? 'Ends: A to B &nbsp;·&nbsp; Shielded data ▾' : (mode==='copper'?'Conductor: Stranded copper ▾':'Ends: Male–Male &nbsp;·&nbsp; Stranded copper ▾');
+
+const view = document.getElementById('view');
+const W = 1220, H = 940;
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(W,H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(32, W/H, 0.01, 500);
+scene.add(new THREE.AmbientLight(0xffffff, .35));
+const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(5,8,6); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0x9ec5ff, .6); dl2.position.set(-6,-2,-4); scene.add(dl2);
+
+const M = {
+  copper: new THREE.MeshStandardMaterial({color:0xd9875a, metalness:1, roughness:.28}),
+  tin: new THREE.MeshStandardMaterial({color:0xc9ced6, metalness:1, roughness:.32}),
+  gold: new THREE.MeshStandardMaterial({color:0xe7c35a, metalness:1, roughness:.22}),
+  brass: new THREE.MeshStandardMaterial({color:0xc9a35a, metalness:1, roughness:.3}),
+  nylon: new THREE.MeshStandardMaterial({color:0x17181c, metalness:0, roughness:.55}),
+  steel: new THREE.MeshStandardMaterial({color:0xb7bcc4, metalness:1, roughness:.25}),
+  alu: new THREE.MeshStandardMaterial({color:0xdfe4ea, metalness:1, roughness:.18}),
+};
+const pvc = c => new THREE.MeshStandardMaterial({color:c, metalness:0, roughness:.45});
+const labels = [];
+function label(obj3dOrVec, text, dx, dy, badge){ labels.push({p: obj3dOrVec, text, dx, dy, badge}); }
+
+function tube(points, r, mat, seg=200, radial=24){
+  const curve = new THREE.CatmullRomCurve3(points);
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, seg, r, radial, false), mat);
+}
+function cyl(r, len, mat, axis='x', open=false, seg=48){
+  const g = new THREE.CylinderGeometry(r, r, len, seg, 1, open);
+  if(axis==='x') g.rotateZ(Math.PI/2);
+  return new THREE.Mesh(g, mat);
+}
+// helix strand along x from x0 to x1, around radius rr, angle phase
+function helix(x0, x1, rr, phase, pitch, r, mat, fan=0, fanStart=0){
+  const pts=[]; const n=120;
+  for(let i=0;i<=n;i++){ const x=x0+(x1-x0)*i/n; const a=phase+2*Math.PI*(x-x0)/pitch;
+    const tf=(x-fanStart)/(x1-fanStart); let k = rr + (fan>0 && tf>0 ? fan*Math.pow(tf,1.6) : 0);
+    pts.push(new THREE.Vector3(x, Math.cos(a)*k, Math.sin(a)*k)); }
+  return tube(pts, r, mat, 160, 10);
+}
+
+// ======================= JUMPER =========================
+if(mode==='jumper'){
+  camera.position.set(-3.2, 13, 44); camera.lookAt(-2.6, -1.6, 0);
+  const g = new THREE.Group(); scene.add(g); g.rotation.y = -0.22; g.rotation.x = 0.05;
+  const S = 1; // units: 1 = 1 mm * 1 (scaled)
+  // wire insulation (red), long piece going right, cut
+  const red = pvc(0xd03a35);
+  const insR = 0.65, cuR = 0.2;
+  // insulation main body, bent curve to the right/back
+  const pts=[]; for(let i=0;i<=40;i++){const t=i/40; pts.push(new THREE.Vector3(1.5+t*9, -0.2*Math.sin(t*3), -t*t*3));}
+  const ins = tube(pts, insR, red, 120, 32); g.add(ins); const ring2=new THREE.Mesh(new THREE.CircleGeometry(insR,40), red); ring2.position.copy(pts[40]); ring2.lookAt(pts[40].clone().add(new THREE.Vector3(1,0,-1.2))); g.add(ring2);
+  // cut face ring at x=1.5
+  const ring = new THREE.Mesh(new THREE.RingGeometry(cuR*1.8, insR, 40), red); ring.rotation.y = -Math.PI/2; ring.position.x=1.5; g.add(ring);
+  // stranded conductor exposed from x=-2 to 1.6, fanned towards left
+  const strandR = 0.0795*1.6; // visual
+  const strands = new THREE.Group(); g.add(strands);
+  strands.add(cyl(strandR, 4.0, M.tin).translateX(-0.4)); // core straight
+  for(let k=0;k<6;k++) strands.add(helix(1.6, -2.4, strandR*2.05, k*Math.PI/3, 7, strandR, M.tin, 0, 0));
+  // flip strands direction: fan at left end
+  strands.children.forEach((c,i)=>{ if(i>0){ /* ok */ } });
+  // fanned copper strands shown separately further left (cut-away "magnified")
+  const fan = new THREE.Group(); g.add(fan); fan.position.set(-4.4,0,0);
+  // terminal (male) exploded left: pin + conductor crimp + insulation crimp
+  const term = new THREE.Group(); g.add(term); term.position.set(-6.8, 0, 0);
+  const pin = new THREE.Mesh(new THREE.BoxGeometry(6.0, .64, .64), M.gold); pin.position.x=-3.2; term.add(pin);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(.45,.9,4), M.gold); tip.rotation.z=Math.PI/2; tip.rotation.x=Math.PI/4; tip.position.x=-6.6; term.add(tip);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.4,.9,.9), M.brass); body.position.x=0.5; term.add(body);
+  // lance
+  const lance = new THREE.Mesh(new THREE.BoxGeometry(.9,.06,.4), M.brass); lance.position.set(0.3,.6,0); lance.rotation.z=-0.35; term.add(lance);
+  // conductor crimp wings (open U)
+  function wings(x, len, r, h){ const gg=new THREE.Group();
+    const base = new THREE.Mesh(new THREE.BoxGeometry(len,.08,r*2), M.brass); base.position.y=-r; gg.add(base);
+    for(const s of [-1,1]){ const w=new THREE.Mesh(new THREE.BoxGeometry(len,h,.08), M.brass); w.position.set(0,-r+h/2,s*r); w.rotation.x = s*0.25; gg.add(w);}
+    gg.position.x=x; return gg; }
+  term.add(wings(2.0, 1.5, .42, 1.0));
+  term.add(wings(3.8, 1.3, .72, 1.5));
+  // housing exploded further left and up
+  const hous = new THREE.Group(); g.add(hous); hous.position.set(-9.0, 3.2, 0);
+  const hb = new THREE.Mesh(new THREE.BoxGeometry(14, 2.54, 2.54), M.nylon); hous.add(hb);
+  const hole = new THREE.Mesh(new THREE.BoxGeometry(.2, .8, .8), new THREE.MeshStandardMaterial({color:0x050505})); hole.position.x=-7.01; hous.add(hole);
+  // window for lance
+  const win = new THREE.Mesh(new THREE.BoxGeometry(1.2, .05, 1.2), new THREE.MeshStandardMaterial({color:0x0a0a0a})); win.position.set(0.5,1.28,0); hous.add(win);
+  hous.children[0].material = M.nylon;
+  // female end far right, exploded downward
+  const fem = new THREE.Group(); g.add(fem); fem.position.set(10.0, -4.2, -3.0); fem.rotation.y = 0.5;
+  const fb = new THREE.Mesh(new THREE.BoxGeometry(14,2.54,2.54), M.nylon); fem.add(fb);
+  const fterm = new THREE.Group(); fem.add(fterm); fterm.position.set(-0.5,-3.0,0);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(5.5,.95,.95), M.gold); box.position.x=-3.6; fterm.add(box);
+  const sprg = new THREE.Mesh(new THREE.BoxGeometry(3.4,.06,.6), M.brass); sprg.position.set(-3.6,.6,0); sprg.rotation.z=.08; fterm.add(sprg);
+  fterm.add(wings(0.4,1.4,.42,1.0)); fterm.add(wings(2.1,1.2,.72,1.5));
+  // breadboard clip ghost below the male pin
+  const bb = new THREE.Group(); g.add(bb); bb.position.set(-11.6,-4.6,0);
+  const clipMat = new THREE.MeshStandardMaterial({color:0xb9c2cc, metalness:1, roughness:.35});
+  for(let j=0;j<5;j++){ const jaw=new THREE.Group(); jaw.position.x=j*2.54;
+    for(const s of [-1,1]){ const p=new THREE.Mesh(new THREE.BoxGeometry(.9,2.2,.12), clipMat); p.position.set(0,0,s*.38); p.rotation.x = s*0.22; jaw.add(p);} bb.add(jaw);}
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(12.2,.14,1.1), clipMat); bar.position.set(5.08,-1.15,0); bb.add(bar);
+  // labels
+  label(new THREE.Vector3(-11.5,3.2,1.3).applyEuler(g.rotation), 'Housing: nylon, 2.54 × 2.54 mm, about 14 mm long', 10, -70, 'typ');
+  label(new THREE.Vector3(-8.5,4.5,0).applyEuler(g.rotation), 'Window where the locking lance snaps in', 60, -40, 'typ');
+  label(new THREE.Vector3(-11.5,0,0).applyEuler(g.rotation), 'Male pin: 0.635 mm square, gold over nickel', 10, 60, 'std');
+  label(new THREE.Vector3(-6.4,0.7,0).applyEuler(g.rotation), 'Locking lance (barb)', 10, -70, 'typ');
+  label(new THREE.Vector3(-4.8,0.2,0).applyEuler(g.rotation), 'Conductor crimp: squeezed until strands cold-weld', 40, 110, 'std');
+  label(new THREE.Vector3(-3.0,0.6,0).applyEuler(g.rotation), 'Insulation crimp: takes the bending', -40, -110, 'typ');
+  label(new THREE.Vector3(-0.8,0.3,0).applyEuler(g.rotation), '7 tinned copper strands, 26 AWG in all (0.129 mm²)', 40, 60, 'typ');
+  label(new THREE.Vector3(5,0.5,-0.7).applyEuler(g.rotation), 'PVC insulation, about 1.3 mm across', 30, -60, 'typ');
+  label(new THREE.Vector3(-6.5,-4.0,0).applyEuler(g.rotation), 'Breadboard spring clip: 5 V-shaped jaws per row', 60, 70, 'typ');
+  label(new THREE.Vector3(9,-6.4,-3.5), 'Female end: box socket with a spring finger', -40, 70, 'std');
+  // side
+  document.getElementById('side').innerHTML = `
+  <h2>Conductor crimp <span class="badge b-std">Standard</span></h2>
+  <p>Two brass wings are rolled round the bare strands by a shaped die and pressed far past the point of touching.</p>
+  <h3>WHY IT EXISTS</h3>
+  <p>Every metal in air wears a thin oxide skin that does not conduct well. Squeezing hard enough cracks the skin and forces fresh copper against fresh brass, so the metals almost weld together, with no solder and no heat. A good crimp is gas-tight: air can never reach the joint again.</p>
+  <h3>REAL NUMBERS</h3>
+  <table>
+  <tr><td>Mating post</td><td>0.635 mm square</td></tr>
+  <tr><td>Contact resistance (good PV part)</td><td>&lt; 2 mΩ</td></tr>
+  <tr><td>Plating</td><td>Au 0.38–0.91 µm / Sn</td></tr>
+  <tr><td>20 cm of 26 AWG copper</td><td>≈ 27 mΩ</td></tr>
+  <tr><td>Drop at 15 mA (LED)</td><td>≈ 0.4 mV</td></tr>
+  <tr><td>Same in copper-plated steel</td><td>≈ 10× more</td></tr>
+  </table>
+  <div class="note">If I may: "Dupont" is a habit of speech, not a standard. The parts descend from Berg's PV connectors; du Pont owned Berg from 1972 to 1993.</div>
+  <div class="btn">Look at the crimp, cut in half ▸</div>`;
+  document.getElementById('tool').innerHTML = `Explode <div class="slider" style="--p:75%"></div><span class="tb on">◉ Inspect</span><span class="tb">✥ Move</span><span class="tb">⟳ Rotate</span><span class="tb">⇅ Flip</span><span class="tb">◩ Section</span><span class="tb">◌ X-ray</span><span class="tb on">Aa Labels</span><span class="tb">⌂ Reset</span><span class="tb go">→ Journey: digitalWrite(13, HIGH)</span>`;
+  document.getElementById('drop').innerHTML = `<div class="drop" style="right:400px;width:400px">
+   <div class="g">BUILT</div>
+   <div class="it on">Breadboard jumper wire (Dupont, 2.54 mm)<span>✓</span></div>
+   <div class="it">USB data cable (USB 2.0, A to B)</div>
+   <div class="g" style="border-top:1px solid #253247;margin-top:6px">LATER</div>
+   <div class="it dim">Solid-core hook-up wire<small>22 AWG</small></div>
+   <div class="it dim">USB-C cable<small>CC, e-marker</small></div>
+   <div class="it dim">Ribbon cable + IDC<small>later</small></div>
+   <div class="it dim">Servo and sensor leads<small>JST</small></div>
+   <div class="it dim">Enamelled magnet wire<small>coils</small></div>
+   <div class="it dim">Coaxial cable<small>later</small></div>
+   <div class="it dim">Ethernet Cat 5e / 6<small>later</small></div>
+   <div class="it dim">Mains power cord<small>220 V</small></div></div>`;
+}
+
+// ======================= USB ============================
+if(mode==='usb'){
+  camera.position.set(-2.6, 5.0, 17.5); camera.lookAt(-0.6, -0.2, 0);
+  const g = new THREE.Group(); scene.add(g); g.rotation.y = -0.38; g.rotation.x=0.12; g.position.y = 1.6;
+  // layers end progressively along x (cable runs from +x to -x)
+  const jacketEnd = 4.0, braidEnd = 2.6, foilEnd = 1.3, insEnd = -3.8;
+  const R = 1.9; // scaled radius
+  const jacket = cyl(R, 8, pvc(0x2a2d33)); jacket.position.x = jacketEnd+4; g.add(jacket);
+  const cap = new THREE.Mesh(new THREE.RingGeometry(R*0.86, R, 64), pvc(0x2a2d33)); cap.rotation.y=-Math.PI/2; cap.position.x=jacketEnd; g.add(cap);
+  // braid via canvas texture
+  const cv = document.createElement('canvas'); cv.width=512; cv.height=512; const cx=cv.getContext('2d');
+  cx.fillStyle='#3a3f46'; cx.fillRect(0,0,512,512);
+  for(let i=-512;i<1024;i+=22){ for(const dir of [1,-1]){ cx.strokeStyle='#d7dbe0'; cx.lineWidth=7; cx.beginPath(); cx.moveTo(i,0); cx.lineTo(i+dir*512,512); cx.stroke(); cx.strokeStyle='#9aa1aa'; cx.lineWidth=2; cx.beginPath(); cx.moveTo(i+3,0); cx.lineTo(i+3+dir*512,512); cx.stroke(); } }
+  const bt = new THREE.CanvasTexture(cv); bt.wrapS=bt.wrapT=THREE.RepeatWrapping; bt.repeat.set(3,2); bt.colorSpace=THREE.SRGBColorSpace;
+  const braid = cyl(R*0.84, jacketEnd-braidEnd+0.4, new THREE.MeshStandardMaterial({map:bt, metalness:.9, roughness:.35})); braid.position.x=(jacketEnd+braidEnd)/2; g.add(braid);
+  const foil = cyl(R*0.78, braidEnd-foilEnd+0.3, new THREE.MeshStandardMaterial({color:0xe6ebf0, metalness:1, roughness:.12, side:THREE.DoubleSide}), 'x', true); foil.position.x=(braidEnd+foilEnd)/2; g.add(foil);
+  // wires
+  const wireR = 0.38, cuR=0.16;
+  const mk = c=>new THREE.MeshStandardMaterial({color:c, roughness:.4, metalness:0});
+  const green = mk(0x1f9d55), white=mk(0xf1f1ee), redm=mk(0xd23b33), black=mk(0x1b1c1f);
+  const x0 = foilEnd+0.4, x1 = insEnd;
+  // twisted pair centered at (y=0.55,z=0), red at (-0.65,0.55) black at (-0.65,-0.55), drain (0.1,-0.95)
+  function twist(phase, mat){ const pts=[]; for(let i=0;i<=200;i++){ const x=x0+(x1-x0)*i/200; const a=phase+ (x-x0)*1.15; pts.push(new THREE.Vector3(x, 0.62+Math.cos(a)*0.42, Math.sin(a)*0.42)); } return tube(pts, wireR, mat, 240, 20); }
+  g.add(twist(0, green)); g.add(twist(Math.PI, white));
+  const sp = (y,z,mat,len,end)=>{ const c=cyl(wireR, len, mat); c.position.set(end+len/2, y, z); return c; };
+  // fan power pair apart slightly
+  g.add(tube([new THREE.Vector3(x0,-0.55,0.62), new THREE.Vector3(-1,-0.8,0.9), new THREE.Vector3(x1,-1.15,1.25)], wireR, redm, 80, 20));
+  g.add(tube([new THREE.Vector3(x0,-0.55,-0.62), new THREE.Vector3(-1,-0.8,-0.9), new THREE.Vector3(x1,-1.15,-1.3)], wireR, black, 80, 20));
+  // drain wire: bare tinned stranded thin
+  g.add(tube([new THREE.Vector3(foilEnd+0.3,-1.2,0.0), new THREE.Vector3(0,-1.6,0), new THREE.Vector3(-2.6,-2.3,0.1)], 0.13, M.tin, 80, 10));
+  // exposed strands at ends of each conductor
+  function strandsAt(p, dir){ const gg=new THREE.Group(); gg.position.copy(p);
+    gg.add(cyl(.055,1.4,M.copper).translateX(-0.7));
+    for(let k=0;k<6;k++){ gg.add(helix(0,-1.4,0.11,k*Math.PI/3,2.2,.055,M.copper,0.12,-0.6)); }
+    return gg; }
+  const ga = 1.15*(x1-x0);
+  g.add(strandsAt(new THREE.Vector3(x1,0.62+Math.cos(ga)*0.42,Math.sin(ga)*0.42)));
+  g.add(strandsAt(new THREE.Vector3(x1,0.62+Math.cos(ga+Math.PI)*0.42,Math.sin(ga+Math.PI)*0.42)));
+  g.add(strandsAt(new THREE.Vector3(x1,-1.15,1.25))); g.add(strandsAt(new THREE.Vector3(x1,-1.15,-1.3)));
+  label(new THREE.Vector3(7.6,R,0).applyEuler(g.rotation).add(g.position), 'Jacket: PVC, about 4 mm across', 20, -40, 'typ');
+  label(new THREE.Vector3(3.3,R*0.84,0.3).applyEuler(g.rotation).add(g.position), 'Braid: woven tinned copper', 30, -70, 'typ');
+  label(new THREE.Vector3(1.9,R*0.7,0.5).applyEuler(g.rotation).add(g.position), 'Foil: aluminium on polyester film', -60, -100, 'std');
+  label(new THREE.Vector3(-1.2,1.05,0.3).applyEuler(g.rotation).add(g.position), 'D+ green / D− white: 28 AWG, twisted, 90 Ω ± 15 %', 30, -165, 'std');
+  label(new THREE.Vector3(-1.0,-0.8,0.9+0.38).applyEuler(g.rotation).add(g.position), 'VBUS red, +5 V (20 to 28 AWG)', 60, 175, 'std');
+  label(new THREE.Vector3(-2.4,-1.0,-1.1).applyEuler(g.rotation).add(g.position), 'GND black', -60, -20, 'std');
+  label(new THREE.Vector3(-1.8,-2.05,0.1).applyEuler(g.rotation).add(g.position), 'Drain wire: bare, touches the foil', 60, 40, 'typ');
+  label(new THREE.Vector3(-4.7,-1.15,1.25).applyEuler(g.rotation).add(g.position), 'Stranded tinned copper, e.g. 7 × 36 AWG', 20, 150, 'typ');
+  label(new THREE.Vector3(-0.1,0.1,0.85).applyEuler(g.rotation).add(g.position), 'PE insulation: low signal loss', 120, 70, 'typ');
+  // signal strip
+  const bits = [ // NRZI levels for SYNC KJKJKJKK + PID bits sample
+  ];
+  // Full speed: J = D+ high. SYNC = 00000001 -> KJKJKJKK. then some data with 6 ones + stuffed
+  const data = [0,0,0,0,0,0,0,1, 1,1,1,1,1,1,'s',0,1,0, 'e','e','j'];
+  let st='J', seq=[]; seq.push({lvl:'J',lab:'idle'});
+  for(const b of data){ if(b==='e'){seq.push({lvl:'0',lab:'EOP'}); continue;} if(b==='j'){seq.push({lvl:'J',lab:''}); continue;}
+    if(b===0||b==='s'){ st = st==='J'?'K':'J'; } seq.push({lvl:st, lab: b==='s'?'stuff':String(b)}); }
+  const sx=150, sw=820/seq.length; let dp='', dm='', txt='';
+  seq.forEach((s,i)=>{ const x=sx+i*sw; const yp = s.lvl==='J'?40:92; const ym = s.lvl==='K'?52:100;
+    dp += (i? 'L':'M')+x+','+yp+' L'+(x+sw)+','+yp+' ';
+    dm += (i? 'L':'M')+x+','+(ym+60)+' L'+(x+sw)+','+(ym+60)+' ';
+    const col = s.lab==='stuff'?'#f472b6':(s.lab==='EOP'?'#fbbf24':'#94a3b8');
+    txt += `<text x="${x+sw/2}" y="182" fill="${col}" font-size="11" text-anchor="middle" font-family="DejaVu Sans Mono">${s.lab}</text><text x="${x+sw/2}" y="22" fill="#64748b" font-size="10" text-anchor="middle" font-family="DejaVu Sans Mono">${s.lvl==='0'?'SE0':s.lvl}</text>`;
+    if(i>0) txt += `<line x1="${x}" y1="28" x2="${x}" y2="170" stroke="#1e293b"/>`;
+  });
+  document.getElementById('extra').innerHTML = `<div class="strip"><svg width="1182" height="190">
+   <text x="18" y="54" fill="#22c55e" font-size="14" font-weight="bold">D+ (green)</text><text x="18" y="70" fill="#64748b" font-size="11">0 to 3.3 V</text>
+   <text x="18" y="146" fill="#f1f5f9" font-size="14" font-weight="bold">D− (white)</text>
+   <rect x="${sx+sw}" y="30" width="${8*sw}" height="140" fill="rgba(125,211,252,.06)"/>
+   <text x="${sx+sw*4.5}" y="140" fill="#7dd3fc" font-size="12" text-anchor="middle" opacity=".0">SYNC</text>
+   ${txt}
+   <path d="${dp}" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+   <path d="${dm}" fill="none" stroke="#f1f5f9" stroke-width="2.5"/>
+   <text x="1170" y="54" fill="#cbd5e1" font-size="12" text-anchor="end">12 Mbit/s · 83 ns per bit</text>
+   <text x="1170" y="72" fill="#7dd3fc" font-size="12" text-anchor="end">shaded: SYNC (KJKJKJKK)</text>
+   <text x="1170" y="90" fill="#f472b6" font-size="12" text-anchor="end">pink: stuffed 0 after six 1s</text>
+   <text x="1170" y="108" fill="#94a3b8" font-size="12" text-anchor="end">NRZI: 0 = change, 1 = no change</text>
+  </svg></div>`;
+  document.getElementById('side').innerHTML = `
+  <h2>The twisted data pair <span class="badge b-std">Standard</span></h2>
+  <p>D+ (green) and D− (white) are twisted round each other along the whole cable, and always carry opposite voltages.</p>
+  <h3>WHY IT EXISTS</h3>
+  <p>A stray magnetic field (from a motor, a phone charger, the mains wiring) makes a voltage in any loop of wire. Each half-twist turns the loop over, so the voltage made in one half-twist cancels the next. Whatever noise remains lands equally on both wires, and the receiver, which only looks at the <i>difference</i> D+ − D−, ignores it.</p>
+  <h3>REAL NUMBERS</h3>
+  <table>
+  <tr><td>Wire size</td><td>28 AWG</td></tr>
+  <tr><td>Differential impedance</td><td>90 Ω ± 15 %</td></tr>
+  <tr><td>Signal speed in PE</td><td>≈ 0.66 c (5 ns/m)</td></tr>
+  <tr><td>One bit at full speed</td><td>83 ns ≈ 17 m of cable</td></tr>
+  <tr><td>Receiver threshold</td><td>200 mV</td></tr>
+  <tr><td>Skin depth at 12 MHz</td><td>18.8 µm (derived)</td></tr>
+  </table>
+  <div class="note">If I may: no code travels here as code. These are USB packets; the ATmega16U2 on your Uno turns them into serial bytes for the ATmega328P.</div>
+  <div class="btn">Untwist the pair and watch the noise ▸</div>`;
+  document.getElementById('tool').innerHTML = `Peel <div class="slider" style="--p:80%"></div><span class="tb on">◉ Inspect</span><span class="tb">✥ Move</span><span class="tb">⟳ Rotate</span><span class="tb on">≋ Signal</span><span class="tb">↯ Noise</span><span class="tb">◩ Section</span><span class="tb on">Aa Labels</span><span class="tb">⏸ Slow ×10⁶</span><span class="tb go">→ Journey: one byte to flash</span>`;
+}
+
+// ======================= COPPER =========================
+if(mode==='copper'){
+  camera.position.set(-1.2, 4.0, 27); camera.lookAt(-2.4, 0.0, 0);
+  const g = new THREE.Group(); scene.add(g); g.rotation.set(0.32, -0.55, 0); g.position.set(1.6,0.6,0);
+  const a = 1.6; const N = 4;
+  const atomGeo = new THREE.SphereGeometry(0.2, 24, 16);
+  const atomMat = new THREE.MeshStandardMaterial({color:0xd98a5c, metalness:.55, roughness:.35});
+  const pos=[]; const basis=[[0,0,0],[.5,.5,0],[.5,0,.5],[0,.5,.5]];
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++)for(const b of basis){ const p=[i+b[0],j+b[1],k+b[2]]; pos.push(p);}
+  for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)for(let k=0;k<=N;k++){ if(i===N||j===N||k===N) pos.push([i,j,k]); }
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){ pos.push([i+.5,j+.5,N]); pos.push([i+.5,N,j+.5]); pos.push([N,i+.5,j+.5]); }
+  const inst = new THREE.InstancedMesh(atomGeo, atomMat, pos.length); const m4=new THREE.Matrix4();
+  let rnd = 7; const R=()=>{rnd=(rnd*16807)%2147483647; return rnd/2147483647;};
+  pos.forEach((p,i)=>{ m4.makeTranslation((p[0]-N/2)*a+(R()-.5)*.08,(p[1]-N/2)*a+(R()-.5)*.08,(p[2]-N/2)*a+(R()-.5)*.08); inst.setMatrixAt(i,m4); }); g.add(inst);
+  // one unit cell highlighted
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(a,a,a)), new THREE.LineBasicMaterial({color:0xfde68a}));
+  edges.position.set((-N/2+.5)*a, (N/2-.5)*a, (N/2-.5)*a); g.add(edges);
+  // electrons with velocity arrows
+  const eMat = new THREE.MeshStandardMaterial({color:0x60a5fa, emissive:0x2563eb, emissiveIntensity:.9});
+  const eGeo = new THREE.SphereGeometry(0.09, 12, 8);
+  for(let i=0;i<55;i++){ const p=new THREE.Vector3((R()-.5)*N*a*1.05,(R()-.5)*N*a*1.05,(R()-.5)*N*a*1.05);
+    const e=new THREE.Mesh(eGeo,eMat); e.position.copy(p); g.add(e);
+    const d=new THREE.Vector3(R()-.5,R()-.5,R()-.5).normalize();
+    const ar=new THREE.ArrowHelper(d, p, 0.6, 0x93c5fd, 0.16, 0.09); g.add(ar); }
+  // field arrow and drift arrow
+  const fa = new THREE.ArrowHelper(new THREE.Vector3(1,0,0), new THREE.Vector3(-N/2*a, -N/2*a-1.2, N/2*a), N*a, 0xfde047, .5, .3); g.add(fa);
+  const dr = new THREE.ArrowHelper(new THREE.Vector3(-1,0,0), new THREE.Vector3(N/2*a*0.2, -N/2*a-1.9, N/2*a), 0.9, 0x60a5fa, .3, .2); g.add(dr);
+  label(new THREE.Vector3((-N/2+1)*a,(N/2)*a,(N/2)*a).applyEuler(g.rotation).add(g.position), 'One cube of the lattice: edge 0.3615 nm (face-centred cubic)', 30, -90, 'std');
+  label(new THREE.Vector3(0,0,N/2*a).applyEuler(g.rotation).add(g.position), 'Copper atom (ion core; one electron lent to the "sea")', -40, -40, 'std');
+  label(new THREE.Vector3(N/2*a*.6,-N/2*a*.2,N/2*a).applyEuler(g.rotation).add(g.position), 'Free electron: ~1.6 × 10⁶ m/s in a random direction', -30, 110, 'std');
+  label(new THREE.Vector3(N/2*a*0.6,-N/2*a-1.2,N/2*a).applyEuler(g.rotation).add(g.position), 'Electric field from the Uno pin (yellow)', 40, -10, 'std');
+  label(new THREE.Vector3(N/2*a*0.0,-N/2*a-1.9,N/2*a).applyEuler(g.rotation).add(g.position), 'Average drift: against the field, only ≈ 9 µm/s', -200, 70, 'std');
+  // grain inset (2D voronoi) as panel
+  const cv=document.createElement('canvas'); cv.width=300; cv.height=210; const c=cv.getContext('2d');
+  const seeds=[]; for(let i=0;i<34;i++) seeds.push([R()*300, R()*210, 22+R()*40]);
+  const img=c.createImageData(300,210);
+  for(let y=0;y<210;y++)for(let x=0;x<300;x++){ let b=1e9,bi=0,s2=1e9; seeds.forEach((s,i)=>{ const d=((x-s[0])/1.9)**2+(y-s[1])**2; if(d<b){s2=b;b=d;bi=i;} else if(d<s2)s2=d; });
+    const edge = Math.sqrt(s2)-Math.sqrt(b) < 1.6; const t=seeds[bi][2]; const o=(y*300+x)*4;
+    img.data[o]=edge?60:150+t*1.3; img.data[o+1]=edge?30:80+t*0.7; img.data[o+2]=edge?20:50+t*0.4; img.data[o+3]=255; }
+  c.putImageData(img,0,0);
+  document.getElementById('extra').innerHTML = `
+   <div class="panelbox" style="left:22px;top:110px;width:326px"><div class="t">ZOOM PATH</div>
+     <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px">jumper (0.4 mm) › one strand (0.16 mm) › <b>grains</b> (tens of µm) › <b>atoms</b> (0.36 nm)</div>
+     <img id="gimg" width="300" height="210" style="border-radius:6px;display:block"/>
+     <div style="font-size:12px;color:#cbd5e1;margin-top:6px">Etched strand: crystal grains stretched by wire drawing <span class="badge b-typ">Typical</span></div></div>
+   <div class="panelbox" style="left:22px;bottom:92px;width:420px"><div class="t">LIVE READOUT · 26 AWG, 15 mA, 25 °C</div>
+     <table><tr><td>Free electrons per m³</td><td>8.5 × 10²⁸</td></tr>
+     <tr><td>Free electrons in a 20 cm jumper</td><td>≈ 2 × 10²¹</td></tr>
+     <tr><td>Drift speed v = I / (n·e·A)</td><td>≈ 9 µm/s</td></tr>
+     <tr><td>Time for one electron to cross 20 cm</td><td>≈ 6.5 h</td></tr>
+     <tr><td>Mean free path between collisions</td><td>≈ 40 nm</td></tr></table></div>`;
+  document.getElementById('gimg').src = cv.toDataURL();
+  document.getElementById('side').innerHTML = `
+  <h2>Why the LED lights at once <span class="badge b-std">Standard</span></h2>
+  <p>The wire is already full of free electrons, about one per copper atom, darting about at a million and a half metres per second, but in every direction, so on average they go nowhere.</p>
+  <h3>WHAT A VOLTAGE DOES</h3>
+  <p>Connecting the pin sets up an electric field along the whole wire almost at once (the field travels at a large fraction of the speed of light). Every electron feels it at the same moment and gains a tiny bias in one direction. Between collisions with the vibrating atoms they gain a little speed, then lose it again: that endless braking is resistance, and it warms the wire.</p>
+  <h3>TRY</h3>
+  <table><tr><td>Temperature slider</td><td>+0.39 %/°C</td></tr>
+  <tr><td>Current slider</td><td>drift ∝ I</td></tr>
+  <tr><td>Material: Al / steel</td><td>1.6× / 6–10×</td></tr></table>
+  <div class="note">So the "flow" of electricity is not electrons racing down a pipe, but a push passed along a pipe that is already full.</div>
+  <div class="btn">Heat the wire ▸</div>`;
+  document.getElementById('tool').innerHTML = `Temperature <div class="slider" style="--p:30%"></div>Current <div class="slider" style="--p:45%"></div><span class="tb on">◉ Inspect</span><span class="tb">⟳ Rotate</span><span class="tb on">↦ Field</span><span class="tb on">· Electrons</span><span class="tb">⌇ Vibration</span><span class="tb">⏸ Slow</span><span class="tb go">→ Compare: jumper vs USB pair</span>`;
+}
+
+renderer.render(scene, camera);
+// labels with leader lines
+const svg = document.getElementById('lines'); const labs = document.getElementById('labs');
+let sv='';
+for(const L of labels){ const p = L.p.clone().project(camera); const x=(p.x+1)/2*W, y=(1-p.y)/2*H; const lx=x+L.dx, ly=y+L.dy;
+  const col = {std:'#22c55e',typ:'#f59e0b',ill:'#a78bfa'}[L.badge];
+  sv += `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#cbd5e1" stroke-width="1" opacity=".8"/>`;
+  const el=document.createElement('div'); el.className='lab'; el.innerHTML=`<b style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${col};margin-right:6px"></b>${L.text}`;
+  labs.appendChild(el); const w=el.offsetWidth; el.style.left=(L.dx<0? lx-w: lx)+'px'; el.style.top=(ly-10)+'px'; }
+svg.innerHTML = sv;
+document.title='ready';
+</script></body></html>

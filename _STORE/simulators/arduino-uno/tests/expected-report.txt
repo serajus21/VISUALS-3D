@@ -1,0 +1,135 @@
+T2  Arduino Blink (Optiboot + Blink, as on a real Uno)
+    PB5 changes: 6
+    interval 1: 16000109 cycles (109 from 1 s)
+    interval 2: 16000159 cycles (159 from 1 s)
+    interval 3: 16000186 cycles (186 from 1 s)
+    interval 4: 16000159 cycles (159 from 1 s)
+    interval 5: 16000174 cycles (174 from 1 s)
+    ok    the LED changes at least five times in six seconds
+    ok    every interval is 1000 ms within 20 us (320 cycles)
+    diagnostics: 0
+T3  bare-metal blink (assembly; expected period 4N+5 = 4005 cycles)
+    toggles seen: 64, first intervals: 4005 4005 4005 
+    ok    every interval is exactly 4005 cycles
+    diagnostics: 0
+T4  Serial.begin(9600); Serial.print("Hello")
+    UBRR0 = 207, U2X0 = 1, bit length = 1664 cycles
+    ok    HardwareSerial chose UBRR0 = 207 with U2X0 = 1 (1664 cycles per bit)
+    received: "Hello"
+    ok    the line carries exactly "Hello"
+    ok    every transition on PD1 falls exactly on a bit boundary of its frame
+    diagnostics: 0
+T5  Optiboot 4.4 (Arduino's shipped binary at 0x7E00, Uno fuses)
+    (a) power-on: first PB5 change at cycle 1056657, start-up delay ends at 1056398
+    ok    after power-on the sketch starts within 1 ms of the start-up delay, without LED flashes
+    (b) after the reset pulse: PB5 changes during start-up: 7 (the first: PB5 made an output)
+        toggle interval 1: 999424 cycles
+        toggle interval 2: 999424 cycles
+        toggle interval 3: 999424 cycles
+        toggle interval 4: 999424 cycles
+        toggle interval 5: 999424 cycles
+    ok    the L LED toggles six times (three flashes), 976 x 1024 = 999424 cycles apart
+    GET_SYNC  -> 14 10 
+    ok    GET_SYNC is answered 14 10 (STK_INSYNC, STK_OK)
+    GET_PARAMETER 0x81 -> 14 04 10 
+    ok    the major version is reported as 4
+    READ_SIGN -> 14 1E 95 0F 10 
+    ok    READ_SIGN is answered 14 1E 95 0F 10
+    ok    ENTER_PROGMODE is answered 14 10
+    ok    LOAD_ADDRESS (word 0x0800) is answered 14 10
+    PROG_PAGE took 15730 us (128 bytes at 117647 baud, page erase + page write at 4.1 ms each)
+    ok    PROG_PAGE is answered 14 10
+    ok    the flash now holds the 128 bytes at byte address 0x1000
+    ok    READ_PAGE returns exactly the 128 bytes written
+    ok    LEAVE_PROGMODE is answered 14 10
+    after leaving: MCUSR = 0x00 (Optiboot clears it), PB5 changes in 500 ms: 1
+    ok    the 16 ms watchdog resets the chip and the sketch runs again
+    diagnostics: 0
+    (c) no upload: PB5 changes in 2 s: 8, the sketch's first change comes 1090 ms after the last flash
+    ok    after the flashes the 1.024 s watchdog hands over, and the sketch runs (about 1090 ms)
+T6  interrupt response   T7  port synchroniser   (irq_timing.S)
+    TOV0 visible at cycle 1100211, vector reached at 1100215, handler at 1100218
+    ok    from the flag to the vector: 4 cycles (DS p. 25)
+    ok    the vector's JMP takes 3 cycles
+    overflows counted in 100 x 256 cycles: 100
+    ok    Timer0 at clk/1 overflows every 256 cycles
+    r17 (IN right after OUT) = 0x00, r18 (after one NOP) = 0x20
+    ok    T7: reading PINB directly after writing PORTB returns the old value
+    ok    T7: after one NOP the new value is seen
+    diagnostics: 0
+T8  EEPROM write and read (avr-libc)
+    EEPROM[10] = 0x5A, GPIOR0 = 0x5A, done after 54451 cycles
+    ok    the byte is written and read back
+    ok    the write takes 3.4 ms (54400 cycles) plus the program's own few cycles
+    diagnostics: 0
+T9  Timer/Counter2 (analogWrite on pins 3 and 11; tone(8, 1000); asynchronous mode)
+    pin 3 (PD3, OC2B, value 64):  period 32640, high 8192 cycles
+    pin 11 (PB3, OC2A, value 191): period 32640, high 24448 cycles
+    ok    phase-correct PWM at clk/64: period 2 x 255 x 64 = 32640 cycles (490 Hz)
+    ok    high time 2 x value x 64: 8192 and 24448 cycles
+    diagnostics: 0
+    tone: TCCR2B = 0x03, OCR2A = 249, PB0 changes: 64, intervals 7999 8001
+    ok    tone() chose clk/32 and OCR2A = 249 (Timer2's own prescaler)
+    62 intervals together: 496000 cycles
+    ok    pin 8 changes every 250 x 32 = 8000 cycles (1000 Hz), give or take the interrupt's wait for an instruction
+    asynchronous mode: TCNT2 moves 100 in 100 cycles before AS2 = 1, 0 after
+    ok    AS2 = 1 is reported (TOSC1/TOSC2 are the crystal pins) and Timer2 gets no clock
+T10 ADC (analogRead; registers; free running; auto trigger)
+    analogRead: A0 (2.500 V) = 512, A1 (1.000 V) = 205, A5 (3.300 V) = 676
+    ok    results round(V x 1024 / 5 V): 512, 205 (204.8), 676 (675.8)
+    one analogRead (a normal conversion, 13 ADC clocks of 128 cycles = 1664): 1792 cycles including the call
+    ok    it lasts 1664 cycles plus waiting for the ADC clock edge and the call
+    diagnostics: 0
+    registers: ADC0 512, ADC1 205, ADC2 (floating) 205, temperature 292, bandgap 225, GND 0, ADCH left-adjusted 128
+    first conversion took 3347 cycles, the next 1792
+    ok    ADC0 = 512, ADC1 = 205
+    ok    a floating ADC2 reads what ADC1 left on the sample-and-hold capacitor, and is reported
+    ok    temperature sensor at 25 C: 314 mV against 1.1 V = 292
+    ok    bandgap against AVCC: 1100 x 1024 / 5000 = 225; GND = 0
+    ok    ADLAR = 1: ADCH = 512 >> 2 = 128
+    ok    the first conversion takes 25 ADC clocks (3200 cycles) plus the edge wait
+    ok    a normal conversion takes 13 ADC clocks (1664 cycles) plus the edge wait
+    free running: ADIF every 1664 cycles; 10 periods = 16640
+    ok    free running: a conversion every 1664 cycles
+    auto trigger (Timer0 overflow at clk/64): conversions 16385 cycles apart
+    ok    each Timer0 overflow starts one conversion: 16384 cycles apart
+T11 analog comparator (AIN0/AIN1, bandgap, ADC multiplexer, input capture)
+    AIN0 2.0 V, AIN1 1.0 V: ACO = 1, interrupts 1, ICR1 - TCNT1(t+2) = 0
+    ok    ACO = 1 and the comparator interrupt ran once
+    ok    the rising output captured TCNT1 two cycles after the change (ACIC, input capture)
+    AIN1 2.5 V: ACO = 0; bandgap vs AIN1 1.0 V: 1, vs 1.2 V: 0; AIN0 2.0 V vs ADC3 1.5 V: 1, vs 2.2 V: 0; interrupts 6
+    ok    the output follows AIN0 > AIN1, and the 1.1 V bandgap replaces AIN0 with ACBG
+    ok    with ACME and the ADC off, ADC3 replaces AIN1; one interrupt per change
+    diagnostics: 0
+T12 SPI (the SPI library as master; a bare-metal slave)
+    master sent A5 0F 81 and received 3C C3 5A; SCK edges 2-2 cycles apart at fosc/4, 8-8 at fosc/16
+    ok    the device received A5 0F (mode 0, MSB first) and 81 (mode 3, LSB first)
+    ok    SPI.transfer returned the device's answers 3C C3 5A
+    ok    SCK half-periods: 2 cycles at fosc/4, 8 at fosc/16
+    slave: sent 11 22, got back 5A 12; GPIOR0 = 22, bytes 2
+    ok    the slave answered 5A, then the first byte plus one; it received 11 and 22
+    diagnostics: 0
+T13 TWI master (the Wire library; a device at 0x48 that stretches SCL once)
+    endTransmission = 0, requestFrom = 2, read BE EF, to 0x50: 2; device got 11 22 
+    SCL rising edges 160 cycles apart within the address byte
+    ok    write: the device received 11 22, endTransmission() = 0
+    ok    read: requestFrom() = 2, the bytes BE EF
+    ok    an absent address is not acknowledged: endTransmission() = 2
+    ok    SCL period 16 + 2 x 72 = 160 cycles (100 kHz)
+    ok    the master waited while the device held SCL low
+    diagnostics: 0
+T14 TWI slave (the Wire library at 0x42; the test is the master)
+    write to 0x42: ACKs 111, received 55 AA (count 2); read: ACK 1, bytes 99 98; address 0x43 ACK 0; longest SCL hold by the slave 159 cycles
+    ok    onReceive() got 55 AA; address and data acknowledged
+    ok    onRequest() answered 99 98
+    ok    another address (0x43) is not acknowledged
+    ok    the slave held SCL low while its interrupt routine ran (TWINT set)
+    diagnostics: 0
+T15 brown-out detector (BODLEVEL 2.7 V) and power-on reset
+    MCUSR at start 0x01; 1 us dip: no reset; 2.70 V: no reset; 10 us at 2.60 V: reset, MCUSR 0x04, running again 1056416 cycles after VCC rose; after 0 V: MCUSR 0x01
+    ok    a dip shorter than 2 us and a level inside the 50 mV hysteresis do not reset
+    ok    10 us below VBOT- resets the chip; BORF is set
+    ok    it restarts 16K CK + 14 CK + 65 ms (1056398 cycles) after VCC rises above VBOT+
+    ok    after the supply has been off, a power-on reset (PORF)
+    ok    below 3.78 V the 16 MHz clock is outside the safe operating area, and that is reported
+SUMMARY: 64 passed, 0 failed

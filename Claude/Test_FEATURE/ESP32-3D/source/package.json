@@ -1,0 +1,13 @@
+{
+  "name": "esp32-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ESP32 dev board: 3D viewer, exploded view and teardown workbench (three.js, inlined into single HTML files)",
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

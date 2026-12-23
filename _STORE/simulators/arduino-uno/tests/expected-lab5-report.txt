@@ -1,0 +1,74 @@
+T35 an RGB LED, common cathode (Kingbright WP154A4SUREQBFZGC): red on D9, green on D10, blue on D6, 220 Ohm each
+    ok    the lab loads: ten parts
+    red (analogWrite 255): 12.6720 mA, by hand 12.6720 mA
+    green (128, half the time): 4.1519 mA on average, by hand 128/255 x 8.2714 mA = 4.1519 mA
+    blue (0): 0.0 nA
+    ok    red equals the hand calculation within 0.01 %
+    ok    green's average equals 128/255 of its lit current within 0.2 %
+    ok    blue is dark
+    ok    no warning: each colour under its rating
+T35 the common-anode one (WP154A4SEJ3VBDZGC/CA): the common to 5 V, red on D9 driven LOW
+    red (D9 low): 11.7229 mA, by hand 11.7229 mA; green and blue (pins high): 0.0 nA, 0.0 nA
+    ok    a common-anode colour lights when its pin is LOW: red as by hand, green and blue dark
+T36 diodes
+    1N4148 forward from D4 through 1 kOhm: 4.1814 mA at 0.6967 V across it; by hand 4.1814 mA, VF 0.6965 V
+    ok    its current equals the hand calculation within 0.01 %
+    1N4007 forward from D4 through 1 kOhm: 4.2298 mA at 0.6470 V across it; by hand 4.2298 mA, VF 0.6469 V
+    ok    its current equals the hand calculation within 0.01 %
+    1N5231B from 9 V through 1 kOhm: 4.2441 mA (cathode to anode) at 4.7555 V; by hand 4.2441 mA at 4.7555 V; the textbook (9 - 5.1) / 1 kOhm = 3.9 mA
+    ok    the Zener's current equals the hand calculation within 0.01 %
+    at the sheet's IZT, 20 mA, the model gives 5.0994 V (sheet: 5.1 V typ., 4.845-5.355 V); at 4.24 mA it is lower,
+    on the soft knee below IZT (how soft is assumed: SPEC 8.45)
+    ok    at IZT the model gives the sheet's typical 5.1 V
+T37 a BC547B (C B E) switching a red LED and 220 Ohm from 5 V; its base from D4 through 4.7 kOhm
+    D4 low: IC 8.55 nA
+    D4 high: IC 13.4841 mA, IB 0.8938 mA, VBE 0.7624 V, VCE 0.0804 V
+    by hand (Gummel-Poon, Newton): IC 13.4841 mA, IB 0.8938 mA; the textbook (5 - 1.9 - 0.2) / 220 = 13.18 mA
+    ok    D4 low: the transistor is off
+    ok    IC and IB equal the hand calculation within 0.01 %
+    ok    it is saturated: VCE under 0.2 V, IC / IB far below hFE
+T37 a 2N3906 (E B C) as a high-side switch: emitter to 5 V, 1 kOhm to ground in its collector, its base to D7 through 1 kOhm
+    D7 high: IC 4.98 nA
+    D7 low: IC 4.9372 mA out of the collector, IB 4.0999 mA, VEB 0.7876 V, VEC 0.0465 V; by hand IC 4.9372 mA, IB 4.0999 mA
+    ok    D7 high: off
+    ok    IC and IB equal the hand calculation within 0.01 %
+T38 a 2N7000 (S G D), its gate on D8, 100 Ohm from 5 V in its drain
+    ID 47.6762 mA at VGS 4.9852 V, VDS 0.2135 V; by hand 47.6762 mA (RDS(on) about 4.48 Ohm; the sheet: 6 Ohm max. at 4.5 V)
+    ok    the drain current equals the hand calculation within 0.01 %
+T38 an IRLZ44N (G D S), its gate on D8, switching the bench supply's 12 V into 10 Ohm
+    ID 1.17841 A at VGS 4.9383 V, VDS 71.41 mV (60.6 mOhm); by hand 1.17841 A
+    ok    the drain current equals the hand calculation within 0.01 %
+    ok    the 10 Ohm resistor is flagged (14 W in a 1/4 W part); the MOSFET is not (it dissipates milliwatts)
+T39 the active buzzer (CEM-1205-IC) on D12
+    24.8898 mA at 4.3380 V; by hand, where the pin's line meets the sheet's curve: 24.8898 mA at 4.3380 V; sounding 100.0 % of the time
+    ok    its current equals the hand calculation within 0.01 %
+    ok    it sounds all the time (its own oscillator: no drive frequency)
+T39 the passive buzzer (CEM-1206S) on D5, tone(5, 2400)
+    the drive at 2403.84 Hz (by hand 2403.85 Hz), on 49.95 % of the time; 34.068 mA on average, by hand half of VCC / (26 + 47 Ohm + wires) = 34.099 mA
+    ok    the frequency it reports is tone()'s own, within 0.02 %
+    ok    its average current is half the on-current within 0.5 %
+T40 the NTC thermistor (NTCLE100E3103) under 10 kOhm from 5 V, the middle on A0
+    the sheet's law against its own table: R(0 °C) 32554.8 Ohm (table 32 554), R(50 °C) 3605.3 Ohm (table 3605)
+    ok    the law agrees with the table within 0.05 %
+    0 °C: 32554.8 Ohm, A0 3.8152 V, analogRead 783, by hand 783; its own heating 0.064 °C
+    25 °C: 10000.2 Ohm, A0 2.4937 V, analogRead 512, by hand 512; its own heating 0.089 °C
+    50 °C: 3605.3 Ohm, A0 1.3216 V, analogRead 271, by hand 271; its own heating 0.069 °C
+    ok    analogRead equals the hand calculation at 0, 25 and 50 °C
+T41 the LM35 (+VS, VOUT, GND) from 5 V, its output on A1
+    25 °C: VOUT 249.997 mV (10 mV/°C: 250.0 mV); analogRead(A1) 51, by hand 51; it draws -56.0 µA from the rail
+    100 °C: VOUT 999.969 mV (10 mV/°C: 1000.0 mV); analogRead(A1) 205, by hand 205; it draws -56.0 µA from the rail
+    ok    VOUT is 10 mV/°C within 0.1 mV, and analogRead equals the hand figure, at 25 and 100 °C
+T42 the relay (SRD-05VDC-SL-C) switched by a P2N2222A from D7, a 1N4007 across its coil; its NO contact lights an LED
+    at rest: armature 0, coil 0.0000 mA; IC 0.0000 mA, IB -0.005 uA, D7 0.000 V, VCE 4.987 V
+    D7 high: pulled in after 7.02 ms; by hand 2.85 ms + tau ln(I / (I - Ipull)) = 6.97 ms (tau 2.845 ms, I 70.062 mA, VCE 67.6 mV)
+    the LED on NO: 13.161 mA
+    ok    it pulls in at the hand-calculated time within 3 %
+    ok    its NO contact lights the LED
+    D7 low, with the diode: released after 7.41 ms; by hand 7.21 ms; the LED 0.03 µA
+    ok    it releases at the hand-calculated time within 5 % (the diode slows it)
+T42 the same without the diode
+    released after 3.24 ms; the coil's spike reached 35.1 V; the transistor's flags 1028
+    by hand, with the clamp at 35.1 V: 3.18 ms, against 7.21 ms with the diode
+    ok    without the diode the current dies in a fraction of a millisecond: it releases at the hand-calculated time within 3 %
+    ok    the transistor is flagged: the coil drove its collector past VCEO (40 V)
+SUMMARY: 30 passed, 0 failed

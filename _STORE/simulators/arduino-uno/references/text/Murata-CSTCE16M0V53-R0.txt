@@ -1,0 +1,160 @@
+                       Product Search Data Sheet                                              Note: If you have not downloaded this document from our official website, please note that the information
+                                                                                              provided may not be the most current.
+                                                                                              Please download the latest datasheet of CSTCE16M0V53-R0 from the official website of Murata
+
+CSTCE16M0V53-R0                                                                               https://pim.murata.com/en-us/pim/details/?partNum=CSTCE16M0V53-R0
+
+
+
+
+   Discontinued
+ CSTCE16M0V53-R0
+
+
+
+
+   Last Time Order Due                                        End of Production                                      Alternative Products
+
+   9/30/2019                                                  3/31/2020                                               CSTNE16M0V530000R0
+
+
+
+     Applications
+
+
+   Unsuitable Applications                          Please be sure to read and comply with these "Precautions for use".
+
+   Specific Applications                            Consumer equipment
+                                                    Please refer to Our Website and specifications, etc. for information about the performance, functions,
+                                                    quality, management, and safety required for the above applications, and use Products after confirming the
+                                                    performance and reliability of the actual Product.
+
+
+
+
+Attention
+1. This datasheet is downloaded from the website of Murata Manufacturing Co., Ltd. Therefore, it's specifications are subject to change or our products in it may be discontinued
+without advance notice. Please check with our sales representatives or product engineers before ordering.
+2. This datasheet has only typical specifications because there is no space for detailed specifications.
+Therefore, please review our product specifications or consult the approval sheet for product specifications before ordering.
+
+
+                                URL : https://www.murata.com                                                                                                                   Last updated12/9/2026
+                       Product Search Data Sheet                                              Note: If you have not downloaded this document from our official website, please note that the information
+                                                                                              provided may not be the most current.
+                                                                                              Please download the latest datasheet of CSTCE16M0V53-R0 from the official website of Murata
+
+CSTCE16M0V53-R0                                                                               https://pim.murata.com/en-us/pim/details/?partNum=CSTCE16M0V53-R0
+
+
+
+
+     Appearance & Shape
+
+
+
+
+   L x W (size)                                     3.2×1.3mm
+
+
+
+
+Attention
+1. This datasheet is downloaded from the website of Murata Manufacturing Co., Ltd. Therefore, it's specifications are subject to change or our products in it may be discontinued
+without advance notice. Please check with our sales representatives or product engineers before ordering.
+2. This datasheet has only typical specifications because there is no space for detailed specifications.
+Therefore, please review our product specifications or consult the approval sheet for product specifications before ordering.
+
+
+                                URL : https://www.murata.com                                                                                                                   Last updated12/9/2026
+                       Product Search Data Sheet                                              Note: If you have not downloaded this document from our official website, please note that the information
+                                                                                              provided may not be the most current.
+                                                                                              Please download the latest datasheet of CSTCE16M0V53-R0 from the official website of Murata
+
+CSTCE16M0V53-R0                                                                               https://pim.murata.com/en-us/pim/details/?partNum=CSTCE16M0V53-R0
+
+
+
+
+     Specifications
+
+
+   Series                                           CSTCE_V
+
+   Frequency                                        16.000MHz
+
+   Frequency Tolerance                              ±0.50%
+
+   Operating Temperature                            -20～80℃
+
+   Frequency Shift by Temperature                   ±0.3%
+
+   Frequency Aging                                  ±0.2%
+
+   ESR/R1                                           40Ω
+
+   Shape                                            SMD
+
+   Product Type                                     Ceramic Resonator (CERALOCK)
+
+   Wash                                             Not available
+
+
+
+
+Attention
+1. This datasheet is downloaded from the website of Murata Manufacturing Co., Ltd. Therefore, it's specifications are subject to change or our products in it may be discontinued
+without advance notice. Please check with our sales representatives or product engineers before ordering.
+2. This datasheet has only typical specifications because there is no space for detailed specifications.
+Therefore, please review our product specifications or consult the approval sheet for product specifications before ordering.
+
+
+                                URL : https://www.murata.com                                                                                                                   Last updated12/9/2026
+                       Product Search Data Sheet                                              Note: If you have not downloaded this document from our official website, please note that the information
+                                                                                              provided may not be the most current.
+                                                                                              Please download the latest datasheet of CSTCE16M0V53-R0 from the official website of Murata
+
+CSTCE16M0V53-R0                                                                               https://pim.murata.com/en-us/pim/details/?partNum=CSTCE16M0V53-R0
+
+
+
+
+     Features
+
+ MURATA's package technology expertise has enabled the development of the Chip CERALOCK.
+ High-density mounting is made possible by the small package and the elimination of the need for an external load capacitor.
+
+ Features
+
+ 1. Oscillation circuits do not require external load capacitors.
+ 2. Available for a wide frequency range.
+ 3. Extremely small and have a low profile.
+ 4. No adjustment is necessary for oscillation circuits.
+
+
+
+
+     References
+
+
+   Packaging                                                    Specifications                                                       Standard Packing Quantity
+
+   R0                                                           180mm Embossed Tape                                                  3000
+
+
+   Mass(Typ.)
+
+   1 piece                                                                                              17mg
+
+
+
+
+Attention
+1. This datasheet is downloaded from the website of Murata Manufacturing Co., Ltd. Therefore, it's specifications are subject to change or our products in it may be discontinued
+without advance notice. Please check with our sales representatives or product engineers before ordering.
+2. This datasheet has only typical specifications because there is no space for detailed specifications.
+Therefore, please review our product specifications or consult the approval sheet for product specifications before ordering.
+
+
+                                URL : https://www.murata.com                                                                                                                   Last updated12/9/2026
+

@@ -1,0 +1,58 @@
+T21 the board's circuit at rest, on USB and on the power jack
+    USB: XUSB 4.9958 V, USBVCC 4.9895 V, +5V 4.9873 V, +3V3 3.2999 V, GATE_CMD 0.050 V
+    LEDs: ON 5.90 mA, L 2.95 mA, TX 0.00 mA, RX 0.00 mA
+    by hand: the ON LED's current (V(+5V) - V(N$3)) / 500 Ohm = 5.899 mA
+    ok    USB gives 4.97-5.00 V on +5V (the cable, F1 and T1 drop a few mV) and 3.300 V on +3V3
+    ok    with no power at the jack U5A holds T1's gate low: T1 conducts
+    ok    the ON LED draws about 6 mA, through RN4's two 1 kOhm in parallel
+    ok    L draws about 3 mA through U5B and 1 kOhm (D13 is high)
+    T1 switches off when the jack gives 7.345 V: VIN 6.600 V (D1 drops 0.745 V)
+    ok    T1 turns off when VIN/2 passes 3.3 V: VIN = 6.6 V (SPEC 2.3 B, derived)
+    9 V jack and USB: +5V 4.9996 V from U1; USBVCC 4.9997 V, unused
+    9 V jack only: +5V 4.9996 V, the port absent, L changed 2 times in 2 s
+    ok    from the jack alone the sketch runs (L blinks) and there is no USB port
+T22 parts removed, and what follows
+    T1 removed: +5V 0.000 V, USBVCC 5.000 V; ON 0.00 mA, L 0.00 mA, TX 0.00 mA, RX 0.00 mA; the port absent
+    ok    without T1 the 5 V rail has no source: everything is dark, the computer finds no port
+    F1 removed: XUSB 5.000 V, USBVCC 0.000 V, +5V 0.000 V
+    ok    without F1 the USB supply stops at the connector
+    ATmega328P taken out of its socket: +5V 4.990 V; ON 5.90 mA, L 0.00 mA, TX 0.00 mA, RX 0.00 mA; the port present
+    an upload: failed after 51300 ms
+    ok    without the 328P the board still has power and a port, and avrdude finds nobody to talk to
+    put back: L changed 2 times in 2 s
+    ok    put back, the chip starts again with its program still in it
+    resonator Y2 removed: L changed 0 times in 3 s
+    ok    without its resonator the 328P has no clock: the program stops where it was
+    ok    with the resonator back it carries on
+    U5 removed: L 0.000 mA (was 2.950 mA); T1's gate, now floating, taken as 0.000 V; +5V 4.987 V
+    ok    without U5 the L LED has no driver; T1's gate floats (the solver holds it at 0 V: D45), so T1 stays on
+    RN4 removed: ON 0.000 mA; the monitor received 0 bytes
+    ok    without RN4 the ON LED is dark and the serial lines are cut: the monitor hears nothing
+    RN2 removed: ON 5.90 mA, L 0.00 mA, TX 0.00 mA, RX 0.00 mA
+    ok    without RN2 the L, TX and RX LEDs have no resistor, so no current
+    C5 removed: an upload fails (51300 ms)
+    ok    without C5, DTR no longer reaches RESET: Optiboot is never started, and the upload fails
+    with RESET held for the first 0.3 s of the upload: succeeded
+    ok    pressing RESET by hand as the upload starts makes it succeed: the button does C5's work
+T23 D2 clamps the RESET node when DTR is released
+    peak on RESET when PD7 rises: with D2 5.85 V; without D2 9.81 V
+    ok    with D2 the node stays within a diode drop of +5V; without it, C5 lifts it towards 10 V (the RESET pin takes 13 V)
+T24 the multimeter (Phase 3b)
+    on USB, volts: 5V pin 4.9865 V (node 4.9873 V); 3.3V pin 3.2999 V; D13 4.9864 V; D2 (an input, nothing on it) 0.0000 V
+    by hand, with L's 2.950 mA through the supply path: 4.9865 V
+    ok    the meter reads the rails as a solve of the whole board gives them now (its 10 MOhm takes 0.5 uA)
+    ok    D13, driven high, reads within 2 mV of the 5V pin; D2, an input with no pull-up, reads 0 V through the meter's 10 MOhm
+    a second later D13 reads 0.0000 V
+    ok    and 0 V a second later, when Blink drives it low; measuring changed nothing on the board
+    unplugged, ohms CMP to GND: 9999.60 Ohm on the 20 k range (by hand 9999.60 Ohm)
+    ok    RN1 measured in circuit: 10 kOhm and its paths, as by hand
+    ohms across F1: 0.1500 Ohm
+    ok    F1 reads its 0.15 Ohm (P-342) on the 200 Ohm range
+    diode test on D1: forward 0.5538 V (by hand 0.5538 V), reversed OL
+    ok    the diode test shows D1's drop at about 1 mA, and OL the other way
+    diode test on the ON LED, in circuit: 1.096 V (U1's divider and RN4 share the current)
+    continuity +5V to AVCC (through L2): 0.50 Ohm, sounds; +5V to GND: OL, silent
+    ok    continuity sounds through L2 and not between +5V and GND
+    9 V at the jack, the Vin pin reads 8.259 V
+    ok    the Vin pin reads 9 V less D1's drop
+SUMMARY: 26 passed, 0 failed

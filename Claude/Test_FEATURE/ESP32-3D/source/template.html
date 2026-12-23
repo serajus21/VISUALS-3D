@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Board 3D</title>
+<meta name="claude:search" content="An interactive 3D model of a basic ESP32 development board. Drag to rotate, scroll or pinch to zoom, slide Explode to take it apart down to the silicon die and bond wires, and click any part to read what it does. An exploded-view teardown, like a product viewer or CAD preview. A dark circuit board on a pale bench, like a product viewer or CAD preview.">
+<style>
+/* VOICE: calm, precise, like a component datasheet viewer.
+   IDEA: the board lying on a lab bench under a lamp.
+   PICTURE: the 3D board itself, filling the screen.
+   COLOUR and TYPE: pale bench grey / night slate, ink, one teal accent; system sans.
+   LAYOUT: full-screen canvas, title top-left, controls top-right, part card bottom-left. */
+:root{color-scheme:light dark;--bg:light-dark(#e6eaee,#0e1419);--bg2:light-dark(#f7f9fa,#1a242c);--ink:light-dark(#14181c,#e8edf1);--mute:light-dark(#56616b,#9aa7b2);--acc:light-dark(#0b6e73,#4fc3c9);--panel:light-dark(rgba(255,255,255,.82),rgba(20,28,35,.82))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+header{position:fixed;top:16px;left:18px;max-width:min(420px,calc(100% - 36px));pointer-events:none}
+h1{margin:0;font-size:clamp(22px,3.2vw,32px);line-height:1.05;font-weight:650;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+nav{position:fixed;top:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#card{position:fixed;left:18px;bottom:18px;width:min(360px,calc(100% - 36px));padding:14px 16px;border-radius:12px;background:var(--panel);border-left:3px solid var(--acc);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.12)}
+#card h2{margin:0 0 4px;font-size:17px}
+#card p{margin:0;font-size:14px;color:var(--mute)}
+#ex{position:fixed;right:18px;bottom:18px;width:min(380px,calc(100% - 36px));padding:14px 16px;border-radius:12px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.12)}
+#ex label{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+#stage{color:var(--acc);font-weight:600;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{min-height:36px;padding:0 10px;font-size:13px;flex:1}
+#chipview{width:100%;margin-top:8px;background:var(--acc);color:light-dark(#fff,#071416);border-color:transparent;font-weight:600}
+@media(max-width:760px){#card{bottom:auto;top:auto;left:14px;right:14px;width:auto;bottom:calc(18px + 214px)}#ex{left:14px;right:14px;width:auto}}
+@media(max-width:600px){header{top:76px}nav{left:14px;justify-content:flex-start}}
+</style>
+<canvas id="c" aria-label="3D model of an ESP32 development board"></canvas>
+<header>
+  <h1>ESP32 dev board</h1>
+  <p>Drag to rotate · scroll or pinch to zoom · click a part to name it</p>
+</header>
+<nav>
+  <button id="auto" type="button">Pause rotation</button>
+  <button id="top" type="button">Top view</button>
+  <button id="reset" type="button">Reset view</button>
+</nav>
+<div id="card" role="status">
+  <h2>Click any part</h2>
+  <p>Every part, down to the bond wires inside the chip, has a short note on what it does.</p>
+</div>
+<section id="ex" aria-label="Exploded view">
+  <label for="explode"><span>Explode</span><span id="stage">Assembled</span></label>
+  <input id="explode" type="range" min="0" max="100" value="0" step="1">
+  <div class="steps">
+    <button type="button" data-step="0">Assembled</button>
+    <button type="button" data-step="1">Shield off</button>
+    <button type="button" data-step="2">Module off</button>
+    <button type="button" data-step="3">Chip open</button>
+  </div>
+  <button id="chipview" type="button">Look inside the chip</button>
+</section>
+<script>
+/*BUNDLE*/
+</script>
+</body>
+</html>
